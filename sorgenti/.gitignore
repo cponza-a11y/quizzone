@@ -1,5 +1,5 @@
 node_modules/
 dist/
 *.png
-demo.html
+demo*.html
 package-lock.json
