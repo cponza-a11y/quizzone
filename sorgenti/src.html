@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#d4002a">
+<title>Quizzone di Capodanno</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d4002a;--dark:#8f001c;--yel:#ffd400;--ink:#22060c;--paper:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--red);color:#fff;font:17px/1.45 Rubik,system-ui,sans-serif;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#app{max-width:560px;margin:auto}body.host #app{max-width:1000px}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(34px,10vw,52px);color:var(--yel)}h2{font-size:26px}
+p{margin:0 0 14px}a{color:var(--yel)}
+.bar{display:flex;justify-content:space-between;gap:12px;font-weight:500;font-size:15px;margin-bottom:18px}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:700;margin:0 0 14px}label small{font-weight:400}
+input{display:block;width:100%;margin-top:6px;font:18px Rubik,sans-serif;padding:12px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+button{font:700 17px/1.25 Rubik,sans-serif;min-height:48px;padding:12px 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer}
+button.go{background:var(--yel);color:var(--ink);width:100%;font-size:20px;min-height:60px}
+.card button.go{border:2px solid var(--ink)}
+button.sm{min-height:44px;padding:8px 12px;font-size:15px}button.ghost{background:none;border:2px solid currentColor;color:inherit}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.opts{display:grid;gap:12px}.opts button{min-height:68px;text-align:left;font-size:19px;color:var(--ink);background:#fff;display:flex;gap:12px;align-items:center}
+.opts b{font:22px "Bowlby One",Impact,sans-serif;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--yel);color:var(--ink)}
+.opts .sel{background:var(--yel)}.opts .sel b{background:#fff}
+.time{height:14px;background:var(--dark);border-radius:9px;overflow:hidden;margin-bottom:18px}.time i{display:block;height:100%;background:var(--yel)}
+.rank{list-style:none;padding:0;margin:0}.rank li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #22060c33}.rank li:first-child{border:0}
+.rank .n{font:20px "Bowlby One",Impact,sans-serif;width:28px;flex:none}.rank .w{flex:1}.rank .p{font:20px "Bowlby One",Impact,sans-serif}.rank small{display:block}.rank .me{background:var(--yel);margin:0 -10px;padding-inline:10px;border-radius:10px}
+.grid{display:grid;gap:16px;align-items:start}@media(min-width:820px){.grid{grid-template-columns:3fr 2fr}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.right{background:#0b7a3b!important;color:#fff!important}.ans{display:flex;justify-content:space-between;gap:10px;padding:12px;border-radius:10px;background:#f3e6e8;margin-bottom:8px;font-weight:500}
+.reel{font:clamp(70px,28vw,130px)/1 "Bowlby One",Impact,sans-serif;text-align:center;background:#fff;color:var(--red);border:10px solid var(--yel);border-radius:28px;padding:26px 0;margin:20px 0}
+.qr{background:#fff;padding:10px;border-radius:12px;max-width:260px;margin:0 auto 12px}.qr svg{display:block;width:100%;height:auto}
+.link{overflow-wrap:anywhere;font-weight:700}
+.off{background:var(--ink);padding:10px 14px;border-radius:10px;margin-bottom:14px}
+</style></head><body><div id="off" class="off" role="status" hidden>Connessione assente, sto riprovando…</div><main id="app"></main>
+<script>/*LIB*/</script>
+<script>
+{
+/* ============ DOMANDE: si possono modificare qui. "g" = numero della risposta giusta (0 = prima) ============ */
+const PIN='5150';
+const SURVEY=[
+['La pizza che ordini quando non vuoi pensarci',['Margherita','Diavola','Quattro formaggi','Una strana, sempre diversa']],
+['L’ananas sulla pizza',['Reato','Si può provare','Mi piace e non mi vergogno','Solo se paga un altro']],
+['Dove scapperesti domani mattina',['Spiaggia tropicale','Baita in montagna','Una grande città','Resto nel mio letto']],
+['Cosa fai quando suona la sveglia',['Mi alzo subito','La rimando tre volte','La spengo e spero','Mi sveglio prima io']],
+['Cosa canti sotto la doccia',['Classici italiani','Pop straniero','Sigle dei cartoni','Niente, penso ai problemi']],
+['Il messaggio vocale da 4 minuti',['Lo ascolto tutto','A velocità doppia','Rispondo «ok» senza ascoltarlo','Sono io che li mando']],
+['Il tuo ruolo in una serata tra amici',['Chi organizza','Chi arriva tardi','Chi fa ridere','Chi va a casa presto']],
+['Il proposito che non manterrai nel 2027',['Palestra','Mangiare sano','Meno telefono','Risparmiare']],
+['Il superpotere che vorresti',['Teletrasporto','Leggere nel pensiero','Fermare il tempo','Mangiare senza ingrassare']],
+['Se il telefono è al 3%',['Panico totale','Cerco un caricatore ovunque','Pazienza, si spegne','Impossibile, ho sempre la batteria esterna']]];
+const ROUNDS=[
+{n:'Ma davvero?',d:'Curiosità assurde ma vere. Più sei veloce, più punti fai.',sec:20,q:[
+{t:'Quante ore al giorno dorme, circa, un koala?',o:['8','12','16','20'],g:3},
+{t:'Quale animale fa la cacca a forma di cubo?',o:['Il vombato','Il castoro','Il tapiro','L’istrice'],g:0},
+{t:'In quale Paese è nata la pizza hawaiana?',o:['Stati Uniti','Hawaii','Canada','Australia'],g:2},
+{t:'Quanti cuori ha un polpo?',o:['1','3','5','8'],g:1},
+{t:'Qual è l’animale nazionale della Scozia?',o:['Il cervo','La pecora','Il mostro di Loch Ness','L’unicorno'],g:3},
+{t:'Per la botanica, quale di questi frutti è una bacca?',o:['La banana','La fragola','Il lampone','La ciliegia'],g:0},
+{t:'Quanto durò, circa, la guerra più corta della storia?',o:['38 minuti','9 ore','2 giorni','Una settimana'],g:0},
+{t:'Su quale pianeta un giorno dura più di un anno?',o:['Marte','Giove','Venere','Nettuno'],g:2},
+{t:'Cosa fanno a volte le lontre marine mentre dormono?',o:['Russano','Si tengono per mano','Nuotano in cerchio','Succhiano il pollice'],g:1},
+{t:'In Danimarca, a Capodanno, cosa si lancia contro la porta degli amici?',o:['Uova','Palle di neve','Aringhe','Piatti'],g:3}]},
+{n:'Cento noi',d:'Indovinate la risposta più votata dal tavolo.',sec:25,survey:1,q:SURVEY.map(([t,o])=>({t,o}))},
+{n:'Indovina il ritornello',d:'Ascoltate e scegliete la canzone.',sec:30,music:1,q:[
+{t:'Che canzone è?',o:['Il ragazzo della via Gluck','Azzurro','24 mila baci','Una carezza in un pugno'],g:1,s:'Azzurro Adriano Celentano'},
+{t:'Che canzone è?',o:['Sarà perché ti amo','Mamma Maria','Che sarà','Felicità'],g:0,s:'Sarà perché ti amo Ricchi e Poveri'},
+{t:'Che canzone è?',o:['Albachiara','Una canzone per te','50 Special','Bollicine'],g:2,s:'50 Special Lùnapop'},
+{t:'Che canzone è?',o:['Vamos a la playa','Un’estate al mare','Tropicana','L’estate sta finendo'],g:3,s:'L’estate sta finendo Righeira'},
+{t:'Che canzone è?',o:['Self Control','Gloria','Tu','Ti amo'],g:1,s:'Gloria Umberto Tozzi'},
+{t:'Che canzone è?',o:['Gianna','Ma il cielo è sempre più blu','Nuntereggae più','Aida'],g:1,s:'Ma il cielo è sempre più blu Rino Gaetano'},
+{t:'Che canzone è?',o:['Felicità','Ci sarà','Libertà','Nostalgia canaglia'],g:0,s:'Felicità Al Bano Romina Power'},
+{t:'Che canzone è?',o:['Soldi','Brividi','Zitti e buoni','Musica leggerissima'],g:2,s:'Zitti e buoni Måneskin'},
+{t:'Che canzone è?',o:['Hanno ucciso l’uomo ragno','Come mai','Nord sud ovest est','Sei un mito'],g:0,s:'Hanno ucciso l’uomo ragno 883'},
+{t:'Che canzone è?',o:['Piove','Meraviglioso','Vecchio frac','Nel blu dipinto di blu'],g:3,s:'Nel blu dipinto di blu Domenico Modugno'}]},
+{n:'Flipperone',d:'Vero o falso. Il flipperone decide quanto vale la domanda: chi sbaglia perde.',sec:15,flip:1,q:[
+['I pinguini hanno le ginocchia.',1],['Dalla Luna si vede a occhio nudo la Muraglia cinese.',0],['Le banane sono leggermente radioattive.',1],
+['Gli struzzi, quando hanno paura, mettono la testa sotto la sabbia.',0],['Il sangue dei polpi è blu.',1],['I pesci rossi hanno una memoria di tre secondi.',0],
+['Nell’Ottocento il ketchup fu venduto come medicina.',1],['Napoleone era molto più basso della media del suo tempo.',0],['Sulla Terra ci sono più alberi che stelle nella Via Lattea.',1],
+['Cleopatra visse più vicina allo sbarco sulla Luna che alla costruzione della piramide di Cheope.',1]].map(([t,v])=>({t,o:['Vero','Falso'],g:v?0:1}))}];
+/* ============ fine domande ============ */
+
+const $=s=>document.querySelector(s),app=$('#app');
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L='ABCD',fmt=n=>Number(n||0).toLocaleString('it-IT',{useGrouping:'always'});
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const uid=(n=10)=>{const a='abcdefghjkmnpqrstuvwxyz23456789';return Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>a[x%31]).join('')};
+const cut=(s,n)=>String(s||'').trim().slice(0,n);
+const qp=new URLSearchParams(location.search);
+/* due servizi pubblici in parallelo: se uno cade, la partita continua sull'altro */
+const local=['localhost','127.0.0.1'].includes(location.hostname);
+const BROKERS=local&&qp.get('broker')?qp.get('broker').split(','):['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+function net(subs,onMsg,onUp){
+  const cs=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'qz_'+uid(14),reconnectPeriod:2000,connectTimeout:8000,keepalive:20,clean:true});
+    c.on('connect',()=>{c.subscribe(subs,{qos:1},()=>onUp());stat()});c.on('close',stat);c.on('error',()=>{});
+    c.on('message',(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch{return}if(m&&typeof m=='object')onMsg(t,m)});return c});
+  function stat(){$('#off').hidden=cs.some(c=>c.connected)}
+  setTimeout(stat,5000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)cs.forEach(c=>{if(!c.connected)c.reconnect()})});
+  return{pub(t,m,retain=false){const s=m===null?'':JSON.stringify(m);cs.forEach(c=>c.connected&&c.publish(t,s,{qos:1,retain}))}};
+}
+async function awake(){try{await navigator.wakeLock?.request('screen')}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});document.addEventListener('click',awake,{once:true});
+const rankHTML=(teams,me)=>`<ol class="rank">${[...teams].sort((a,b)=>b.s-a.s).map((t,i)=>`<li class="${t.id===me?'me':''}"><span class="n">${i+1}</span><span class="w"><strong>${E(t.n)}</strong><small>${t.m.map(x=>E(x.n)).join(' e ')}</small></span><span class="p">${fmt(t.s)}</span></li>`).join('')}</ol>`;
+let last='';const paint=(h,force)=>{if(h===last&&!force)return false;last=h;app.innerHTML=h;return true};
+
+const room=(location.hash.match(/^#s-([a-z0-9]{8})$/)||[])[1];
+addEventListener('hashchange',()=>location.reload());
+if(location.hash==='#conduttore')hostGate();else if(room)player(room);else home();
+
+function home(){paint(`<h1>Quizzone di Capodanno</h1><p>Per giocare inquadra il QR che ti mostra il conduttore.</p><button class="ghost" id="h">Sono il conduttore</button>`);$('#h').onclick=()=>{location.hash='conduttore'}}
+
+/* ================= CONDUTTORE ================= */
+function hostGate(){
+  document.body.classList.add('host');
+  if(ls.get('qz_pin')===PIN)return host();
+  paint(`<h1>Sala regia</h1><form class="card" id="f"><label>Codice del conduttore<input id="pin" inputmode="numeric" autocomplete="off"></label><p id="e" role="alert"></p><button class="go">Entra</button></form>`);
+  $('#f').onsubmit=e=>{e.preventDefault();if($('#pin').value.trim()===PIN){ls.set('qz_pin',PIN);host()}else $('#e').textContent='Codice sbagliato, riprova.'};
+}
+function host(){
+  const fresh=()=>({room:uid(8),phase:'lobby',teams:[],sv:SURVEY.map(()=>[0,0,0,0]),sn:0,seen:[],r:0,i:0,done:[0,0,0,0],picks:{},v:0});
+  let H=ls.get('qz_host')||fresh(),tick,confirmEnd=false,confirmDel='',note='',audio;
+  const base=()=>'quizzone-capodanno/'+H.room;
+  let N=null;
+  const save=()=>ls.set('qz_host',H);
+  const Q=()=>ROUNDS[H.r].q[H.i];
+  const good=()=>{const R=ROUNDS[H.r];if(!R.survey)return[Q().g];const v=H.sv[H.i],m=Math.max(...v);return m?v.flatMap((x,i)=>x===m?[i]:[]):[]};
+  const lastFlip=()=>ROUNDS[H.r].flip&&H.i===9;
+  function wire(){
+    const R=ROUNDS[H.r],p=H.phase,w={v:H.v=Math.max(Date.now(),H.v+1),p,r:H.r,i:H.i,sn:H.sn,teams:H.teams};
+    if(p==='q'||p==='rev')Object.assign(w,{qid:H.qid,t:Q().t,o:Q().o,sec:R.sec,mult:H.mult,ans:Object.keys(H.picks)});
+    if(p==='rev'){w.ok=good();w.gain=H.gain;w.votes=R.survey?H.sv[H.i]:null;w.picks=Object.fromEntries(Object.entries(H.picks).map(([k,x])=>[k,x.c]))}
+    return w}
+  const push=()=>{const w=wire();save();N&&N.pub(base()+'/state',w,true);draw()};
+  function start(){N=net([base()+'/in/+'],recv,()=>N&&push())}
+  function recv(topic,m){
+    const pid=topic.split('/').pop();
+    if(typeof m.id!=='string'||m.id.length>40)return;
+    const ack=()=>N.pub(base()+'/ack/'+pid,{id:m.id});
+    if(H.seen.includes(m.id))return ack();
+    let ch=false;
+    if(m.k==='join'){
+      const me=cut(m.name,18),mate=cut(m.mate,18);if(!me)return ack();
+      const old=H.teams.find(t=>t.m.some(x=>x.p===pid)),people=[{p:pid,n:me}];if(mate)people.push({p:'',n:mate});
+      let t=m.team&&H.teams.find(t=>t.id===m.team);
+      if(t){if(t.m.length+people.length<=2&&t!==old){if(old)old.m=old.m.filter(x=>x.p!==pid);t.m.push(...people);ch=true}}
+      else if(!m.team&&H.teams.length<20){if(old)old.m=old.m.filter(x=>x.p!==pid);H.teams.push({id:uid(6),n:cut(m.tn,24)||me,m:people,s:0});ch=true}
+      H.teams=H.teams.filter(t=>t.m.length||t.s);
+    }else if(m.k==='sv'&&Array.isArray(m.a)){
+      if(!H.done[1]&&!(H.r===1&&['ready','q','rev'].includes(H.phase))){SURVEY.forEach((_,i)=>{if([0,1,2,3].includes(m.a[i]))H.sv[i][m.a[i]]++});H.sn++;ch=true}
+    }else if(m.k==='ans'){
+      const t=H.teams.find(t=>t.m.some(x=>x.p===pid));
+      if(t&&H.phase==='q'&&m.qid===H.qid&&!H.picks[t.id]&&Number.isInteger(m.c)&&m.c>=0&&m.c<Q().o.length){
+        H.picks[t.id]={c:m.c,ms:Math.min(ROUNDS[H.r].sec*1000,Math.max(0,Number(m.ms)||0))};ch=true}
+    }
+    H.seen.push(m.id);H.seen=H.seen.slice(-400);save();ack();
+    if(ch){if(H.phase==='q'&&H.teams.length&&H.teams.every(t=>H.picks[t.id]))reveal();else push()}
+  }
+  function launch(){
+    const R=ROUNDS[H.r];stopAudio();
+    H.phase='q';H.qid=uid(6);H.picks={};H.gain={};
+    H.mult=R.flip?(lastFlip()?0:1+crypto.getRandomValues(new Uint8Array(1))[0]%5):null;
+    H.end=Date.now()+R.sec*1000+(R.flip?3000:0)+1500;push()}
+  function reveal(){
+    if(H.phase!=='q')return;const R=ROUNDS[H.r],ok=good();
+    H.gain={};for(const t of H.teams){const x=H.picks[t.id];let g=0;
+      if(x&&ok.length){const y=ok.includes(x.c);
+        if(R.flip)g=lastFlip()?(y?t.s:-t.s):(y?1:-1)*200*H.mult;
+        else if(y)g=Math.round((500+500*(1-x.ms/(R.sec*1000)))/10)*10}
+      g=Math.max(-t.s,g);t.s+=g;H.gain[t.id]=g}
+    H.phase='rev';push()}
+  function next(){stopAudio();if(H.i<9){H.i++;H.phase='ready'}else{H.done[H.r]=1;H.phase=H.done.every(Boolean)?'final':'lobby'}H.picks={};push()}
+  function stopAudio(){if(audio){audio.pause();audio=null}note=''}
+  function preview(){ /* anteprima ufficiale di 30 secondi dal catalogo iTunes */
+    stopAudio();const s=Q().s,cb='cb'+uid(8),sc=document.createElement('script');audio=new Audio();const a=audio;
+    const fail=()=>{delete window[cb];sc.remove();if(audio===a){audio=null;note='Anteprima non disponibile: usa il link a YouTube.';draw()}};
+    const to=setTimeout(fail,7000);
+    window[cb]=d=>{clearTimeout(to);const u=d?.results?.[0]?.previewUrl;if(!/^https:\/\//.test(u||''))return fail();delete window[cb];sc.remove();if(audio!==a)return;a.src=u;a.play().then(()=>{note='In riproduzione. Lancia la domanda quando vuoi.';draw()}).catch(()=>{note='Tocca di nuovo per ascoltare.';draw()})};
+    sc.onerror=()=>{clearTimeout(to);fail()};note='Carico l’anteprima…';draw();
+    sc.src='https://itunes.apple.com/search?country=IT&entity=song&limit=1&term='+encodeURIComponent(s)+'&callback='+cb;document.body.append(sc)}
+  const url=()=>location.origin+location.pathname+location.search+'#s-'+H.room;
+  function qr(){const q=qrcode(0,'M');q.addData(url());q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+  function draw(){
+    const R=ROUNDS[H.r],p=H.phase,inQ=['ready','q','rev'].includes(p);
+    let a='';
+    if(p==='lobby'){
+      a=`<div class="card"><h2>Fai entrare le coppie</h2><div class="qr">${qr()}</div><p class="link">${E(url())}</p><button class="sm" data-a="copy">Copia il link</button></div>
+      <div class="card"><h2>Scegli la manche</h2>${ROUNDS.map((x,i)=>`<p><button class="${H.done[i]?'ghost':'go'}" style="width:100%" data-a="round" data-i="${i}" ${H.done[i]||!H.teams.length?'disabled':''}>${i+1}. ${x.n}${H.done[i]?' (giocata)':''}</button></p>`).join('')}
+      <p>${H.teams.length?'':'Le manche si attivano quando c’è almeno una coppia. '}Sondaggio anonimo per «Cento noi»: <strong>${H.sn} ${H.sn===1?'risposta':'risposte'}</strong>.</p><button class="sm" data-a="mysv">Rispondi anche tu al sondaggio</button></div>`;
+    }else if(inQ){
+      const ok=good(),v=R.survey?H.sv[H.i]:null;
+      a=`<div class="card"><p><strong>${R.n}</strong>, domanda ${H.i+1} di 10${p==='q'&&!R.flip?'':''}</p>
+      ${H.i===0&&p==='ready'?`<p>${R.d}</p>`:''}<h2>${E(Q().t)}</h2>
+      ${lastFlip()?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia, chi sbaglia va a zero, chi non risponde resta com’è.</p>':R.flip&&p!=='ready'?`<p>Vale <strong>${H.mult*200} punti</strong> (×${H.mult}).</p>`:''}
+      ${Q().o.map((o,i)=>`<div class="ans ${ok.includes(i)?'right':''}"><span>${L[i]}. ${E(o)}${ok.includes(i)?' (giusta)':''}</span>${v?`<span>${v[i]} voti</span>`:''}</div>`).join('')}
+      ${!ok.length?'<p><strong>Nessuno ha compilato il sondaggio:</strong> questa domanda non assegna punti.</p>':''}
+      ${R.music&&p!=='rev'?`<p>Canzone: <strong>${E(Q().s)}</strong></p><div class="row"><button class="sm" data-a="play">Ascolta anteprima</button><a style="color:inherit;font-weight:700" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(Q().s)}">Cerca su YouTube</a></div><p>${E(note)}</p>`:''}
+      ${p==='q'?'<p class="big" id="left" style="font-size:44px"></p>':''}</div>
+      <p>${p==='ready'?'<button class="go" data-a="launch">Lancia la domanda</button>':p==='q'?'<button class="go" data-a="reveal">Chiudi e mostra la risposta</button>':`<button class="go" data-a="next">${H.i<9?'Prossima domanda':'Fine manche'}</button>`}</p>
+      ${p==='q'?'<button class="ghost sm" data-a="cancel">Annulla e rilancia dopo</button>':p==='ready'?'<button class="ghost sm" data-a="pause">Torna al menu</button>':''}`;
+    }else a=`<div class="card"><h2>Partita finita</h2><p>La classifica finale è su tutti i telefoni.</p></div>`;
+    const live=inQ&&p!=='ready'?`<div class="card"><h2>Risposte in diretta</h2>${H.teams.map(t=>{const x=H.picks[t.id];return`<div class="ans"><span>${E(t.n)}</span><span>${x?`${L[x.c]} ${good().includes(x.c)?'giusta':'sbagliata'}, ${(x.ms/1000).toFixed(1).replace('.',',')} s`:p==='q'?'in attesa':'non ha risposto'}${p==='rev'?`, ${H.gain[t.id]>0?'+':''}${fmt(H.gain[t.id])}`:''}</span></div>`}).join('')}</div>`:'';
+    const side=`${live}<div class="card"><h2>Classifica</h2>${H.teams.length?rankHTML(H.teams):'<p>Ancora nessuna coppia iscritta.</p>'}</div>
+      ${p==='lobby'&&H.teams.length?`<div class="card"><h2>Gestisci le coppie</h2>${H.teams.map(t=>`<div class="ans" style="align-items:center"><span>${E(t.n)}</span><button class="sm" data-a="del" data-i="${t.id}">${confirmDel===t.id?'Confermi?':'Togli'}</button></div>`).join('')}</div>`:''}
+      ${p==='lobby'||p==='final'?`<button class="ghost sm" data-a="end">${confirmEnd?'Sicuro? Cancella coppie e punti':'Chiudi e ricomincia da capo'}</button>`:''}`;
+    paint(`<div class="bar"><span>Sala regia</span><span>${H.teams.length} ${H.teams.length===1?'coppia':'coppie'}</span></div><div class="grid"><section>${a}</section><section>${side}</section></div>`);
+    clearInterval(tick);if(p==='q'){const f=()=>{const s=Math.ceil((H.end-1500-Date.now())/1000);const el=$('#left');if(el)el.textContent=s>ROUNDS[H.r].sec?'Gira il flipperone…':Math.max(0,s)+' s';if(Date.now()>=H.end)reveal()};f();tick=setInterval(f,200)}
+  }
+  app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a,i=b.dataset.i;
+    if(k!=='end')confirmEnd=false;if(k!=='del')confirmDel='';
+    if(k==='round'){H.r=+i;H.i=H.at?.[i]||0;H.phase='ready';push()}
+    if(k==='launch')launch();if(k==='reveal')reveal();if(k==='next')next();if(k==='play')preview();
+    if(k==='cancel'){H.phase='ready';H.picks={};push()}
+    if(k==='pause'){stopAudio();H.at={...H.at,[H.r]:H.i};H.phase='lobby';push()}
+    if(k==='copy'){try{await navigator.clipboard.writeText(url());b.textContent='Link copiato'}catch{b.textContent='Tieni premuto sul link per copiarlo'}}
+    if(k==='del'){if(confirmDel===i){H.teams=H.teams.filter(t=>t.id!==i);confirmDel='';push()}else{confirmDel=i;draw()}}
+    if(k==='mysv')survey(A=>{A.forEach((c,q)=>H.sv[q][c]++);H.sn++;push()},()=>draw());
+    if(k==='end'){if(!confirmEnd){confirmEnd=true;return draw()}N.pub(base()+'/state',{v:Date.now()+1,p:'closed',teams:[]},true);N.pub(base()+'/state',null,true);H=fresh();save();setTimeout(()=>location.reload(),900)}
+  };
+  save();start();draw();
+}
+/* sondaggio, usato da giocatori e conduttore */
+function survey(done,cancel){
+  const A=[];const step=()=>{const i=A.length;if(i===SURVEY.length)return done(A);const[t,o]=SURVEY[i];
+    paint(`<div class="bar"><span>Sondaggio anonimo</span><span>${i+1} di ${SURVEY.length}</span></div><h2>${E(t)}</h2><div class="opts">${o.map((x,k)=>`<button data-s="${k}"><b>${L[k]}</b>${E(x)}</button>`).join('')}</div><p></p><button class="ghost sm" data-s="x">${i?'Indietro':'Più tardi'}</button>`,true);
+    app.querySelectorAll('[data-s]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.s;if(k==='x'){if(A.length){A.pop();step()}else{last='';cancel()}}else{A.push(+k);step()}});scrollTo(0,0)};step()}
+
+/* ================= GIOCATORI ================= */
+function player(room){
+  const K='qz_p_'+room,P=ls.get(K)||{pid:uid(12),out:[],sv:0};P.out||=[];const save=()=>ls.set(K,P);save();
+  const base='quizzone-capodanno/'+room;let S=null,busy=false,timer,joinTo=null,spinner;
+  const N=net([base+'/state',base+'/ack/'+P.pid],(t,m)=>{
+    if(t.endsWith('/state')){if(!S||m.v>S.v){S=m;render()}}
+    else{P.out=P.out.filter(x=>x.id!==m.id);save();render()}},()=>flush());
+  function flush(){P.out.forEach(m=>N.pub(base+'/in/'+P.pid,m))}
+  setInterval(()=>P.out.length&&flush(),2500);
+  const send=m=>{m.id=uid(12);P.out.push(m);save();flush()};
+  const mine=()=>S?.teams.find(t=>t.m.some(x=>x.p===P.pid));
+  function render(){
+    if(busy&&!(S&&S.p==='q'))return;busy=false;clearInterval(timer);clearInterval(spinner);
+    if(!S)return paint(`<h1>Quizzone di Capodanno</h1><p>Mi collego alla partita…</p>`);
+    if(S.p==='closed')return paint(`<h1>Partita chiusa</h1><p>Grazie per aver giocato. Buon anno!</p>`);
+    const me=mine();
+    if(!me){const f=document.activeElement;if(f&&f.tagName==='INPUT'&&$('#join')){syncTeams();return}return joinView()}
+    const top=`<div class="bar"><span>${E(me.n)}</span><span>${fmt(me.s)} punti</span></div>`;
+    if(S.p==='q')return question(me,top);
+    if(S.p==='rev'){const g=S.gain[me.id]||0,c=S.picks[me.id],ok=S.ok.includes(c);
+      return paint(`${top}<h1>${c===undefined?'Tempo scaduto':!S.ok.length?'Domanda annullata':ok?'Giusto!':'Sbagliato'}</h1><p class="big">${g>0?'+':''}${fmt(g)} punti</p><div class="card"><p>${E(S.t)}</p>${S.o.map((o,i)=>`<div class="ans ${S.ok.includes(i)?'right':''}"><span>${E(o)}${i===c?' (la vostra)':''}</span>${S.votes?`<span>${S.votes[i]} voti</span>`:''}</div>`).join('')}</div><div class="card"><h2>Classifica</h2>${rankHTML(S.teams,me.id)}</div>`)}
+    if(S.p==='ready'){const R=ROUNDS[S.r];return paint(`${top}<h1>${R.n}</h1><p>${R.d}</p><p class="big">Domanda ${S.i+1} di 10</p>${R.flip&&S.i===9?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia i punti, chi sbaglia li perde tutti. Se non rispondete, restate come siete.</p>':'<p>Occhio, sta per partire.</p>'}`)}
+    if(S.p==='final'){const w=[...S.teams].sort((a,b)=>b.s-a.s),ex=w.filter(t=>t.s===w[0].s);return paint(`${top}<h1>${ex.some(t=>t.id===me.id)?'Avete vinto!':(ex.length>1?'Vincono ':'Vince ')+ex.map(t=>E(t.n)).join(' e ')}</h1><div class="card">${rankHTML(S.teams,me.id)}</div>`)}
+    paint(`${top}<h1>Siete dentro</h1>${me.m.length<2?'<p>Manca il tuo compagno: fagli inquadrare il QR e scegliere la vostra coppia.</p>':''}
+      ${P.sv<2?`<div class="card"><h2>${P.sv?'E il tuo compagno?':'Sondaggio anonimo'}</h2><p>${P.sv?'Se gioca con questo telefono, passaglielo e fallo rispondere.':'Dieci domande veloci: serviranno per la manche «Cento noi». Nessuno vedrà chi ha risposto cosa.'}</p><button class="go" id="sv">${P.sv?'Fai rispondere il compagno':'Rispondi'}</button></div>`:''}
+      <div class="card"><h2>Classifica</h2>${rankHTML(S.teams,me.id)}</div>`);
+    const b=$('#sv');if(b)b.onclick=()=>{busy=true;survey(a=>{busy=false;P.sv++;send({k:'sv',a});last='';render()},()=>{busy=false;render()})};
+  }
+  const free=()=>S.teams.filter(t=>t.m.length<2);
+  const teamBtns=()=>free().map(t=>`<button type="button" class="ghost" style="width:100%;margin-bottom:10px" data-t="${E(t.id)}">Entro con ${E(t.m.map(x=>x.n).join(''))} (${E(t.n)})</button>`).join('');
+  function syncTeams(){const b=$('#free');if(b){b.innerHTML=teamBtns();$('#fb').hidden=!free().length;bind()}}
+  function bind(){app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t))}
+  function go(team){const n=$('#n').value.trim();if(!n){$('#e').textContent='Scrivi prima il tuo nome.';$('#n').focus();return}
+    P.name=n;send({k:'join',name:n,team,tn:team?'':$('#tn').value,mate:team?'':$('#mate').value});document.activeElement?.blur();last='';render()}
+  function joinView(){
+    if(P.out.some(m=>m.k==='join'))return paint(`<h1>Quizzone di Capodanno</h1><p>Ti sto iscrivendo…</p>`);
+    if(!paint(`<h1>Quizzone di Capodanno</h1><form class="card" id="join"><label>Come ti chiami?<input id="n" maxlength="18" autocomplete="off" value="${E(P.name)}"></label><p id="e" role="alert"></p>
+      <div id="fb" ${free().length?'':'hidden'}><h2>Il tuo compagno è già qui?</h2><div id="free">${teamBtns()}</div></div>
+      <h2>Crea una coppia nuova</h2><label>Nome della coppia<input id="tn" maxlength="24" autocomplete="off"></label><label>Nome del compagno <small>(solo se usate un telefono in due)</small><input id="mate" maxlength="18" autocomplete="off"></label><button class="go">Iscrivi la coppia</button></form>`))return;
+    bind();$('#join').onsubmit=e=>{e.preventDefault();go(null)}}
+  function question(me,top){
+    if(P.qid!==S.qid){P.qid=S.qid;P.t0=Date.now()+(S.mult!==null?3000:0);P.c=null;save()}
+    const wait=P.t0-Date.now();
+    if(wait>0){paint(`${top}<h1>Flipperone</h1><div class="reel" id="reel" aria-hidden="true">×1</div>`);
+      spinner=setInterval(()=>{const l=P.t0-Date.now(),r=$('#reel');if(!r)return;if(l<=0){clearInterval(spinner);return render()}r.textContent=l<1300?(S.mult?'×'+S.mult:'×2 o 0'):'×'+(1+Math.floor(Math.random()*5))},110);return}
+    const done=S.ans.includes(me.id)||P.c!==null,late=Date.now()-P.t0>=S.sec*1000;
+    paint(`${top}<div class="time"><i id="tb"></i></div>${S.mult?`<p><strong>Vale ${S.mult*200} punti:</strong> chi sbaglia li perde.</p>`:S.mult===0?'<p><strong>Raddoppi o perdi tutto.</strong></p>':''}<h2>${E(S.t)}</h2><div class="opts">${S.o.map((o,i)=>`<button data-c="${i}" class="${P.c===i?'sel':''}" ${done||late?'disabled':''}><b>${L[i]}</b>${E(o)}</button>`).join('')}</div><p></p><p role="status">${done?(P.c===null?'Il tuo compagno ha già risposto.':'Risposta inviata. Vediamo gli altri…'):late?'Tempo scaduto.':''}</p>`);
+    app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(P.c!==null)return;P.c=+b.dataset.c;send({k:'ans',qid:S.qid,c:P.c,ms:Date.now()-P.t0});render()});
+    const f=()=>{const x=1-(Date.now()-P.t0)/(S.sec*1000),b=$('#tb');if(b)b.style.width=Math.max(0,x*100)+'%';if(x<=0){clearInterval(timer);if(!late)render()}};f();if(!late)timer=setInterval(f,100)}
+  render();
+}
+}
+</script></body></html>

@@ -1,0 +1,3 @@
+const fs=require('fs');const esc=s=>s.replace(/<\/script/gi,'<\\/script').replace(/\/\/# sourceMappingURL.*/g,'');
+const lib=['node_modules/mqtt/dist/mqtt.min.js','node_modules/qrcode-generator/qrcode.js'].map(f=>esc(fs.readFileSync(f,'utf8'))).join('\n;\n');
+fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',fs.readFileSync('src.html','utf8').replace('/*LIB*/',()=>lib));
