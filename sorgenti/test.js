@@ -5,7 +5,7 @@ http.createServer((q,r)=>{r.setHeader('content-type','text/html');r.end(fs.readF
 const br=await chromium.launch(),U='http://localhost:8800/?broker=ws://localhost:8801,ws://localhost:8802',errs=[];
 const pg=async(w,h)=>{const c=await br.newContext({viewport:{width:w,height:h}});const p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.message));return p};
 const H=await pg(390,844);await H.goto(U+'#conduttore');await H.fill('#pin','1');await H.click('.go');console.log('pin errato:',await H.textContent('#e'));
-await H.fill('#pin','5150');await H.click('.go');const link=await H.textContent('.link');
+await H.fill('#pin','024');await H.click('.go');const link=await H.textContent('.link');
 const names=[['Anna','Luca'],['Bea','Marco'],['Carla','Ivo'],['Dora','Elsa'],['Fede','Gio']],P=[];
 for(const[i,[a,m]]of names.entries()){const p=await pg(390,844);await p.goto(link);await p.fill('#n',a);await p.fill('#tn',i?'Coppia '+a:'I <b>Panettoni</b>');if(i)await p.fill('#mate',m);
  if(!i)await p.screenshot({path:'s_join.png'});await p.click('#join .go');await p.waitForSelector('text=Siete dentro');P.push(p)}
