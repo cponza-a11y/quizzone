@@ -51,7 +51,12 @@ const SURVEY=[
 ['Il tuo ruolo in una serata tra amici',['Chi organizza','Chi arriva tardi','Chi fa ridere','Chi va a casa presto']],
 ['Il proposito che non manterrai nel 2027',['Palestra','Mangiare sano','Meno telefono','Risparmiare']],
 ['Il superpotere che vorresti',['Teletrasporto','Leggere nel pensiero','Fermare il tempo','Mangiare senza ingrassare']],
-['Se il telefono è al 3%',['Panico totale','Cerco un caricatore ovunque','Pazienza, si spegne','Impossibile, ho sempre la batteria esterna']]];
+['Se il telefono è al 3%',['Panico totale','Cerco un caricatore ovunque','Pazienza, si spegne','Impossibile, ho sempre la batteria esterna']],
+['A mezzanotte e un minuto',['Bacio qualcuno','Mando messaggi','Brindo ancora','Penso al letto']],
+['Il conto in pizzeria',['Alla romana','Ognuno paga il suo','Offro io','Scusate, sono in bagno']],
+['La tua scusa per non uscire',['Ho mal di testa','Sono stanco morto','Domani lavoro presto','Dico la verità']],
+['Al karaoke',['Canto per primo','Solo in gruppo','Solo dopo due birre','Mai, nemmeno pagato']],
+['Il regalo riciclato',['Mai fatto','Una volta sola','Ogni Natale','Ne ho uno con me stasera']]];
 const ROUNDS=[
 {n:'Ma davvero?',d:'Curiosità assurde ma vere. Più sei veloce, più punti fai.',sec:20,q:[
 {t:'Quante ore al giorno dorme, circa, un koala?',o:['8','12','16','20'],g:3},
@@ -63,13 +68,57 @@ const ROUNDS=[
 {t:'Quanto durò, circa, la guerra più corta della storia?',o:['38 minuti','9 ore','2 giorni','Una settimana'],g:0},
 {t:'Su quale pianeta un giorno dura più di un anno?',o:['Marte','Giove','Venere','Nettuno'],g:2},
 {t:'Cosa fanno a volte le lontre marine mentre dormono?',o:['Russano','Si tengono per mano','Nuotano in cerchio','Succhiano il pollice'],g:1},
-{t:'In Danimarca, a Capodanno, cosa si lancia contro la porta degli amici?',o:['Uova','Palle di neve','Aringhe','Piatti'],g:3}]},
+{t:'In Danimarca, a Capodanno, cosa si lancia contro la porta degli amici?',o:['Uova','Palle di neve','Aringhe','Piatti'],g:3},
+{t:'Cosa significa «karaoke» in giapponese?',o:['Voce stonata','Notte allegra','Orchestra vuota','Microfono aperto'],g:2},
+{t:'Di che colore è la lingua della giraffa?',o:['Viola scuro','Giallo','Verde','Bianco'],g:0},
+{t:'Da chi prende il nome il Bluetooth?',o:['Un pirata','Un re danese','Un pesce','Un dentista'],g:1},
+{t:'Che mestiere faceva uno degli inventori della macchina per lo zucchero filato?',o:['Il pasticciere','Il pompiere','Il parrucchiere','Il dentista'],g:3},
+{t:'Chi partorisce tra i cavallucci marini?',o:['La femmina','Il maschio','Tutti e due','Nessuno, si dividono in due'],g:1},
+{t:'In quale Paese il pranzo di Natale tipico è il pollo fritto?',o:['Giappone','Messico','Norvegia','India'],g:0},
+{t:'Di che colore è la scatola nera degli aerei?',o:['Nera','Gialla','Arancione','Blu'],g:2},
+{t:'Dove hanno le orecchie i grilli?',o:['Sulle antenne','Sulle ali','Sulla pancia','Sulle zampe'],g:3},
+{t:'Contando i territori d’oltremare, quale Paese ha più fusi orari?',o:['Russia','Francia','Stati Uniti','Cina'],g:1},
+{t:'Con cosa lavavano i panni gli antichi Romani?',o:['Con l’urina','Con il vino','Con il miele','Con il latte'],g:0},
+{t:'Perché i fenicotteri sono rosa?',o:['Per il sole','Per l’acqua salata','Per l’età','Per quello che mangiano'],g:3},
+{t:'In Colombia, a Capodanno, con cosa si fa il giro dell’isolato per viaggiare di più?',o:['Un ombrello aperto','Un mappamondo','Una valigia vuota','Le pinne ai piedi'],g:2},
+{t:'Quale animale può vivere giorni senza la testa?',o:['Lo scarafaggio','La lucertola','Il granchio','La rana'],g:0},
+{t:'In Spagna, quale giorno porta sfortuna?',o:['Venerdì 17','Martedì 13','Lunedì 13','Sabato 17'],g:1},
+{t:'Qual è il deserto più grande del mondo?',o:['Sahara','Gobi','Kalahari','Antartide'],g:3},
+{t:'Secondo uno studio del 2011, qual è il cibo più rubato nei negozi del mondo?',o:['Il cioccolato','Il formaggio','La carne','Il caffè'],g:1},
+{t:'Di quanto può allungarsi la torre Eiffel quando fa caldo?',o:['Circa 15 centimetri','Circa 2 metri','Circa 5 metri','Per niente'],g:0},
+{t:'In Brasile, di che colore ci si veste a Capodanno?',o:['Rosso','Nero','Bianco','Verde'],g:2},
+{t:'Cosa mangiano gli spagnoli a mezzanotte di Capodanno?',o:['12 olive','7 datteri','3 mandarini','12 chicchi d’uva'],g:3},
+{t:'Quale Paese festeggia per primo il Capodanno?',o:['Giappone','Australia','Kiribati','Nuova Zelanda'],g:2}]},
 {n:'Cento noi',d:'Indovinate la risposta più votata dal tavolo.',sec:25,survey:1,q:SURVEY.map(([t,o])=>({t,o}))},
 {n:'Flipperone',d:'Vero o falso. Il flipperone decide quanto vale la domanda: chi sbaglia perde.',sec:15,flip:1,q:[
 ['I pinguini hanno le ginocchia.',1],['Dalla Luna si vede a occhio nudo la Muraglia cinese.',0],['Le banane sono leggermente radioattive.',1],
 ['Gli struzzi, quando hanno paura, mettono la testa sotto la sabbia.',0],['Il sangue dei polpi è blu.',1],['I pesci rossi hanno una memoria di tre secondi.',0],
 ['Nell’Ottocento il ketchup fu venduto come medicina.',1],['Napoleone era molto più basso della media del suo tempo.',0],['Sulla Terra ci sono più alberi che stelle nella Via Lattea.',1],
-['Cleopatra visse più vicina allo sbarco sulla Luna che alla costruzione della piramide di Cheope.',1]].map(([t,v])=>({t,o:['Vero','Falso'],g:v?0:1}))}];
+['Cleopatra visse più vicina allo sbarco sulla Luna che alla costruzione della piramide di Cheope.',1],
+['I tori si infuriano per il colore rosso.',0],
+['Gli squali esistono da prima degli alberi.',1],
+['Usiamo solo il 10% del nostro cervello.',0],
+['Le impronte digitali dei koala somigliano alle nostre.',1],
+['I gatti non sentono il sapore dolce.',1],
+['I vichinghi in battaglia portavano elmi con le corna.',0],
+['In Svizzera è vietato tenere un porcellino d’India da solo.',1],
+['Un fulmine non colpisce mai due volte lo stesso posto.',0],
+['I pipistrelli sono ciechi.',0],
+['Su Marte i tramonti sono blu.',1],
+['Einstein a scuola era un disastro in matematica.',0],
+['Venere è più calda di Mercurio.',1],
+['Una gomma ingoiata resta nello stomaco sette anni.',0],
+['I delfini dormono con metà cervello alla volta.',1],
+['Il camaleonte cambia colore soprattutto per mimetizzarsi.',0],
+['Nintendo è stata fondata nell’Ottocento.',1],
+['Gli antichi Romani mangiavano già la carbonara.',0],
+['Il croissant discende da un dolce austriaco.',1],
+['Nell’emisfero sud l’acqua dello sciacquone gira sempre al contrario.',0],
+['A Oxford si insegnava già prima che nascesse l’impero azteco.',1]].map(([t,v])=>({t,o:['Vero','Falso'],g:v?0:1}))}];
+const COME=`<div class="card"><h2>Come si gioca</h2><p>Si gioca a coppie, con il telefono. Tre manche, e alla fine vince chi ha più punti.</p>
+<p><strong>Ma davvero?</strong> Domande su curiosità assurde ma vere. Più siete veloci, più punti fate.</p>
+<p><strong>Cento noi.</strong> Prima rispondete tutti a un sondaggio anonimo, poi indovinate la risposta più votata dal tavolo.</p>
+<p><strong>Flipperone.</strong> Vero o falso, con i punti decisi dalla sorte. Chi sbaglia li perde, e all’ultima domanda si raddoppia o si perde tutto.</p></div>`;
 /* ============ fine domande ============ */
 
 const $=s=>document.querySelector(s),app=$('#app');
@@ -100,7 +149,7 @@ const room=(location.hash.match(/^#s-([a-z0-9]{8})$/)||[])[1];
 addEventListener('hashchange',()=>location.reload());
 if(location.hash==='#conduttore')hostGate();else if(room)player(room);else home();
 
-function home(){paint(`<h1>Quizzone di Capodanno</h1><p>Per giocare inquadra il QR che ti mostra il conduttore.</p><button class="ghost" id="h">Sono il conduttore</button>`);$('#h').onclick=()=>{location.hash='conduttore'}}
+function home(){paint(`<h1>Quizzone di Capodanno</h1><p>Per giocare inquadra il QR che ti mostra il conduttore.</p>${COME}<button class="ghost" id="h">Sono il conduttore</button>`);$('#h').onclick=()=>{location.hash='conduttore'}}
 
 /* ================= CONDUTTORE ================= */
 function hostGate(){
@@ -111,17 +160,19 @@ function hostGate(){
 }
 function host(){
   const fresh=()=>({room:uid(8),phase:'lobby',teams:[],sv:SURVEY.map(()=>[0,0,0,0]),sn:0,seen:[],r:0,i:0,done:ROUNDS.map(()=>0),picks:{},v:0});
-  let H=ls.get('qz_host')||fresh(),tick,confirmEnd=false,confirmDel='';
+  let H=ls.get('qz_host')||fresh(),tick,confirmEnd=false,confirmDel='',confirmClose=false;
   /* partite salvate quando le manche erano quattro: toglie la terza */
   if(H.done.length===4){H.done.splice(2,1);if(H.at)H.at={0:H.at[0],1:H.at[1],2:H.at[3]};if(H.r===2){H.r=0;H.i=0;H.picks={};if(H.phase!=='final')H.phase='lobby'}else if(H.r===3)H.r=2;if(H.phase==='lobby'&&H.done.every(Boolean))H.phase='final'}
+  while(H.sv.length<SURVEY.length)H.sv.push([0,0,0,0]);
   const base=()=>'quizzone-capodanno/'+H.room;
   let N=null;
   const save=()=>ls.set('qz_host',H);
   const Q=()=>ROUNDS[H.r].q[H.i];
   const good=()=>{const R=ROUNDS[H.r];if(!R.survey)return[Q().g];const v=H.sv[H.i],m=Math.max(...v);return m?v.flatMap((x,i)=>x===m?[i]:[]):[]};
-  const lastFlip=()=>ROUNDS[H.r].flip&&H.i===9;
+  const count=()=>ROUNDS[H.r].q.length;
+  const lastFlip=()=>ROUNDS[H.r].flip&&(H.last||H.i===count()-1);
   function wire(){
-    const R=ROUNDS[H.r],p=H.phase,w={v:H.v=Math.max(Date.now(),H.v+1),p,r:H.r,i:H.i,sn:H.sn,teams:H.teams};
+    const R=ROUNDS[H.r],p=H.phase,w={v:H.v=Math.max(Date.now(),H.v+1),p,r:H.r,i:H.i,last:!!lastFlip(),sn:H.sn,teams:H.teams};
     if(p==='q'||p==='rev')Object.assign(w,{qid:H.qid,t:Q().t,o:Q().o,sec:R.sec,mult:H.mult,ans:Object.keys(H.picks)});
     if(p==='rev'){w.ok=good();w.gain=H.gain;w.votes=R.survey?H.sv[H.i]:null;w.picks=Object.fromEntries(Object.entries(H.picks).map(([k,x])=>[k,x.c]))}
     return w}
@@ -163,7 +214,8 @@ function host(){
         else if(y)g=Math.round((500+500*(1-x.ms/(R.sec*1000)))/10)*10}
       g=Math.max(-t.s,g);t.s+=g;H.gain[t.id]=g}
     H.phase='rev';push()}
-  function next(){if(H.i<9){H.i++;H.phase='ready'}else{H.done[H.r]=1;H.phase=H.done.every(Boolean)?'final':'lobby'}H.picks={};push()}
+  function next(){if(H.last||H.i>=count()-1)return closeRound();H.i++;H.phase='ready';H.picks={};push()}
+  function closeRound(){H.done[H.r]=1;H.last=0;H.picks={};H.phase=H.done.every(Boolean)?'final':'lobby';push()}
   const url=()=>location.origin+location.pathname+location.search+'#s-'+H.room;
   function qr(){const q=qrcode(0,'M');q.addData(url());q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
   function draw(){
@@ -172,17 +224,20 @@ function host(){
     if(p==='lobby'){
       a=`<div class="card"><h2>Fai entrare le coppie</h2><div class="qr">${qr()}</div><p class="link">${E(url())}</p><button class="sm" data-a="copy">Copia il link</button></div>
       <div class="card"><h2>Scegli la manche</h2>${ROUNDS.map((x,i)=>`<p><button class="${H.done[i]?'ghost':'go'}" style="width:100%" data-a="round" data-i="${i}" ${H.done[i]||!H.teams.length?'disabled':''}>${i+1}. ${x.n}${H.done[i]?' (giocata)':''}</button></p>`).join('')}
-      <p>${H.teams.length?'':'Le manche si attivano quando c’è almeno una coppia. '}Sondaggio anonimo per «Cento noi»: <strong>${H.sn} ${H.sn===1?'risposta':'risposte'}</strong>.</p><button class="sm" data-a="mysv">Rispondi anche tu al sondaggio</button></div>`;
+      <p>${H.teams.length?'':'Le manche si attivano quando c’è almeno una coppia. '}Sondaggio anonimo per «Cento noi»: <strong>${H.sn} ${H.sn===1?'risposta':'risposte'}</strong>.</p><button class="sm" data-a="mysv">Rispondi anche tu al sondaggio</button></div>${COME}`;
     }else if(inQ){
       const ok=good(),v=R.survey?H.sv[H.i]:null;
-      a=`<div class="card"><p><strong>${R.n}</strong>, domanda ${H.i+1} di 10${p==='q'&&!R.flip?'':''}</p>
+      a=`<div class="card"><p><strong>${R.n}</strong>, domanda ${H.i+1} di ${count()}</p>
       ${H.i===0&&p==='ready'?`<p>${R.d}</p>`:''}<h2>${E(Q().t)}</h2>
       ${lastFlip()?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia, chi sbaglia va a zero, chi non risponde resta com’è.</p>':R.flip&&p!=='ready'?`<p>Vale <strong>${H.mult*200} punti</strong> (×${H.mult}).</p>`:''}
       ${Q().o.map((o,i)=>`<div class="ans ${ok.includes(i)?'right':''}"><span>${L[i]}. ${E(o)}${ok.includes(i)?' (giusta)':''}</span>${v?`<span>${v[i]} voti</span>`:''}</div>`).join('')}
       ${!ok.length?'<p><strong>Nessuno ha compilato il sondaggio:</strong> questa domanda non assegna punti.</p>':''}
       ${p==='q'?'<p class="big" id="left" style="font-size:44px"></p>':''}</div>
-      <p>${p==='ready'?'<button class="go" data-a="launch">Lancia la domanda</button>':p==='q'?'<button class="go" data-a="reveal">Chiudi e mostra la risposta</button>':`<button class="go" data-a="next">${H.i<9?'Prossima domanda':'Fine manche'}</button>`}</p>
-      ${p==='q'?'<button class="ghost sm" data-a="cancel">Annulla e rilancia dopo</button>':p==='ready'?'<button class="ghost sm" data-a="pause">Torna al menu</button>':''}`;
+      <p>${p==='ready'?'<button class="go" data-a="launch">Lancia la domanda</button>':p==='q'?'<button class="go" data-a="reveal">Chiudi e mostra la risposta</button>':`<button class="go" data-a="next">${H.last||H.i>=count()-1?'Fine manche':'Prossima domanda'}</button>`}</p>
+      <div class="row">${p==='q'?'<button class="ghost sm" data-a="cancel">Annulla e rilancia dopo</button>':''}
+      ${p==='ready'&&R.flip&&H.i<count()-1?`<button class="ghost sm" data-a="last">${H.last?'Non è più l’ultima':'Falla diventare l’ultima: raddoppia o perdi tutto'}</button>`:''}
+      ${p==='ready'||(p==='rev'&&!H.last&&H.i<count()-1)?`<button class="ghost sm" data-a="close">${confirmClose?'Sicuro? Tocca ancora per chiuderla':'Chiudi la manche'}</button>`:''}
+      ${p==='ready'?'<button class="ghost sm" data-a="pause">Torna al menu</button>':''}</div>`;
     }else a=`<div class="card"><h2>Partita finita</h2><p>La classifica finale è su tutti i telefoni.</p></div>`;
     const live=inQ&&p!=='ready'?`<div class="card"><h2>Risposte in diretta</h2>${H.teams.map(t=>{const x=H.picks[t.id];return`<div class="ans"><span>${E(t.n)}</span><span>${x?`${L[x.c]} ${good().includes(x.c)?'giusta':'sbagliata'}, ${(x.ms/1000).toFixed(1).replace('.',',')} s`:p==='q'?'in attesa':'non ha risposto'}${p==='rev'?`, ${H.gain[t.id]>0?'+':''}${fmt(H.gain[t.id])}`:''}</span></div>`}).join('')}</div>`:'';
     const side=`${live}<div class="card"><h2>Classifica</h2>${H.teams.length?rankHTML(H.teams):'<p>Ancora nessuna coppia iscritta.</p>'}</div>
@@ -192,9 +247,11 @@ function host(){
     clearInterval(tick);if(p==='q'){const f=()=>{const s=Math.ceil((H.end-1500-Date.now())/1000);const el=$('#left');if(el)el.textContent=s>ROUNDS[H.r].sec?'Gira il flipperone…':Math.max(0,s)+' s';if(Date.now()>=H.end)reveal()};f();tick=setInterval(f,200)}
   }
   app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a,i=b.dataset.i;
-    if(k!=='end')confirmEnd=false;if(k!=='del')confirmDel='';
-    if(k==='round'){H.r=+i;H.i=H.at?.[i]||0;H.phase='ready';push()}
+    if(k!=='end')confirmEnd=false;if(k!=='del')confirmDel='';if(k!=='close')confirmClose=false;
+    if(k==='round'){H.r=+i;H.i=H.at?.[i]||0;H.last=0;H.phase='ready';push()}
     if(k==='launch')launch();if(k==='reveal')reveal();if(k==='next')next();
+    if(k==='close'){if(confirmClose){confirmClose=false;closeRound()}else{confirmClose=true;draw()}}
+    if(k==='last'){H.last=H.last?0:1;push()}
     if(k==='cancel'){H.phase='ready';H.picks={};push()}
     if(k==='pause'){H.at={...H.at,[H.r]:H.i};H.phase='lobby';push()}
     if(k==='copy'){try{await navigator.clipboard.writeText(url());b.textContent='Link copiato'}catch{b.textContent='Tieni premuto sul link per copiarlo'}}
@@ -231,11 +288,11 @@ function player(room){
     if(S.p==='q')return question(me,top);
     if(S.p==='rev'){const g=S.gain[me.id]||0,c=S.picks[me.id],ok=S.ok.includes(c);
       return paint(`${top}<h1>${c===undefined?'Tempo scaduto':!S.ok.length?'Domanda annullata':ok?'Giusto!':'Sbagliato'}</h1><p class="big">${g>0?'+':''}${fmt(g)} punti</p><div class="card"><p>${E(S.t)}</p>${S.o.map((o,i)=>`<div class="ans ${S.ok.includes(i)?'right':''}"><span>${E(o)}${i===c?' (la vostra)':''}</span>${S.votes?`<span>${S.votes[i]} voti</span>`:''}</div>`).join('')}</div><div class="card"><h2>Classifica</h2>${rankHTML(S.teams,me.id)}</div>`)}
-    if(S.p==='ready'){const R=ROUNDS[S.r];return paint(`${top}<h1>${R.n}</h1><p>${R.d}</p><p class="big">Domanda ${S.i+1} di 10</p>${R.flip&&S.i===9?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia i punti, chi sbaglia li perde tutti. Se non rispondete, restate come siete.</p>':'<p>Occhio, sta per partire.</p>'}`)}
+    if(S.p==='ready'){const R=ROUNDS[S.r];return paint(`${top}<h1>${R.n}</h1><p>${R.d}</p><p class="big">Domanda ${S.i+1}</p>${S.last?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia i punti, chi sbaglia li perde tutti. Se non rispondete, restate come siete.</p>':'<p>Occhio, sta per partire.</p>'}`)}
     if(S.p==='final'){const w=[...S.teams].sort((a,b)=>b.s-a.s),ex=w.filter(t=>t.s===w[0].s);return paint(`${top}<h1>${ex.some(t=>t.id===me.id)?'Avete vinto!':(ex.length>1?'Vincono ':'Vince ')+ex.map(t=>E(t.n)).join(' e ')}</h1><div class="card">${rankHTML(S.teams,me.id)}</div>`)}
     paint(`${top}<h1>Siete dentro</h1>${me.m.length<2?'<p>Manca il tuo compagno: fagli inquadrare il QR e scegliere la vostra coppia.</p>':''}
-      ${P.sv<2?`<div class="card"><h2>${P.sv?'E il tuo compagno?':'Sondaggio anonimo'}</h2><p>${P.sv?'Se gioca con questo telefono, passaglielo e fallo rispondere.':'Dieci domande veloci: serviranno per la manche «Cento noi». Nessuno vedrà chi ha risposto cosa.'}</p><button class="go" id="sv">${P.sv?'Fai rispondere il compagno':'Rispondi'}</button></div>`:''}
-      <div class="card"><h2>Classifica</h2>${rankHTML(S.teams,me.id)}</div>`);
+      ${P.sv<2?`<div class="card"><h2>${P.sv?'E il tuo compagno?':'Sondaggio anonimo'}</h2><p>${P.sv?'Se gioca con questo telefono, passaglielo e fallo rispondere.':'Quindici domande veloci: serviranno per la manche «Cento noi». Nessuno vedrà chi ha risposto cosa.'}</p><button class="go" id="sv">${P.sv?'Fai rispondere il compagno':'Rispondi'}</button></div>`:''}
+      <div class="card"><h2>Classifica</h2>${rankHTML(S.teams,me.id)}</div>${COME}`);
     const b=$('#sv');if(b)b.onclick=()=>{busy=true;survey(a=>{busy=false;P.sv++;send({k:'sv',a});last='';render()},()=>{busy=false;render()})};
   }
   const free=()=>S.teams.filter(t=>t.m.length<2);

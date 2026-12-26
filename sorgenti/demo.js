@@ -32,7 +32,7 @@ const el=i=>document.getElementById(i),show=v=>{el('two').dataset.v=v;el('th').s
 el('th').onclick=()=>show('h');el('tp').onclick=()=>show('p');
 boot(el('H'),'#conduttore',{qz_pin:'"5150"'});
 const wait=setInterval(()=>{const k=Object.keys(kept)[0];if(!k)return;clearInterval(wait);const base=k.replace('/state',''),R=n=>Math.floor(Math.random()*n);let id=0,seen='';
-[['I Panettoni','Giulia','Marco'],['Cotechino Power','Sara','Paolo'],['Le Lenticchie','Elena','Chiara'],['Zampone Express','Marta','Luca']].forEach(([tn,name,mate],i)=>{const say=m=>pub(base+'/in/bot'+i,JSON.stringify({id:'b'+(++id),...m}));say({k:'join',name,mate,tn});for(let j=0;j<2;j++)say({k:'sv',a:Array.from({length:10},()=>Math.min(R(4),R(4)))})});
+[['I Panettoni','Giulia','Marco'],['Cotechino Power','Sara','Paolo'],['Le Lenticchie','Elena','Chiara'],['Zampone Express','Marta','Luca']].forEach(([tn,name,mate],i)=>{const say=m=>pub(base+'/in/bot'+i,JSON.stringify({id:'b'+(++id),...m}));say({k:'join',name,mate,tn});for(let j=0;j<2;j++)say({k:'sv',a:Array.from({length:15},()=>Math.min(R(4),R(4)))})});
 const w=bus.connect();w.on('connect',()=>w.subscribe([base+'/state']));w.on('message',(t,b)=>{const S=JSON.parse(b);if(S.p==='q'&&S.qid!==seen){seen=S.qid;const f=S.mult!==null?3000:0;if(S.teams.some(t=>t.m.some(x=>!x.p.startsWith('bot')&&x.p)))show('p');for(let i=0;i<4;i++){const ms=2500+R(7000);setTimeout(()=>pub(base+'/in/bot'+i,JSON.stringify({id:'b'+(++id),k:'ans',qid:S.qid,c:R(S.o.length),ms})),f+ms)}}});
 boot(el('P'),'#s-'+base.split('/').pop(),{});},50);
 }</script>`;
