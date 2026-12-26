@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#d4002a">
-<title>Quizzone di Capodanno</title>
+<title>Giochi di Capodanno</title>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#d4002a;--dark:#8f001c;--yel:#ffd400;--ink:#22060c;--paper:#fff}
@@ -41,8 +41,8 @@ button:disabled{opacity:.45;cursor:default}:focus-visible{outline:4px solid #fff
 {
 /* ============ DOMANDE: si possono modificare qui. "g" = numero della risposta giusta (0 = prima) ============ */
 const PIN='5150';
-/* false = Quizzone completo, true = solo Cento noi, in coppia o da soli (lo imposta build.js) */
-const CENTO=false,TITLE=CENTO?'Cento noi':'Quizzone di Capodanno';
+/* due giochi in una pagina: #conduttore e #s-… sono il Quizzone, #centonoi e #c-… sono Cento noi */
+const CENTO=/^#c(entonoi$|-)/.test(location.hash),TITLE=CENTO?'Cento noi':'Quizzone di Capodanno';
 const SURVEY=[
 ['La pizza che ordini quando non vuoi pensarci',['Margherita','Diavola','Quattro formaggi','Una strana, sempre diversa']],
 ['L’ananas sulla pizza',['Reato','Si può provare','Mi piace e non mi vergogno','Solo se paga un altro']],
@@ -132,11 +132,10 @@ const ROUNDS=[
 ['Il croissant discende da un dolce austriaco.',1],
 ['Nell’emisfero sud l’acqua dello sciacquone gira sempre al contrario.',0],
 ['A Oxford si insegnava già prima che nascesse l’impero azteco.',1]].map(([t,v])=>({t,o:['Vero','Falso'],g:v?0:1}))}];
-if(CENTO)ROUNDS.splice(0,ROUNDS.length,ROUNDS[1]);
+ROUNDS.splice(0,ROUNDS.length,...ROUNDS.filter(r=>CENTO?r.survey:!r.survey));
 const SVR=ROUNDS.findIndex(r=>r.survey);
-const COME=CENTO?`<div class="card"><h2>Come si gioca</h2><p>Si gioca da soli o in coppia, con il telefono.</p><p><strong>Prima</strong> rispondete tutti a un sondaggio anonimo: gusti, manie e piccole verità.</p><p><strong>Poi</strong> a ogni domanda indovinate la risposta più votata dal tavolo, non la vostra. Più siete veloci, più punti fate.</p></div>`:`<div class="card"><h2>Come si gioca</h2><p>Si gioca a coppie, con il telefono. Tre manche, e alla fine vince chi ha più punti.</p>
+const COME=CENTO?`<div class="card"><h2>Come si gioca</h2><p>Si gioca da soli o in coppia, con il telefono.</p><p><strong>Prima</strong> rispondete tutti a un sondaggio anonimo: gusti, manie e piccole verità.</p><p><strong>Poi</strong> a ogni domanda indovinate la risposta più votata dal tavolo, non la vostra. Più siete veloci, più punti fate.</p></div>`:`<div class="card"><h2>Come si gioca</h2><p>Si gioca a coppie, con il telefono. Due manche, e alla fine vince chi ha più punti.</p>
 <p><strong>Ma davvero?</strong> Domande su curiosità assurde ma vere. Più siete veloci, più punti fate.</p>
-<p><strong>Cento noi.</strong> Prima rispondete tutti a un sondaggio anonimo, poi indovinate la risposta più votata dal tavolo.</p>
 <p><strong>Flipperone.</strong> Vero o falso, con i punti decisi dalla sorte. Chi sbaglia li perde, e all’ultima domanda si raddoppia o si perde tutto.</p></div>`;
 /* ============ fine domande ============ */
 
@@ -164,25 +163,28 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
 const rankHTML=(teams,me)=>`<ol class="rank">${[...teams].sort((a,b)=>b.s-a.s).map((t,i)=>`<li class="${t.id===me?'me':''}"><span class="n">${i+1}</span><span class="w"><strong>${E(t.n)}</strong>${t.solo?'':`<small>${t.m.map(x=>E(x.n)).join(' e ')}</small>`}</span><span class="p">${fmt(t.s)}</span></li>`).join('')}</ol>`;
 let last='';const paint=(h,force)=>{if(h===last&&!force)return false;last=h;app.innerHTML=h;return true};
 
-const room=(location.hash.match(/^#s-([a-z0-9]{8})$/)||[])[1];
+const room=(location.hash.match(/^#[sc]-([a-z0-9]{8})$/)||[])[1];
 addEventListener('hashchange',()=>location.reload());
-if(location.hash==='#conduttore')hostGate();else if(room)player(room);else home();
+if(['#conduttore','#centonoi'].includes(location.hash))hostGate();else if(room)player(room);else home();
 
-function home(){paint(`<h1>${TITLE}</h1><p>Per giocare inquadra il QR che ti mostra il conduttore.</p>${COME}<button class="ghost" id="h">Sono il conduttore</button>`);$('#h').onclick=()=>{location.hash='conduttore'}}
+function home(){paint(`<h1>Giochi di Capodanno</h1><p>Per giocare inquadra il QR che ti mostra il conduttore. Se conduci tu, scegli il gioco.</p>
+  <div class="card"><h2>Quizzone</h2><p>A coppie. Curiosità assurde ma vere, poi il Flipperone: vero o falso, con i punti decisi dalla sorte.</p><button class="go" data-h="conduttore">Scegli il Quizzone</button></div>
+  <div class="card"><h2>Cento noi</h2><p>Da soli o in coppia. Un sondaggio anonimo, poi si indovina la risposta più votata dal tavolo.</p><button class="go" data-h="centonoi">Scegli Cento noi</button></div>`);
+  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h})}
 
 /* ================= CONDUTTORE ================= */
 function hostGate(){
   document.body.classList.add('host');
   if(ls.get('qz_pin')===PIN)return host();
-  paint(`<h1>Sala regia</h1><form class="card" id="f"><label>Codice del conduttore<input id="pin" inputmode="numeric" autocomplete="off"></label><p id="e" role="alert"></p><button class="go">Entra</button></form>`);
+  paint(`<h1>${CENTO?'Cento noi':'Quizzone'}</h1><p>Sala regia</p><form class="card" id="f"><label>Codice del conduttore<input id="pin" inputmode="numeric" autocomplete="off"></label><p id="e" role="alert"></p><button class="go">Entra</button></form>`);
   $('#f').onsubmit=e=>{e.preventDefault();if($('#pin').value.trim()===PIN){ls.set('qz_pin',PIN);host()}else $('#e').textContent='Codice sbagliato, riprova.'};
 }
 function host(){
   const HK=CENTO?'qz_host_cento':'qz_host';
   const fresh=()=>({room:uid(8),phase:'lobby',teams:[],sv:SURVEY.map(()=>[0,0,0,0]),sn:0,seen:[],r:0,i:0,done:ROUNDS.map(()=>0),picks:{},v:0});
   let H=ls.get(HK)||fresh(),tick,confirmEnd=false,confirmDel='',confirmClose=false;
-  /* partite salvate quando le manche erano quattro: toglie la terza */
-  if(!CENTO&&H.done.length===4){H.done.splice(2,1);if(H.at)H.at={0:H.at[0],1:H.at[1],2:H.at[3]};if(H.r===2){H.r=0;H.i=0;H.picks={};if(H.phase!=='final')H.phase='lobby'}else if(H.r===3)H.r=2;if(H.phase==='lobby'&&H.done.every(Boolean))H.phase='final'}
+  /* partite salvate quando il Quizzone aveva più manche: restano la prima e l'ultima */
+  if(H.done.length>ROUNDS.length){const z=H.done.length-1;H.done=[H.done[0],H.done[z]];if(H.at)H.at={0:H.at[0],1:H.at[z]};if(H.r===z)H.r=1;else if(H.r){H.r=0;H.i=0;H.picks={};if(H.phase!=='final')H.phase='lobby'}if(H.phase==='lobby'&&H.done.every(Boolean))H.phase='final'}
   while(H.sv.length<SURVEY.length)H.sv.push([0,0,0,0]);
   const base=()=>'quizzone-capodanno/'+H.room;
   let N=null;
@@ -211,7 +213,7 @@ function host(){
       if(t){if(!t.solo&&t.m.length+people.length<=2&&t!==old){if(old)old.m=old.m.filter(x=>x.p!==pid);t.m.push(...people);ch=true}}
       else if(!m.team&&H.teams.length<20){if(old)old.m=old.m.filter(x=>x.p!==pid);H.teams.push({id:uid(6),n:cut(m.tn,24)||me,m:people,s:0,...(CENTO&&m.solo?{solo:1}:{})});ch=true}
       H.teams=H.teams.filter(t=>t.m.length||t.s);
-    }else if(m.k==='sv'&&Array.isArray(m.a)){
+    }else if(m.k==='sv'&&CENTO&&Array.isArray(m.a)){
       if(!H.done[SVR]&&!(H.r===SVR&&['ready','q','rev'].includes(H.phase))){SURVEY.forEach((_,i)=>{if([0,1,2,3].includes(m.a[i]))H.sv[i][m.a[i]]++});H.sn++;ch=true}
     }else if(m.k==='ans'){
       const t=H.teams.find(t=>t.m.some(x=>x.p===pid));
@@ -236,7 +238,7 @@ function host(){
     H.phase='rev';push()}
   function next(){if(H.last||H.i>=count()-1)return closeRound();H.i++;H.phase='ready';H.picks={};push()}
   function closeRound(){H.done[H.r]=1;H.last=0;H.picks={};H.phase=H.done.every(Boolean)?'final':'lobby';push()}
-  const url=()=>location.origin+location.pathname+location.search+'#s-'+H.room;
+  const url=()=>location.origin+location.pathname+location.search+(CENTO?'#c-':'#s-')+H.room;
   function qr(){const q=qrcode(0,'M');q.addData(url());q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
   function draw(){
     const R=ROUNDS[H.r],p=H.phase,inQ=['ready','q','rev'].includes(p);
@@ -244,7 +246,7 @@ function host(){
     if(p==='lobby'){
       a=`<div class="card"><h2>${CENTO?'Fai entrare tutti':'Fai entrare le coppie'}</h2><div class="qr">${qr()}</div><p class="link">${E(url())}</p><button class="sm" data-a="copy">Copia il link</button></div>
       <div class="card"><h2>${CENTO?'Quando siete pronti':'Scegli la manche'}</h2>${ROUNDS.map((x,i)=>`<p><button class="${H.done[i]?'ghost':'go'}" style="width:100%" data-a="round" data-i="${i}" ${H.done[i]||!H.teams.length?'disabled':''}>${CENTO?(H.at?.[0]?'Riprendi il gioco':'Inizia il gioco'):`${i+1}. ${x.n}`}${H.done[i]?' (giocata)':''}</button></p>`).join('')}
-      <p>${H.teams.length?'':(CENTO?'Si parte quando c’è almeno un iscritto. ':'Le manche si attivano quando c’è almeno una coppia. ')}Sondaggio anonimo${CENTO?'':' per «Cento noi»'}: <strong>${H.sn} ${H.sn===1?'risposta':'risposte'}</strong>.</p><button class="sm" data-a="mysv">Rispondi anche tu al sondaggio</button></div>${COME}`;
+      <p>${H.teams.length?'':(CENTO?'Si parte quando c’è almeno un iscritto. ':'Le manche si attivano quando c’è almeno una coppia. ')}${CENTO?`Sondaggio anonimo: <strong>${H.sn} ${H.sn===1?'risposta':'risposte'}</strong>.</p><button class="sm" data-a="mysv">Rispondi anche tu al sondaggio</button>`:'</p>'}</div>${COME}`;
     }else if(inQ){
       const ok=good(),v=R.survey?H.sv[H.i]:null;
       a=`<div class="card"><p><strong>${R.n}</strong>, domanda ${H.i+1} di ${count()}</p>
@@ -262,8 +264,8 @@ function host(){
     const live=inQ&&p!=='ready'?`<div class="card"><h2>Risposte in diretta</h2>${H.teams.map(t=>{const x=H.picks[t.id];return`<div class="ans"><span>${E(t.n)}</span><span>${x?`${L[x.c]} ${good().includes(x.c)?'giusta':'sbagliata'}, ${(x.ms/1000).toFixed(1).replace('.',',')} s`:p==='q'?'in attesa':'non ha risposto'}${p==='rev'?`, ${H.gain[t.id]>0?'+':''}${fmt(H.gain[t.id])}`:''}</span></div>`}).join('')}</div>`:'';
     const side=`${live}<div class="card"><h2>Classifica</h2>${H.teams.length?rankHTML(H.teams):`<p>${CENTO?'Ancora nessun iscritto.':'Ancora nessuna coppia iscritta.'}</p>`}</div>
       ${p==='lobby'&&H.teams.length?`<div class="card"><h2>${CENTO?'Gestisci gli iscritti':'Gestisci le coppie'}</h2>${H.teams.map(t=>`<div class="ans" style="align-items:center"><span>${E(t.n)}</span><button class="sm" data-a="del" data-i="${t.id}">${confirmDel===t.id?'Confermi?':'Togli'}</button></div>`).join('')}</div>`:''}
-      ${p==='lobby'||p==='final'?`<button class="ghost sm" data-a="end">${confirmEnd?'Sicuro? Cancella iscritti e punti':'Chiudi e ricomincia da capo'}</button>`:''}`;
-    paint(`<div class="bar"><span>Sala regia</span><span>${H.teams.length} ${CENTO?'in gioco':H.teams.length===1?'coppia':'coppie'}</span></div><div class="grid"><section>${a}</section><section>${side}</section></div>`);
+      ${p==='lobby'||p==='final'?`<button class="ghost sm" data-a="end">${confirmEnd?'Sicuro? Cancella iscritti e punti':'Chiudi e ricomincia da capo'}</button> <button class="ghost sm" data-a="home">Cambia gioco</button>`:''}`;
+    paint(`<div class="bar"><span>Regia, ${CENTO?'Cento noi':'Quizzone'}</span><span>${H.teams.length} ${CENTO?'in gioco':H.teams.length===1?'coppia':'coppie'}</span></div><div class="grid"><section>${a}</section><section>${side}</section></div>`);
     clearInterval(tick);if(p==='q'){const f=()=>{const s=Math.ceil((H.end-1500-Date.now())/1000);const el=$('#left');if(el)el.textContent=s>ROUNDS[H.r].sec?'Gira il flipperone…':Math.max(0,s)+' s';if(Date.now()>=H.end)reveal()};f();tick=setInterval(f,200)}
   }
   app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a,i=b.dataset.i;
@@ -274,6 +276,7 @@ function host(){
     if(k==='last'){H.last=H.last?0:1;push()}
     if(k==='cancel'){H.phase='ready';H.picks={};push()}
     if(k==='pause'){H.at={...H.at,[H.r]:H.i};H.phase='lobby';push()}
+    if(k==='home')location.hash='';
     if(k==='copy'){try{await navigator.clipboard.writeText(url());b.textContent='Link copiato'}catch{b.textContent='Tieni premuto sul link per copiarlo'}}
     if(k==='del'){if(confirmDel===i){H.teams=H.teams.filter(t=>t.id!==i);confirmDel='';push()}else{confirmDel=i;draw()}}
     if(k==='mysv')survey(A=>{A.forEach((c,q)=>H.sv[q][c]++);H.sn++;push()},()=>draw());
@@ -311,7 +314,7 @@ function player(room){
     if(S.p==='ready'){const R=ROUNDS[S.r];return paint(`${top}<h1>${R.n}</h1><p>${R.d}</p><p class="big">Domanda ${S.i+1}</p>${S.last?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia i punti, chi sbaglia li perde tutti. Se non rispondete, restate come siete.</p>':'<p>Occhio, sta per partire.</p>'}`)}
     if(S.p==='final'){const w=[...S.teams].sort((a,b)=>b.s-a.s),ex=w.filter(t=>t.s===w[0].s);return paint(`${top}<h1>${ex.some(t=>t.id===me.id)?(me.solo?'Hai vinto!':'Avete vinto!'):(ex.length>1?'Vincono ':'Vince ')+ex.map(t=>E(t.n)).join(' e ')}</h1><div class="card">${rankHTML(S.teams,me.id)}</div>`)}
     paint(`${top}<h1>${me.solo?'Sei dentro':'Siete dentro'}</h1>${me.m.length<2&&!me.solo?'<p>Manca il tuo compagno: fagli inquadrare il QR e scegliere la vostra coppia.</p>':''}
-      ${P.sv<(me.solo?1:2)&&!surveyOff()?`<div class="card"><h2>${P.sv?'E il tuo compagno?':'Sondaggio anonimo'}</h2><p>${P.sv?'Se gioca con questo telefono, passaglielo e fallo rispondere.':`Trenta domande veloci, circa quattro minuti${CENTO?'':': serviranno per la manche «Cento noi»'}. Nessuno vedrà chi ha risposto cosa.`}</p><button class="go" id="sv">${P.sv?'Fai rispondere il compagno':'Rispondi'}</button></div>`:''}
+      ${CENTO&&P.sv<(me.solo?1:2)&&!surveyOff()?`<div class="card"><h2>${P.sv?'E il tuo compagno?':'Sondaggio anonimo'}</h2><p>${P.sv?'Se gioca con questo telefono, passaglielo e fallo rispondere.':`Trenta domande veloci, circa quattro minuti. Nessuno vedrà chi ha risposto cosa.`}</p><button class="go" id="sv">${P.sv?'Fai rispondere il compagno':'Rispondi'}</button></div>`:''}
       <div class="card"><h2>Classifica</h2>${rankHTML(S.teams,me.id)}</div>${COME}`);
     const b=$('#sv');if(b)b.onclick=()=>{busy=true;survey(a=>{busy=false;P.sv++;send({k:'sv',a});last='';render()},()=>{busy=false;render()},'qz_s_'+room)};
   }

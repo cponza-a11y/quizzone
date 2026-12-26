@@ -1,9 +1,9 @@
 // prova di Cento noi: due da soli, una coppia con due telefoni, una coppia con un telefono
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),ws=require('ws'),aedes=require('aedes');
 (async()=>{const b=aedes(),s=http.createServer();new ws.Server({server:s}).on('connection',c=>b.handle(ws.createWebSocketStream(c)));s.listen(8811);
-http.createServer((q,r)=>{r.setHeader('content-type','text/html');r.end(fs.readFileSync('dist/centonoi/index.html'))}).listen(8810);
+http.createServer((q,r)=>{r.setHeader('content-type','text/html');r.end(fs.readFileSync('dist/index.html'))}).listen(8810);
 const br=await chromium.launch(),errs=[],pg=async()=>{const p=await(await br.newContext({viewport:{width:390,height:844}})).newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>errs.push(e.message));return p};
-const H=await pg();await H.goto('http://localhost:8810/centonoi/?broker=ws://localhost:8811#conduttore');await H.fill('#pin','5150');await H.click('.go');const link=await H.textContent('.link');
+const H=await pg();await H.goto('http://localhost:8810/?broker=ws://localhost:8811');await H.screenshot({path:'c_home.png',fullPage:true});await H.click('[data-h=centonoi]');await H.fill('#pin','5150');await H.click('.go');const link=await H.textContent('.link');
 const P=[];const add=async(n,f)=>{const p=await pg();await p.goto(link);await p.waitForSelector('#n');await p.fill('#n',n);await f(p);await p.waitForSelector('text=/Se[i] dentro|Siete dentro/');P.push(p);return p};
 const solo=p=>p.click('#solo');
 await add('Anna',async p=>{await p.screenshot({path:'c_join.png',fullPage:true});await solo(p)});await add('Bea',solo);

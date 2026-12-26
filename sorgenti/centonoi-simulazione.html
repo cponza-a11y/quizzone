@@ -1,0 +1,50 @@
+<title>Cento noi, simulazione</title>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d4002a;--dark:#8f001c;--yel:#ffd400;--ink:#22060c;--paper:#fff;--track:#f3e6e8}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:light;margin:0;background:var(--red);color:#fff;font:17px/1.45 Rubik,system-ui,sans-serif;padding:20px 16px 32px}
+main{max-width:460px;margin:auto}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.1;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(32px,9vw,44px);color:var(--yel)}h2{font-size:26px}p{margin:0 0 14px}
+.bar{display:flex;justify-content:space-between;gap:12px;font-weight:500;font-size:15px;margin-bottom:18px}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:18px;margin-bottom:16px}
+button{font:700 17px/1.25 Rubik,sans-serif;min-height:48px;padding:12px 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer}
+.go{background:var(--yel);color:var(--ink);width:100%;font-size:20px;min-height:60px}.card .go{border:2px solid var(--ink)}
+.ghost{background:none;border:2px solid currentColor}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
+.opts{display:grid;gap:12px}.opts button{min-height:68px;text-align:left;font-size:19px;color:var(--ink);background:#fff;display:flex;gap:12px;align-items:center}
+.opts b{font:22px "Bowlby One",Impact,sans-serif;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--yel)}
+.count{font-size:84px;color:var(--yel);text-align:center;margin:28px 0 4px}.c{text-align:center}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.res .l{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700}
+.res .p{font:26px "Bowlby One",Impact,sans-serif}.res .top .p{font-size:38px}
+.res .t{height:18px;border-radius:9px;background:var(--track);overflow:hidden;margin:4px 0}.res i{display:block;height:100%;width:0;background:var(--dark);transition:width .9s ease-out}.res .top i{background:var(--yel)}.res .top .t{height:26px;border-radius:13px;border:2px solid var(--ink)}
+.res small{font-size:15px}
+.you{background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px;font-size:14px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.res i{transition:none}}
+</style>
+<main id="a" aria-live="polite"></main>
+<script>
+const Q=[['L’ultima fetta di pizza',['La prendo io','La offro per educazione','Si divide in quattro','Resta lì a raffreddarsi'],[2,5,1,2]],
+['Un ex ti scrive «auguri»',['Rispondo gentile','Ignoro','Faccio subito lo screenshot','«Scusa, chi sei?»'],[2,1,5,2]],
+['Il tuo ballo di Capodanno',['Trenino','Lento','Balli di gruppo','Resto seduto a guardare'],[4,0,2,4]]];
+const a=document.getElementById('a');let n=0,timer;
+const paint=h=>{clearInterval(timer);a.innerHTML=h;scrollTo(0,0)},on=(s,f)=>a.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+function home(){n=0;paint(`<h1>Giochi di Capodanno</h1><p>Scegli a cosa si gioca stasera.</p>
+<div class="card"><h2>Quizzone</h2><p>A coppie. Curiosità assurde ma vere, poi il Flipperone: vero o falso, con i punti decisi dalla sorte.</p><button class="go" id="q">Scegli il Quizzone</button><p id="m" role="status" style="margin:12px 0 0" hidden>In questa simulazione si prova solo Cento noi.</p></div>
+<div class="card"><h2>Cento noi</h2><p>Da soli o in coppia. Ognuno dice la sua, poi si scopre cosa pensa il tavolo.</p><button class="go" id="c">Scegli Cento noi</button></div>`);
+on('#q',()=>{a.querySelector('#m').hidden=false});on('#c',ask)}
+function ask(){const[t,o]=Q[n];paint(`<div class="bar"><span>Cento noi</span><span>Domanda ${n+1}</span></div><h1>${t}</h1><p>Rispondi per te: nessuno vedrà chi ha scelto cosa.</p><div class="opts">${o.map((x,i)=>`<button data-i="${i}"><b>${'ABCD'[i]}</b>${x}</button>`).join('')}</div>`);on('[data-i]',b=>wait(+b.dataset.i))}
+function wait(me){let k=6;paint(`<div class="bar"><span>Cento noi</span><span>Domanda ${n+1}</span></div><h1>Risposta inviata</h1><p class="big count" id="k">${k}</p><p class="c">su 11 hanno risposto</p>`);
+timer=setInterval(()=>{if(k===11)return result(me);a.querySelector('#k').textContent=++k},450)}
+function result(me){const[t,o,v0]=Q[n],v=v0.map((x,i)=>x+(i===me)),m=Math.max(...v);
+const ex=v.map(x=>x*100/11),pc=ex.map(Math.floor);let left=100-pc.reduce((x,y)=>x+y);ex.map((x,i)=>[x-pc[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,left).forEach(([,i])=>pc[i]++);
+const r=o.map((x,i)=>({x,i,v:v[i],p:pc[i]})).sort((x,y)=>y.v-x.v);
+const mine=v[me],say=mine===m?'Sei con la maggioranza!':mine===1?'La pensi così solo tu!':`La pensate così in ${mine}`;
+paint(`<div class="bar"><span>Cento noi</span><span>Domanda ${n+1}</span></div><h1>${say}</h1><div class="card"><h2>${t}</h2><ol class="res">${r.map(y=>`<li class="${y.v===m?'top':''}"><div class="l"><span>${y.x} ${y.i===me?'<span class="you">la tua</span>':''}</span><span class="p">${y.p}%</span></div><div class="t"><i data-w="${y.p}"></i></div><small>${y.v===0?'nessuno':y.v===1?'1 persona':y.v+' persone'}</small></li>`).join('')}</ol></div>
+<button class="go" id="n">${n<Q.length-1?'Prossima domanda':'Ricomincia dalla schermata iniziale'}</button>`);
+requestAnimationFrame(()=>requestAnimationFrame(()=>a.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')));
+on('#n',()=>{if(n<Q.length-1){n++;ask()}else home()})}
+home();
+</script>
