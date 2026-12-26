@@ -13,7 +13,7 @@ const out=`<title>Demo del Quizzone</title>
 .who{font-weight:700;margin-bottom:8px}
 @media(max-width:699px){.tabs{display:flex}.two{display:block}.two[data-v=h] #P,.two[data-v=p] #H,.who{display:none}.pane{border:0;padding:0}}
 </style>
-<div class="wrap"><p class="intro"><strong>Demo:</strong> iscriviti come giocatore, poi dalla regia scegli una manche e lancia la domanda. Le altre quattro coppie sono finte e rispondono da sole. QR e musica qui non funzionano.</p>
+<div class="wrap"><p class="intro"><strong>Demo:</strong> iscriviti come giocatore, poi dalla regia scegli una manche e lancia la domanda. Le altre quattro coppie sono finte e rispondono da sole. Il QR qui non funziona.</p>
 <div class="tabs"><button id="th" aria-pressed="true">Regia (tu)</button><button id="tp" aria-pressed="false">Giocatore</button></div>
 <div class="two" id="two" data-v="h"><div><p class="who">La tua regia</p><div class="pane" id="H"><div id="off" hidden></div><div id="app" class="app"></div></div></div><div><p class="who">Il telefono di un giocatore</p><div class="pane" id="P"><div id="off" hidden></div><div id="app" class="app"></div></div></div></div></div>
 <script>${qr}</script>

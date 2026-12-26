@@ -2374,17 +2374,6 @@ const ROUNDS=[
 {t:'Cosa fanno a volte le lontre marine mentre dormono?',o:['Russano','Si tengono per mano','Nuotano in cerchio','Succhiano il pollice'],g:1},
 {t:'In Danimarca, a Capodanno, cosa si lancia contro la porta degli amici?',o:['Uova','Palle di neve','Aringhe','Piatti'],g:3}]},
 {n:'Cento noi',d:'Indovinate la risposta più votata dal tavolo.',sec:25,survey:1,q:SURVEY.map(([t,o])=>({t,o}))},
-{n:'Indovina il ritornello',d:'Ascoltate e scegliete la canzone.',sec:30,music:1,q:[
-{t:'Che canzone è?',o:['Il ragazzo della via Gluck','Azzurro','24 mila baci','Una carezza in un pugno'],g:1,s:'Azzurro Adriano Celentano'},
-{t:'Che canzone è?',o:['Sarà perché ti amo','Mamma Maria','Che sarà','Felicità'],g:0,s:'Sarà perché ti amo Ricchi e Poveri'},
-{t:'Che canzone è?',o:['Albachiara','Una canzone per te','50 Special','Bollicine'],g:2,s:'50 Special Lùnapop'},
-{t:'Che canzone è?',o:['Vamos a la playa','Un’estate al mare','Tropicana','L’estate sta finendo'],g:3,s:'L’estate sta finendo Righeira'},
-{t:'Che canzone è?',o:['Self Control','Gloria','Tu','Ti amo'],g:1,s:'Gloria Umberto Tozzi'},
-{t:'Che canzone è?',o:['Gianna','Ma il cielo è sempre più blu','Nuntereggae più','Aida'],g:1,s:'Ma il cielo è sempre più blu Rino Gaetano'},
-{t:'Che canzone è?',o:['Felicità','Ci sarà','Libertà','Nostalgia canaglia'],g:0,s:'Felicità Al Bano Romina Power'},
-{t:'Che canzone è?',o:['Soldi','Brividi','Zitti e buoni','Musica leggerissima'],g:2,s:'Zitti e buoni Måneskin'},
-{t:'Che canzone è?',o:['Hanno ucciso l’uomo ragno','Come mai','Nord sud ovest est','Sei un mito'],g:0,s:'Hanno ucciso l’uomo ragno 883'},
-{t:'Che canzone è?',o:['Piove','Meraviglioso','Vecchio frac','Nel blu dipinto di blu'],g:3,s:'Nel blu dipinto di blu Domenico Modugno'}]},
 {n:'Flipperone',d:'Vero o falso. Il flipperone decide quanto vale la domanda: chi sbaglia perde.',sec:15,flip:1,q:[
 ['I pinguini hanno le ginocchia.',1],['Dalla Luna si vede a occhio nudo la Muraglia cinese.',0],['Le banane sono leggermente radioattive.',1],
 ['Gli struzzi, quando hanno paura, mettono la testa sotto la sabbia.',0],['Il sangue dei polpi è blu.',1],['I pesci rossi hanno una memoria di tre secondi.',0],
@@ -2430,8 +2419,10 @@ function hostGate(){
   $('#f').onsubmit=e=>{e.preventDefault();if($('#pin').value.trim()===PIN){ls.set('qz_pin',PIN);host()}else $('#e').textContent='Codice sbagliato, riprova.'};
 }
 function host(){
-  const fresh=()=>({room:uid(8),phase:'lobby',teams:[],sv:SURVEY.map(()=>[0,0,0,0]),sn:0,seen:[],r:0,i:0,done:[0,0,0,0],picks:{},v:0});
-  let H=ls.get('qz_host')||fresh(),tick,confirmEnd=false,confirmDel='',note='',audio;
+  const fresh=()=>({room:uid(8),phase:'lobby',teams:[],sv:SURVEY.map(()=>[0,0,0,0]),sn:0,seen:[],r:0,i:0,done:ROUNDS.map(()=>0),picks:{},v:0});
+  let H=ls.get('qz_host')||fresh(),tick,confirmEnd=false,confirmDel='';
+  /* partite salvate quando le manche erano quattro: toglie la terza */
+  if(H.done.length===4){H.done.splice(2,1);if(H.at)H.at={0:H.at[0],1:H.at[1],2:H.at[3]};if(H.r===2){H.r=0;H.i=0;H.picks={};if(H.phase!=='final')H.phase='lobby'}else if(H.r===3)H.r=2;if(H.phase==='lobby'&&H.done.every(Boolean))H.phase='final'}
   const base=()=>'quizzone-capodanno/'+H.room;
   let N=null;
   const save=()=>ls.set('qz_host',H);
@@ -2469,7 +2460,7 @@ function host(){
     if(ch){if(H.phase==='q'&&H.teams.length&&H.teams.every(t=>H.picks[t.id]))reveal();else push()}
   }
   function launch(){
-    const R=ROUNDS[H.r];stopAudio();
+    const R=ROUNDS[H.r];
     H.phase='q';H.qid=uid(6);H.picks={};H.gain={};
     H.mult=R.flip?(lastFlip()?0:1+crypto.getRandomValues(new Uint8Array(1))[0]%5):null;
     H.end=Date.now()+R.sec*1000+(R.flip?3000:0)+1500;push()}
@@ -2481,15 +2472,7 @@ function host(){
         else if(y)g=Math.round((500+500*(1-x.ms/(R.sec*1000)))/10)*10}
       g=Math.max(-t.s,g);t.s+=g;H.gain[t.id]=g}
     H.phase='rev';push()}
-  function next(){stopAudio();if(H.i<9){H.i++;H.phase='ready'}else{H.done[H.r]=1;H.phase=H.done.every(Boolean)?'final':'lobby'}H.picks={};push()}
-  function stopAudio(){if(audio){audio.pause();audio=null}note=''}
-  function preview(){ /* anteprima ufficiale di 30 secondi dal catalogo iTunes */
-    stopAudio();const s=Q().s,cb='cb'+uid(8),sc=document.createElement('script');audio=new Audio();const a=audio;
-    const fail=()=>{delete window[cb];sc.remove();if(audio===a){audio=null;note='Anteprima non disponibile: usa il link a YouTube.';draw()}};
-    const to=setTimeout(fail,7000);
-    window[cb]=d=>{clearTimeout(to);const u=d?.results?.[0]?.previewUrl;if(!/^https:\/\//.test(u||''))return fail();delete window[cb];sc.remove();if(audio!==a)return;a.src=u;a.play().then(()=>{note='In riproduzione. Lancia la domanda quando vuoi.';draw()}).catch(()=>{note='Tocca di nuovo per ascoltare.';draw()})};
-    sc.onerror=()=>{clearTimeout(to);fail()};note='Carico l’anteprima…';draw();
-    sc.src='https://itunes.apple.com/search?country=IT&entity=song&limit=1&term='+encodeURIComponent(s)+'&callback='+cb;document.body.append(sc)}
+  function next(){if(H.i<9){H.i++;H.phase='ready'}else{H.done[H.r]=1;H.phase=H.done.every(Boolean)?'final':'lobby'}H.picks={};push()}
   const url=()=>location.origin+location.pathname+location.search+'#s-'+H.room;
   function qr(){const q=qrcode(0,'M');q.addData(url());q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
   function draw(){
@@ -2506,7 +2489,6 @@ function host(){
       ${lastFlip()?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia, chi sbaglia va a zero, chi non risponde resta com’è.</p>':R.flip&&p!=='ready'?`<p>Vale <strong>${H.mult*200} punti</strong> (×${H.mult}).</p>`:''}
       ${Q().o.map((o,i)=>`<div class="ans ${ok.includes(i)?'right':''}"><span>${L[i]}. ${E(o)}${ok.includes(i)?' (giusta)':''}</span>${v?`<span>${v[i]} voti</span>`:''}</div>`).join('')}
       ${!ok.length?'<p><strong>Nessuno ha compilato il sondaggio:</strong> questa domanda non assegna punti.</p>':''}
-      ${R.music&&p!=='rev'?`<p>Canzone: <strong>${E(Q().s)}</strong></p><div class="row"><button class="sm" data-a="play">Ascolta anteprima</button><a style="color:inherit;font-weight:700" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(Q().s)}">Cerca su YouTube</a></div><p>${E(note)}</p>`:''}
       ${p==='q'?'<p class="big" id="left" style="font-size:44px"></p>':''}</div>
       <p>${p==='ready'?'<button class="go" data-a="launch">Lancia la domanda</button>':p==='q'?'<button class="go" data-a="reveal">Chiudi e mostra la risposta</button>':`<button class="go" data-a="next">${H.i<9?'Prossima domanda':'Fine manche'}</button>`}</p>
       ${p==='q'?'<button class="ghost sm" data-a="cancel">Annulla e rilancia dopo</button>':p==='ready'?'<button class="ghost sm" data-a="pause">Torna al menu</button>':''}`;
@@ -2521,9 +2503,9 @@ function host(){
   app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a,i=b.dataset.i;
     if(k!=='end')confirmEnd=false;if(k!=='del')confirmDel='';
     if(k==='round'){H.r=+i;H.i=H.at?.[i]||0;H.phase='ready';push()}
-    if(k==='launch')launch();if(k==='reveal')reveal();if(k==='next')next();if(k==='play')preview();
+    if(k==='launch')launch();if(k==='reveal')reveal();if(k==='next')next();
     if(k==='cancel'){H.phase='ready';H.picks={};push()}
-    if(k==='pause'){stopAudio();H.at={...H.at,[H.r]:H.i};H.phase='lobby';push()}
+    if(k==='pause'){H.at={...H.at,[H.r]:H.i};H.phase='lobby';push()}
     if(k==='copy'){try{await navigator.clipboard.writeText(url());b.textContent='Link copiato'}catch{b.textContent='Tieni premuto sul link per copiarlo'}}
     if(k==='del'){if(confirmDel===i){H.teams=H.teams.filter(t=>t.id!==i);confirmDel='';push()}else{confirmDel=i;draw()}}
     if(k==='mysv')survey(A=>{A.forEach((c,q)=>H.sv[q][c]++);H.sn++;push()},()=>draw());
