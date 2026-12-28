@@ -3,7 +3,7 @@ const css=s.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/#app\{/,'.app{').rep
 let js=s.match(/<script>\n\{\n([\s\S]*)\n\}\n<\/script>/)[1];
 const qr=fs.readFileSync('node_modules/qrcode-generator/qrcode.js','utf8');
 const out=`<title>Demo dei giochi di Capodanno</title>
-<meta name="claude:search" content="Demo giocabile di due giochi per Capodanno, a scelta: il Quizzone a coppie e Cento noi, da soli o in coppia. A sinistra la regia del conduttore, a destra il telefono di un giocatore. Quattro iscritti finti rispondono da soli.">
+<meta name="claude:search" content="Demo giocabile di due giochi per Capodanno, a scelta: il Quizzone e Cento noi, da soli o in coppia. A sinistra la regia del conduttore, a destra il telefono di un giocatore. Quattro iscritti finti rispondono da soli.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>${css}
@@ -34,7 +34,7 @@ boot(el('pick'),'',{});
 function start(v){el('pick').hidden=true;el('game').hidden=false;const cento=v==='centonoi';
 boot(el('H'),'#'+v,{qz_pin:'"024"'});
 const wait=setInterval(()=>{const k=Object.keys(kept)[0];if(!k)return;clearInterval(wait);const base=k.replace('/state',''),R=n=>Math.floor(Math.random()*n);let id=0,seen='';
-[['I Panettoni','Giulia','Marco'],['Cotechino Power','Sara','Paolo'],['Le Lenticchie','Elena','Chiara'],['Zampone Express','Marta','Luca']].forEach(([tn,name,mate],i)=>{const say=m=>pub(base+'/in/bot'+i,JSON.stringify({id:'b'+(++id),...m}));say(cento&&i%2?{k:'join',name,solo:1}:{k:'join',name,mate,tn});});const w=bus.connect();w.on('connect',()=>w.subscribe([base+'/state']));w.on('message',(t,b)=>{const S=JSON.parse(b);if(S.p==='q'&&S.qid!==seen){seen=S.qid;const f=S.mult!==null?3000:0;if(S.teams.some(t=>t.m.some(x=>!x.p.startsWith('bot')&&x.p)))show('p');for(let i=0;i<4;i++){const ms=2500+R(7000);setTimeout(()=>pub(base+'/in/bot'+i,JSON.stringify({id:'b'+(++id),k:'ans',qid:S.qid,c:R(S.o.length),ms})),f+ms)}}});
+[['I Panettoni','Giulia','Marco'],['Cotechino Power','Sara','Paolo'],['Le Lenticchie','Elena','Chiara'],['Zampone Express','Marta','Luca']].forEach(([tn,name,mate],i)=>{const say=m=>pub(base+'/in/bot'+i,JSON.stringify({id:'b'+(++id),...m}));say(i%2?{k:'join',name,solo:1}:{k:'join',name,mate,tn});});const w=bus.connect();w.on('connect',()=>w.subscribe([base+'/state']));w.on('message',(t,b)=>{const S=JSON.parse(b);if(S.p==='q'&&S.qid!==seen){seen=S.qid;const f=S.mult!==null?3000:0;if(S.teams.some(t=>t.m.some(x=>!x.p.startsWith('bot')&&x.p)))show('p');for(let i=0;i<4;i++){const ms=2500+R(7000);setTimeout(()=>pub(base+'/in/bot'+i,JSON.stringify({id:'b'+(++id),k:'ans',qid:S.qid,c:R(S.o.length),ms})),f+ms)}}});
 boot(el('P'),(cento?'#c-':'#s-')+base.split('/').pop(),{});},50)}
 }</script>`;
 fs.writeFileSync('demo.html',out);

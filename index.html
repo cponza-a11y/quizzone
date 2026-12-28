@@ -2457,7 +2457,7 @@ const ROUNDS=[
 ['Nell’emisfero sud l’acqua dello sciacquone gira sempre al contrario.',0],
 ['A Oxford si insegnava già prima che nascesse l’impero azteco.',1]].map(([t,v])=>({t,o:['Vero','Falso'],g:v?0:1}))}];
 ROUNDS.splice(0,ROUNDS.length,...ROUNDS.filter(r=>CENTO?r.survey:!r.survey));
-const COME=CENTO?`<div class="card"><h2>Come si gioca</h2><p>Si gioca da soli o in coppia, con il telefono.</p><p>A ogni domanda scegliete la risposta che vi somiglia. Quando hanno risposto tutti, esce la classifica delle risposte.</p><p>Alla fine si scopre chi la pensa più spesso come il tavolo. Nessuno vede chi ha scelto cosa.</p></div>`:`<div class="card"><h2>Come si gioca</h2><p>Si gioca a coppie, con il telefono. Due manche, e alla fine vince chi ha più punti.</p>
+const COME=CENTO?`<div class="card"><h2>Come si gioca</h2><p>Si gioca da soli o in coppia, con il telefono.</p><p>A ogni domanda scegliete la risposta che vi somiglia. Quando hanno risposto tutti, esce la classifica delle risposte.</p><p>Alla fine si scopre chi la pensa più spesso come il tavolo. Nessuno vede chi ha scelto cosa.</p></div>`:`<div class="card"><h2>Come si gioca</h2><p>Si gioca da soli o in coppia, con il telefono. Due manche, e alla fine vince chi ha più punti.</p>
 <p><strong>Ma davvero?</strong> Domande su curiosità assurde ma vere. Più siete veloci, più punti fate.</p>
 <p><strong>Flipperone.</strong> Vero o falso, con i punti decisi dalla sorte. Chi sbaglia li perde, e all’ultima domanda si raddoppia o si perde tutto.</p></div>`;
 /* ============ fine domande ============ */
@@ -2495,7 +2495,7 @@ addEventListener('hashchange',()=>location.reload());
 if(['#conduttore','#centonoi'].includes(location.hash))hostGate();else if(room)player(room);else home();
 
 function home(){paint(`<h1>Giochi di Capodanno</h1><p>Per giocare inquadra il QR che ti mostra il conduttore. Se conduci tu, scegli il gioco.</p>
-  <div class="card"><h2>Quizzone</h2><p>A coppie. Curiosità assurde ma vere, poi il Flipperone: vero o falso, con i punti decisi dalla sorte.</p><button class="go" data-h="conduttore">Scegli il Quizzone</button></div>
+  <div class="card"><h2>Quizzone</h2><p>Da soli o in coppia. Curiosità assurde ma vere, poi il Flipperone: vero o falso, con i punti decisi dalla sorte.</p><button class="go" data-h="conduttore">Scegli il Quizzone</button></div>
   <div class="card"><h2>Cento noi</h2><p>Da soli o in coppia. Ognuno dice la sua, poi si scopre cosa pensa il tavolo.</p><button class="go" data-h="centonoi">Scegli Cento noi</button></div>`);
   app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h})}
 
@@ -2539,7 +2539,7 @@ function host(){
       const old=H.teams.find(t=>t.m.some(x=>x.p===pid)),people=[{p:pid,n:me}];if(mate)people.push({p:'',n:mate});
       let t=m.team&&H.teams.find(t=>t.id===m.team);
       if(t){if(!t.solo&&t.m.length+people.length<=2&&t!==old){if(old)old.m=old.m.filter(x=>x.p!==pid);t.m.push(...people);ch=true}}
-      else if(!m.team&&H.teams.length<20){if(old)old.m=old.m.filter(x=>x.p!==pid);H.teams.push({id:uid(6),n:cut(m.tn,24)||me,m:people,s:0,...(CENTO&&m.solo?{solo:1}:{})});ch=true}
+      else if(!m.team&&H.teams.length<20){if(old)old.m=old.m.filter(x=>x.p!==pid);H.teams.push({id:uid(6),n:cut(m.tn,24)||me,m:people,s:0,...(m.solo?{solo:1}:{})});ch=true}
       H.teams=H.teams.filter(t=>t.m.length||t.s);
     }else if(m.k==='ans'){
       const t=H.teams.find(t=>t.m.some(x=>x.p===pid));
@@ -2572,9 +2572,9 @@ function host(){
     const R=ROUNDS[H.r],p=H.phase,inQ=['ready','q','rev'].includes(p);
     let a='';
     if(p==='lobby'){
-      a=`<div class="card"><h2>${CENTO?'Fai entrare tutti':'Fai entrare le coppie'}</h2><div class="qr">${qr()}</div><p class="link">${E(url())}</p><button class="sm" data-a="copy">Copia il link</button></div>
+      a=`<div class="card"><h2>Fai entrare tutti</h2><div class="qr">${qr()}</div><p class="link">${E(url())}</p><button class="sm" data-a="copy">Copia il link</button></div>
       <div class="card"><h2>${CENTO?'Quando siete pronti':'Scegli la manche'}</h2>${ROUNDS.map((x,i)=>`<p><button class="${H.done[i]?'ghost':'go'}" style="width:100%" data-a="round" data-i="${i}" ${H.done[i]||!H.teams.length?'disabled':''}>${CENTO?(H.at?.[0]?'Riprendi il gioco':'Inizia il gioco'):`${i+1}. ${x.n}`}${H.done[i]?' (giocata)':''}</button></p>`).join('')}
-      <p>${H.teams.length?'':(CENTO?'Si parte quando c’è almeno un iscritto. ':'Le manche si attivano quando c’è almeno una coppia. ')}</p></div>${COME}`;
+      <p>${H.teams.length?'':(CENTO?'Si parte quando c’è almeno un iscritto. ':'Le manche si attivano quando c’è almeno un iscritto. ')}</p></div>${COME}`;
     }else if(inQ){
       const ok=CENTO?[]:good();
       a=`<div class="card"><p><strong>${R.n}</strong>, domanda ${H.i+1} di ${count()}</p>
@@ -2589,10 +2589,10 @@ function host(){
       ${p==='ready'?'<button class="ghost sm" data-a="pause">Torna al menu</button>':''}</div>`;
     }else a=`<div class="card"><h2>${CENTO?'Gioco finito':'Partita finita'}</h2><p>La classifica finale è su tutti i telefoni.</p></div>`;
     const live=CENTO?(p==='q'?`<div class="card"><h2>${Object.keys(H.picks).length} su ${H.teams.length} hanno risposto</h2>${H.teams.map(t=>`<div class="ans"><span>${E(t.n)}</span><span>${H.picks[t.id]?'ha risposto':'in attesa'}</span></div>`).join('')}</div>`:''):inQ&&p!=='ready'?`<div class="card"><h2>Risposte in diretta</h2>${H.teams.map(t=>{const x=H.picks[t.id];return`<div class="ans"><span>${E(t.n)}</span><span>${x?`${L[x.c]} ${good().includes(x.c)?'giusta':'sbagliata'}, ${(x.ms/1000).toFixed(1).replace('.',',')} s`:p==='q'?'in attesa':'non ha risposto'}${p==='rev'?`, ${H.gain[t.id]>0?'+':''}${fmt(H.gain[t.id])}`:''}</span></div>`}).join('')}</div>`:'';
-    const side=`${live}<div class="card"><h2>${CENTO?'Come il tavolo':'Classifica'}</h2>${H.teams.length?rankHTML(H.teams,0,H.n):`<p>${CENTO?'Ancora nessun iscritto.':'Ancora nessuna coppia iscritta.'}</p>`}</div>
-      ${p==='lobby'&&H.teams.length?`<div class="card"><h2>${CENTO?'Gestisci gli iscritti':'Gestisci le coppie'}</h2>${H.teams.map(t=>`<div class="ans" style="align-items:center"><span>${E(t.n)}</span><button class="sm" data-a="del" data-i="${t.id}">${confirmDel===t.id?'Confermi?':'Togli'}</button></div>`).join('')}</div>`:''}
+    const side=`${live}<div class="card"><h2>${CENTO?'Come il tavolo':'Classifica'}</h2>${H.teams.length?rankHTML(H.teams,0,H.n):'<p>Ancora nessun iscritto.</p>'}</div>
+      ${p==='lobby'&&H.teams.length?`<div class="card"><h2>Gestisci gli iscritti</h2>${H.teams.map(t=>`<div class="ans" style="align-items:center"><span>${E(t.n)}</span><button class="sm" data-a="del" data-i="${t.id}">${confirmDel===t.id?'Confermi?':'Togli'}</button></div>`).join('')}</div>`:''}
       ${p==='lobby'||p==='final'?`<button class="ghost sm" data-a="end">${confirmEnd?'Sicuro? Cancella iscritti e punti':'Chiudi e ricomincia da capo'}</button> <button class="ghost sm" data-a="home">Cambia gioco</button>`:''}`;
-    paint(`<div class="bar"><span>Regia, ${CENTO?'Cento noi':'Quizzone'}</span><span>${H.teams.length} ${CENTO?'in gioco':H.teams.length===1?'coppia':'coppie'}</span></div><div class="grid"><section>${a}</section><section>${side}</section></div>`);
+    paint(`<div class="bar"><span>Regia, ${CENTO?'Cento noi':'Quizzone'}</span><span>${H.teams.length} in gioco</span></div><div class="grid"><section>${a}</section><section>${side}</section></div>`);
     clearInterval(tick);if(p==='q'){const f=()=>{const s=Math.ceil((H.end-1500-Date.now())/1000);const el=$('#left');if(el)el.textContent=s>ROUNDS[H.r].sec?'Gira il flipperone…':Math.max(0,s)+' s';if(Date.now()>=H.end)reveal()};f();tick=setInterval(f,200)}
   }
   app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a,i=b.dataset.i;
@@ -2633,7 +2633,7 @@ function player(room){
       return paint(`${top}<h1>${c===undefined?'Tempo scaduto':S.ok.includes(c)?(one?'Sei con la maggioranza!':'Siete con la maggioranza!'):k===1?(one?'La pensi così solo tu!':'La pensate così solo voi!'):`La pensano così in ${k}`}</h1><div class="card"><h2>${E(S.t)}</h2>${resHTML(S.o,S.votes,c,one)}</div>`)}
     if(S.p==='rev'){const g=S.gain[me.id]||0,c=S.picks[me.id],ok=S.ok.includes(c);
       return paint(`${top}<h1>${c===undefined?'Tempo scaduto':ok?'Giusto!':'Sbagliato'}</h1><p class="big">${g>0?'+':''}${fmt(g)} punti</p><div class="card"><p>${E(S.t)}</p>${S.o.map((o,i)=>`<div class="ans ${S.ok.includes(i)?'right':''}"><span>${E(o)}${i===c?(me.solo?' (la tua)':' (la vostra)'):''}</span></div>`).join('')}</div><div class="card"><h2>Classifica</h2>${rankHTML(S.teams,me.id)}</div>`)}
-    if(S.p==='ready'){const R=ROUNDS[S.r];return paint(`${top}<h1>${R.n}</h1><p>${R.d}</p><p class="big">Domanda ${S.i+1}</p>${S.last?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia i punti, chi sbaglia li perde tutti. Se non rispondete, restate come siete.</p>':'<p>Occhio, sta per partire.</p>'}`)}
+    if(S.p==='ready'){const R=ROUNDS[S.r];return paint(`${top}<h1>${R.n}</h1><p>${R.d}</p><p class="big">Domanda ${S.i+1}</p>${S.last?`<p><strong>Ultima domanda:</strong> chi indovina raddoppia i punti, chi sbaglia li perde tutti. ${me.solo?'Se non rispondi, resti come sei.':'Se non rispondete, restate come siete.'}</p>`:'<p>Occhio, sta per partire.</p>'}`)}
     if(S.p==='final'&&CENTO){const w=[...S.teams].sort((a,b)=>b.s-a.s),hi=w.filter(t=>t.s===w[0].s),lo=w.filter(t=>t.s===w[w.length-1].s),nm=a=>a.map(t=>E(t.n)).join(' e ');
       return paint(`${top}<h1>${me.solo?'Hai':'Avete'} risposto come il tavolo ${me.s} ${me.s===1?'volta':'volte'} su ${S.n}</h1><div class="card"><h2>Chi la pensa come il tavolo</h2>${rankHTML(S.teams,me.id,S.n)}</div>${w[0].s>w[w.length-1].s?`<div class="card"><p><strong>In sintonia con tutti:</strong> ${nm(hi)}</p><p style="margin:0"><strong>Fuori dal coro:</strong> ${nm(lo)}</p></div>`:''}`)}
     if(S.p==='final'){const w=[...S.teams].sort((a,b)=>b.s-a.s),ex=w.filter(t=>t.s===w[0].s);return paint(`${top}<h1>${ex.some(t=>t.id===me.id)?(me.solo?'Hai vinto!':'Avete vinto!'):(ex.length>1?'Vincono ':'Vince ')+ex.map(t=>E(t.n)).join(' e ')}</h1><div class="card">${rankHTML(S.teams,me.id)}</div>`)}
@@ -2649,10 +2649,10 @@ function player(room){
   function joinView(){
     if(P.out.some(m=>m.k==='join'))return paint(`<h1>${TITLE}</h1><p>Ti sto iscrivendo…</p>`);
     if(!paint(`<h1>${TITLE}</h1><form class="card" id="join"><label>Come ti chiami?<input id="n" maxlength="18" autocomplete="off" value="${E(P.name)}"></label><p id="e" role="alert"></p>
-      ${CENTO?'<button type="button" class="go" id="solo">Gioco per conto mio</button><h2 style="margin-top:26px">Oppure in coppia</h2>':''}
+      <button type="button" class="go" id="solo">Gioco per conto mio</button><h2 style="margin-top:26px">Oppure in coppia</h2>
       <div id="fb" ${free().length?'':'hidden'}><h2>Il tuo compagno è già qui?</h2><div id="free">${teamBtns()}</div></div>
-      ${CENTO?'':'<h2>Crea una coppia nuova</h2>'}<label>Nome della coppia<input id="tn" maxlength="24" autocomplete="off"></label><label>Nome del compagno <small>(solo se usate un telefono in due)</small><input id="mate" maxlength="18" autocomplete="off"></label><button class="go">Iscrivi la coppia</button></form>`))return;
-    bind();if(CENTO)$('#solo').onclick=()=>go(null,1);$('#join').onsubmit=e=>{e.preventDefault();go(null)}}
+      <label>Nome della coppia<input id="tn" maxlength="24" autocomplete="off"></label><label>Nome del compagno <small>(solo se usate un telefono in due)</small><input id="mate" maxlength="18" autocomplete="off"></label><button class="go">Iscrivi la coppia</button></form>`))return;
+    bind();$('#solo').onclick=()=>go(null,1);$('#join').onsubmit=e=>{e.preventDefault();go(null)}}
   function question(me,top){
     if(P.qid!==S.qid){P.qid=S.qid;P.t0=Date.now()+(S.mult!==null?3000:0);P.c=null;save()}
     const wait=P.t0-Date.now();

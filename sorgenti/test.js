@@ -8,8 +8,9 @@ const H=await pg(390,844);await H.goto(U+'#conduttore');await H.fill('#pin','1')
 await H.fill('#pin','024');await H.click('.go');const link=await H.textContent('.link');
 const names=[['Anna','Luca'],['Bea','Marco'],['Carla','Ivo'],['Dora','Elsa'],['Fede','Gio']],P=[];
 for(const[i,[a,m]]of names.entries()){const p=await pg(390,844);await p.goto(link);await p.fill('#n',a);await p.fill('#tn',i?'Coppia '+a:'I <b>Panettoni</b>');if(i)await p.fill('#mate',m);
- if(!i)await p.screenshot({path:'s_join.png'});await p.click('#join .go');await p.waitForSelector('text=Siete dentro');P.push(p)}
+ if(!i)await p.screenshot({path:'s_join.png'});await p.click('#join .go:not(#solo)');await p.waitForSelector('text=Siete dentro');P.push(p)}
 const luca=await pg(360,740);await luca.goto(link);await luca.fill('#n','Luca');await luca.click('[data-t]');await luca.waitForSelector('text=Siete dentro');
+const sola=await pg(390,844);await sola.goto(link);await sola.fill('#n','Sola');await sola.click('#solo');await sola.waitForSelector('text=Sei dentro');P.push(sola);
 await H.screenshot({path:'s_lobby.png',fullPage:true});
 for(let r=0;r<2;r++){await H.click(`[data-a=round][data-i="${r}"]`);
  const n=[7,10][r];for(let i=0;i<n;i++){if(r==1&&i==9){await H.click('[data-a=last]');await P[0].waitForSelector('text=Ultima domanda')}await H.click('[data-a=launch]');
