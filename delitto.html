@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d2b30">
 <title>Delitto a Villa Alberico</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Cena con delitto da giocare a tavola con il telefono, da 6 a 16 giocatori, singoli o a coppie, con o senza conduttore. Si crea la partita, ogni invitato apre la sua scheda segreta con un codice, gli indizi escono in tre atti e alla fine si vota il colpevole. Ambientata in una villa sul lago nel 1925, stile manifesto art déco notturno. Murder mystery, giallo da tavola, gioco di ruolo investigativo.">
+<meta name="claude:search" content="Cena con delitto da giocare a tavola con il telefono, da 6 a 16 giocatori, con o senza conduttore. Si crea la partita, ogni invitato apre la sua scheda segreta con un codice, gli indizi escono in tre atti e alla fine si vota il colpevole. Ambientata in una villa sul lago nel 1925, stile manifesto art déco notturno. Murder mystery, giallo da tavola, gioco di ruolo investigativo.">
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d2b30;--deep:#081d21;--up:#16414a;--ink:#f7e9e1;--soft:#b9d0cd;--red:#e0354a;--pink:#f3b7a8}
@@ -43,7 +43,7 @@ ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .err{color:var(--pink);min-height:1.5em}
 </style>
 </head><body>
-<p style="margin:0;padding:12px max(5vw,16px)"><a href="./" style="color:inherit">Tutti i giochi di Capodanno</a></p>
+<p style="margin:0;padding:12px max(5vw,16px)"><a href="https://cponza-a11y.github.io/quizzone/" style="color:inherit">Tutti i giochi di Capodanno</a></p>
 
 <svg id="art" viewBox="0 0 900 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una villa illuminata sul lago di notte e un calice di vino rovesciato">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2a33"/><stop offset="1" stop-color="#3b7378"/></linearGradient><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c6067"/><stop offset="1" stop-color="#0d2b30"/></linearGradient></defs>
@@ -122,22 +122,20 @@ function home(top){
  const q=S.set,pl=q.total-q.cond,g={n:pl,pairs:q.pairs},c=cnt(g),last=load("cena-ultima",null);
  show(`<div class="s"><h1>Delitto a Villa Alberico</h1><p>Lago di Como, 1925. Il conte ha invitato tutti a cena per annunciare chi erediterà. Prima del dolce è già morto, e chi l'ha ucciso è seduto a tavola.</p></div>
  <form class="box s" id="f"><h3>Hai ricevuto un codice?</h3><div class="row"><input id="cod" style="flex:1 1 150px" class="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice personale" placeholder="Codice"><button class="go">Apri la mia scheda</button></div><p class="err" id="er" role="status"></p></form>
- <details class="box" id="come"><summary style="min-height:44px;cursor:pointer;font-weight:700">Istruzioni per la serata</summary><div class="s"><h3>Prima di cena</h3><ul><li>Scegli quanti siete, da 6 a 16 giocatori, poi se giocate da soli o a coppie. Se siete dispari esce un terzetto. A coppie è meglio essere almeno in 10.</li><li>Scegli se giochi o conduci. Se giochi, il colpevole resta segreto anche per te. Se conduci, hai la soluzione e una guida.</li><li>Assegna i personaggi e manda a ognuno il link e il suo codice: apre la scheda con costume, segreto e movente.</li><li>Chi non ha il telefono può leggere la scheda dal tuo.</li><li>Se giochi anche tu, vedi i codici di tutti: apri solo la tua scheda.</li></ul><h3>A tavola</h3><ul><li>Leggi l'antefatto ad alta voce e fate le presentazioni.</li><li>Gli indizi escono in tre atti, con antipasto, primo e secondo. A ogni atto dici una parola, che apre la parte nuova sulle schede.</li><li>Prima del dolce si vota, poi arriva la soluzione.</li><li>Il colpevole cambia a ogni partita, quindi potete rigiocare.</li></ul></div></details>
+ <details class="box" id="come"><summary style="min-height:44px;cursor:pointer;font-weight:700">Istruzioni per la serata</summary><div class="s"><h3>Prima di cena</h3><ul><li>Scegli quanti siete, da 6 a 16 giocatori. Ognuno ha il suo personaggio.</li><li>Scegli se giochi o conduci. Se giochi, il colpevole resta segreto anche per te. Se conduci, hai la soluzione e una guida.</li><li>Assegna i personaggi e manda a ognuno il link e il suo codice: apre la scheda con costume, segreto e movente.</li><li>Chi non ha il telefono può leggere la scheda dal tuo.</li><li>Se giochi anche tu, vedi i codici di tutti: apri solo la tua scheda.</li></ul><h3>A tavola</h3><ul><li>Leggi l'antefatto ad alta voce e fate le presentazioni.</li><li>Gli indizi escono in tre atti, con antipasto, primo e secondo. A ogni atto dici una parola, che apre la parte nuova sulle schede.</li><li>Prima del dolce si vota, poi arriva la soluzione.</li><li>Il colpevole cambia a ogni partita, quindi potete rigiocare.</li></ul></div></details>
  <div class="s"><h2>Prepara la serata</h2>
  <h3>Quanti siete a tavola, te compreso?</h3><div class="row"><button class="rnd" id="me" aria-label="Uno in meno" ${pl<=6?"disabled":""}>−</button><span class="num" aria-live="polite">${q.total}</span><button class="rnd" id="pi" aria-label="Uno in più" ${pl>=16?"disabled":""}>+</button></div></div>
- <div class="s"><h3>Come giocate?</h3><div class="two">${[["Da soli","Un personaggio a testa"],["A coppie","Un personaggio in due"]].map((x,i)=>`<button data-p="${i}" aria-pressed="${q.pairs==i}">${x[0]}<small>${x[1]}</small></button>`).join("")}</div></div>
  <div class="s"><h3>E tu?</h3><div class="two">${[["Gioco anch'io","Il colpevole resta segreto anche per te"],["Conduco","Hai la soluzione e la guida"]].map((x,i)=>`<button data-c="${i}" aria-pressed="${q.cond==i}">${x[0]}<small>${x[1]}</small></button>`).join("")}</div></div>
- <div class="s"><p class="box">${pl} giocatori, ${c} personaggi${q.pairs?pl%2?`: ${c-1} coppie e un terzetto`:`: ${c} coppie`:""}${q.cond?", più te che conduci":""}.${c<5?" Con così pochi personaggi il giallo è più facile: da soli viene meglio.":""}</p>
+ <div class="s"><p class="box">${pl} giocatori, ${c} personaggi${q.cond?", più te che conduci":""}.</p>
  <button class="go" id="crea">Crea la partita</button>${last?`<button id="rip">Riprendi l'ultima partita</button>`:""}</div>`,top);
  const ch=o=>{Object.assign(q,o);q.total=Math.min(16+q.cond,Math.max(6+q.cond,q.total));const y=scrollY;home();scrollTo(0,y)};
  $("me").onclick=()=>ch({total:q.total-1});$("pi").onclick=()=>ch({total:q.total+1});
- app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>ch({pairs:+b.dataset.p}));
  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>ch({cond:+b.dataset.c}));
  $("crea").onclick=()=>openRegia({seed:Math.floor(Math.random()*16384),n:q.total-q.cond,pairs:q.pairs,cond:q.cond});
  if(last)$("rip").onclick=()=>openRegia(last);
  $("f").onsubmit=ev=>{ev.preventDefault();const d=dec($("cod").value);if(!d)return $("er").textContent="Questo codice non torna. Ricontrolla le sei lettere e cifre.";if(d.seat==31)return openRegia(d.g);S.g=d.g;go({v:"scheda",seat:d.seat,here:0,hide:0})};
 }
-const SITE=location.hostname.endsWith("github.io");
+const SITE=/(github\.io|githack\.com)$/.test(location.hostname);
 const STEPS=["Invitati","Antefatto","Atto primo","Atto secondo","Atto terzo","Voto","Soluzione"];
 const ACT=[["Con l'antipasto","Mancava poco alla cena quando, tra le sette e mezza e le otto, gli ospiti si sono dispersi per la villa a cambiarsi. In quella mezz'ora qualcuno ha preparato il veleno.","Chiedete a tutti dove si trovavano tra le sette e mezza e le otto."],["Con il primo","La villa è isolata dal temporale e i carabinieri arriveranno solo all'alba. Frugando tra le cose del conte spunta un nuovo oggetto.","Avvicinatevi e chiedete che profumo usano gli altri. Chi mente può essere smentito."],["Con il secondo","Nel camino dello studio qualcosa non ha finito di bruciare. È l'ultima prova prima delle accuse.","Chiedete con quale inchiostro scrivono, poi rimettete insieme le tre prove."]];
 function regia(top){
