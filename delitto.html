@@ -43,7 +43,7 @@ ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .err{color:var(--pink);min-height:1.5em}
 </style>
 </head><body>
-<p style="margin:0;padding:12px max(5vw,16px)"><a href="./" style="color:inherit">Tutti i giochi di Capodanno</a></p>
+<p style="margin:0;padding:12px max(5vw,16px)"><a href="https://cponza-a11y.github.io/quizzone/" style="color:inherit">Tutti i giochi di Capodanno</a></p>
 
 <svg id="art" viewBox="0 0 900 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una villa illuminata sul lago di notte e un calice di vino rovesciato">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2a33"/><stop offset="1" stop-color="#3b7378"/></linearGradient><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c6067"/><stop offset="1" stop-color="#0d2b30"/></linearGradient></defs>
@@ -137,7 +137,7 @@ function home(top){
  if(last)$("rip").onclick=()=>openRegia(last);
  $("f").onsubmit=ev=>{ev.preventDefault();const d=dec($("cod").value);if(!d)return $("er").textContent="Questo codice non torna. Ricontrolla le sei lettere e cifre.";if(d.seat==31)return openRegia(d.g);S.g=d.g;go({v:"scheda",seat:d.seat,here:0,hide:0})};
 }
-const SITE=location.hostname.endsWith("github.io");
+const SITE=/(github\.io|githack\.com)$/.test(location.hostname);
 const STEPS=["Invitati","Antefatto","Atto primo","Atto secondo","Atto terzo","Voto","Soluzione"];
 const ACT=[["Con l'antipasto","Mancava poco alla cena quando, tra le sette e mezza e le otto, gli ospiti si sono dispersi per la villa a cambiarsi. In quella mezz'ora qualcuno ha preparato il veleno.","Chiedete a tutti dove si trovavano tra le sette e mezza e le otto."],["Con il primo","La villa è isolata dal temporale e i carabinieri arriveranno solo all'alba. Frugando tra le cose del conte spunta un nuovo oggetto.","Avvicinatevi e chiedete che profumo usano gli altri. Chi mente può essere smentito."],["Con il secondo","Nel camino dello studio qualcosa non ha finito di bruciare. È l'ultima prova prima delle accuse.","Chiedete con quale inchiostro scrivono, poi rimettete insieme le tre prove."]];
 function regia(top){
