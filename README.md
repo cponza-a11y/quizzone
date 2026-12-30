@@ -7,3 +7,5 @@ Le domande sono all'inizio dello script in `sorgenti/src.html`.
 La stessa pagina contiene due giochi, a scelta dall'ingresso: Quizzone e Cento noi, tutti e due da soli o in coppia. `test-centonoi.js` prova il secondo.
 
 Ogni conduttore che entra da un telefono diverso apre una partita separata, con il suo QR. `test-tavoli.js` prova due tavoli insieme.
+
+`delitto.html` è la cena con delitto (Delitto a Villa Alberico): pagina a sé, senza connessione tra telefoni, collegata dall'ingresso di `index.html`.

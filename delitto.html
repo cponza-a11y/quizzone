@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d2b30">
+<title>Delitto a Villa Alberico</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Cena con delitto da giocare a tavola con il telefono, da 6 a 16 giocatori, singoli o a coppie, con o senza conduttore. Si crea la partita, ogni invitato apre la sua scheda segreta con un codice, gli indizi escono in tre atti e alla fine si vota il colpevole. Ambientata in una villa sul lago nel 1925, stile manifesto art déco notturno. Murder mystery, giallo da tavola, gioco di ruolo investigativo.">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2b30;--deep:#081d21;--up:#16414a;--ink:#f7e9e1;--soft:#b9d0cd;--red:#e0354a;--pink:#f3b7a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,52px)}h2{font-size:clamp(26px,5vw,36px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}
+.w{padding-block:28px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:920px;margin:auto;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+#art{display:block;width:100%;height:clamp(230px,44vh,400px)}
+.s{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.soft{color:var(--soft)}
+button,input,select{font:inherit;color:inherit;min-height:48px;border-radius:4px}
+button{border:1.5px solid var(--soft);background:none;padding:8px 18px;cursor:pointer;font-weight:700}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input,select{background:var(--deep);border:1.5px solid #3f6b72;padding:8px 12px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two button{text-align:left;padding:12px 14px;line-height:1.25}.two small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+.num{font:400 64px/1 Limelight,Georgia,serif;min-width:88px;text-align:center}
+.num+button,.rnd{width:56px;height:56px;font-size:26px;padding:0;border-radius:50%}
+.box{background:var(--up);padding:18px;border-radius:6px}
+.read{background:var(--ink);color:#1c2526;padding:20px;border-radius:6px;font-size:18px}
+.read p+p{margin-top:10px}
+.proof{background:var(--red);color:#fff;padding:20px;border-radius:6px;font-size:19px}
+.word{font:400 34px/1.1 Limelight,Georgia,serif}
+.code{font:700 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.p{border-top:1px solid #3f6b72;padding-block:14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}nav button{flex:none}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.bar{height:12px;background:var(--red);border-radius:2px;min-width:3px}
+.x{text-decoration:line-through;opacity:.5}
+.err{color:var(--pink);min-height:1.5em}
+</style>
+</head><body>
+<p style="margin:0;padding:12px max(5vw,16px)"><a href="./" style="color:inherit">Tutti i giochi di Capodanno</a></p>
+
+<svg id="art" viewBox="0 0 900 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una villa illuminata sul lago di notte e un calice di vino rovesciato">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2a33"/><stop offset="1" stop-color="#3b7378"/></linearGradient><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c6067"/><stop offset="1" stop-color="#0d2b30"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h900v270H0z"/><circle cx="265" cy="82" r="42" fill="#f7e9e1"/><circle cx="280" cy="74" r="36" fill="#f3d9cd"/>
+<path fill="#2d646b" d="M0 190Q90 90 180 160T360 130Q440 60 540 150T740 110Q820 70 900 150V270H0z"/>
+<path fill="#1b4a52" d="M0 240Q130 160 270 225T560 205Q700 140 900 215V275H0z"/>
+<path fill="url(#lake)" d="M0 265h900v135H0z"/>
+<g fill="#f7e9e1" opacity=".55"><path d="M225 282h84v4h-84zM240 296h58v3h-58zM215 311h96v4h-96zM250 328h40v3h-40z"/></g>
+<path fill="#12363c" d="M400 262q90-34 240-30t260 18v26H400z"/>
+<g><path fill="#e9cfc3" d="M500 130h230v124H500z"/><path fill="#c49d95" d="M665 130h65v124h-65z"/><path fill="#7d2532" d="M486 130l32-30h194l32 30z"/><path fill="#e9cfc3" d="M585 72h60v58h-60z"/><path fill="#c49d95" d="M627 72h18v58h-18z"/><path fill="#7d2532" d="M577 72l38-26 38 26z"/>
+<g fill="#ffd9a0"><path d="M520 150h22v32h-22zM558 150h22v32h-22zM634 150h22v32h-22zM520 202h22v36h-22zM558 202h22v36h-22zM634 202h22v36h-22zM604 86h18v26h-18z"/></g><path fill="#e0354a" d="M596 150h22v32h-22z"/><path fill="#5b1b27" d="M594 254v-40a13 13 0 0 1 26 0v40z"/><path fill="#5d8086" d="M682 150h20v32h-20zM682 202h20v36h-20z"/></g>
+<g fill="#0b262b"><path d="M445 262q-22-70 0-150 22 80 0 150zM472 264q-15-52 0-108 15 56 0 108zM772 262q-24-80 0-165 24 85 0 165zM806 264q-16-56 0-116 16 60 0 116z"/></g>
+<path fill="#f7e9e1" d="M0 362q450-26 900 0v38H0z"/>
+<path fill="#c42a3f" d="M330 372q-60-12-120 0-70 12 10 18 120 8 150-6z"/><g transform="translate(350 366) rotate(-96)"><path fill="#cfe3e0" opacity=".85" d="M-30 0q-6-62 6-84h48q12 22 6 84-4 24-30 26-26-2-30-26z"/><path fill="#c42a3f" d="M-30-6h26q22-30 8-78h-28q-12 24-6 78z"/><path fill="#cfe3e0" d="M-4 24h8v58h-8zM-26 82h52v7h-52z"/></g>
+</svg>
+<main class="w" id="app"></main>
+<script>
+{
+const C=[
+["Donna Ottavia","la giovane moglie del conte","Perle, abito da sera, ventaglio","Hai un amante e avevate già i biglietti per Parigi.","Il conte aveva scoperto tutto e stava per lasciarti senza una lira.","riceve lettere d'amore che non sono del marito"],
+["Ruggero","il nipote giocatore","Giacca chiara, fiore all'occhiello, un mazzo di carte in tasca","Hai perso al casinò più di quanto guadagnerai in vita tua.","Lo zio aveva deciso di non pagare più i tuoi debiti e di cancellarti dal testamento.","deve soldi a gente poco paziente"],
+["Zia Ersilia","la sorella devota del conte","Scialle nero, rosario, cappellino","Hai svuotato per anni la cassa delle opere pie di famiglia.","Il conte aveva chiesto di vedere i registri domattina.","in chiesa mette nell'offertorio solo bottoni"],
+["Ambrogio","il maggiordomo che sa tutto","Guanti bianchi, papillon, vassoio","Da vent'anni vendi ai giornali i segreti della casa.","Il conte ti aveva licenziato proprio oggi, senza liquidazione.","ascolta dietro ogni porta della villa"],
+["Palmira","la cuoca dal cuore tenero e la mano pesante","Grembiule, mestolo, cuffietta","Servi vino comune travasato in bottiglie pregiate e rivendi quello buono.","Il conte aveva riconosciuto l'inganno e voleva denunciarti.","in cantina ha più clienti che bottiglie"],
+["Dottor Malaspina","il medico di famiglia","Occhialini, panciotto, valigetta","Hai firmato un certificato di morte falso, anni fa, su richiesta del conte.","Il conte ti ricattava e ogni mese voleva qualcosa in più.","non trova più la sua laurea, ammesso che esista"],
+["Contessina Bianca","la figlia ribelle","Capelli corti, frangia, lungo bocchino","Hai sposato in segreto lo chauffeur di un vicino.","Tuo padre voleva annullare le nozze e chiuderti in collegio in Svizzera.","porta una fede appesa al collo, sotto il vestito"],
+["Notaio Quaglia","il notaio di fiducia","Cartella di pelle, orologio da taschino","Hai scritto un secondo testamento, con te tra gli eredi.","Il conte aveva chiesto di rileggere tutti i documenti stasera stessa.","esercita la firma altrui nel tempo libero"],
+["Madame Solange","la medium francese","Turbante, anelli, mani teatrali","Non sei francese e non parli con i morti: vieni da Voghera.","Il conte voleva smascherarti davanti a tutti dopo il dolce.","quando è in trance le scappa il dialetto"],
+["Capitano Brando","l'eroe di guerra","Medaglie, stivali, baffi","Le medaglie le hai comprate al mercato delle pulci.","Il conte aveva scritto al ministero e la risposta era arrivata oggi.","racconta ogni volta una battaglia diversa"],
+["Lola Fiamma","la diva del varietà","Boa di piume, rossetto rosso","Hai avuto dal conte una collana e poi l'hai venduta. Era della moglie.","Il conte rivoleva la collana entro mezzanotte, oppure i carabinieri.","ha impegnato gioielli che non erano suoi"],
+["Professor Tarcisio","l'archeologo distratto","Cappello di paglia, lente, taccuino","Il vaso etrusco che hai venduto al conte l'hai fatto tu, in cantina.","Il conte lo aveva fatto stimare e voleva indietro una fortuna.","ha una fornace per vasi antichi nuovissimi"],
+["Signorina Prassede","la governante inflessibile","Colletto alto, chignon, mazzo di chiavi","Sei la figlia che il conte non ha mai voluto riconoscere.","Stasera ti ha riso in faccia quando gli hai chiesto il suo cognome.","somiglia in modo strano a un ritratto di famiglia"],
+["Onorevole Cavalli","il politico dal sorriso facile","Fascia, spilla, sigaro","Il conte ha pagato la tua elezione, voto per voto.","Voleva i soldi indietro o avrebbe raccontato tutto ai giornali.","ha più elettori che abitanti nel suo collegio"],
+["Miss Violet","la fotografa inglese","Pantaloni larghi, macchina fotografica al collo","Hai fotografato il conte mentre consegnava denaro a un contrabbandiere.","Il conte aveva scoperto il tuo ricatto e ti teneva il passaporto.","ha una foto che vale più di una villa"],
+["Fulgenzio","il giardiniere filosofo","Stivali, guanti da lavoro, bretelle","Hai trovato monete d'oro nel parco e le hai sotterrate altrove.","Il conte aveva visto le buche e pretendeva il tesoro.","scava di notte e non pianta niente"]
+].map(a=>({n:a[0],r:a[1],k:a[2],s:a[3],m:a[4],g:a[5]}));
+const PL=["nella serra","in biblioteca","nella darsena","nella sala da musica"],
+PLX=["sotto un vaso di orchidee, nella serra","dietro l'enciclopedia, in biblioteca","in una barca, nella darsena","dentro il pianoforte, nella sala da musica"],
+SM=["violetta","tabacco da pipa","canfora","colonia al limone"],
+IN=["viola","verde","blu","seppia"],
+WD=[["ORCHIDEA","LANTERNA","GRAMMOFONO","CANOTTO"],["VENTAGLIO","CANDELABRO","TELEGRAMMA","SOPRABITO"],["MEZZANOTTE","CERALACCA","PIANOFORTE","TEMPORALE"]],
+TK=["Proponi un brindisi al conte, ma sbaglia il suo nome.","Fingi di trovare un capello nel piatto e guarda malissimo qualcuno.","Racconta l'ultima volta che hai visto il conte ridere. Inventa pure.","Abbassa la voce di colpo e chiedi al vicino: «Lei si fida di quella persona?»","Commuoviti per dieci secondi, poi chiedi del pane.","Cambia posto con qualcuno usando una scusa ridicola.","Accusa apertamente qualcuno, poi chiedi scusa due minuti dopo.","Fai un complimento sospetto a chi ti sta di fronte.","Convinci qualcuno a dirti che cosa ne farebbe dell'eredità.","Infila la parola «eredità» in tre frasi diverse.","Annusa il tuo bicchiere prima di bere e fatti notare.","Chiedi a tutto il tavolo un minuto di silenzio. Interrompilo tu.","Canticchia una marcia funebre finché qualcuno protesta.","Confida un segreto finto a qualcuno e guarda se gira.","Chiedi a qualcuno dove si trovava e scuoti la testa alla risposta.","Difendi a spada tratta una persona a caso."];
+const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",M=(1n<<30n)-1n,K=715827883n;
+const inv=(()=>{let x=K;for(let i=0;i<6;i++)x=x*(2n-K*x)&M;return x&M})();
+const chk=v=>{let c=7;while(v>0){c=(c*13+v%32)%31;v=Math.floor(v/32)}return c};
+const enc=(g,seat)=>{const v=((g.seed*16+g.n-6)*4+g.pairs*2+g.cond)*32+seat;let x=BigInt(v*32+chk(v));for(let i=0;i<2;i++){x^=x>>15n;x=x*K&M}x^=x>>15n;let s="";for(let i=0;i<6;i++){s=A[Number(x&31n)]+s;x>>=5n}return s};
+const dec=t=>{t=t.toUpperCase().replace(/[^A-Z0-9]/g,"");if(t.length!=6)return null;let x=0n;for(const c of t){const i=A.indexOf(c);if(i<0)return null;x=x*32n+BigInt(i)}x^=x>>15n;for(let i=0;i<2;i++){x=x*inv&M;x^=x>>15n}let v=Number(x);const c=v%32;v=Math.floor(v/32);if(chk(v)!=c)return null;const seat=v%32;v=Math.floor(v/32);const g={cond:v&1,pairs:v>>1&1,n:(v>>2&15)+6,seed:v>>6};if(g.n>16||(seat!=31&&seat>=cnt(g)))return null;return{g,seat}};
+const cnt=g=>g.pairs?Math.floor(g.n/2):g.n;
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* il colpevole è l'unico che corrisponde a tutte e tre le prove */
+function build(g){
+ const n=cnt(g),r=rng(g.seed*97+g.n*7+g.pairs*3+g.cond+11),pick=(k,no)=>{let v;do v=Math.floor(r()*k);while(v===no);return v};
+ const kill=pick(n),others=shuf([...Array(n).keys()].filter(i=>i!=kill),r),a=pick(4),b=pick(4),c=pick(4);
+ const n1=Math.max(2,Math.round(n/2)),n2=Math.max(2,Math.round(n/4)),f=[];
+ f[kill]=[a,b,c];
+ others.forEach((i,k)=>{f[i]=k<n2-1?[a,b,pick(4,c)]:k<n1-1?[a,pick(4,b),pick(4)]:[pick(4,a),pick(4),pick(4)]});
+ const ring=shuf([...Array(n).keys()],r),pos=[];ring.forEach((p,i)=>pos[p]=i);
+ const at=(i,s)=>ring[(pos[i]+s)%n],sh=n>3?[1,2,3]:[1,2,1];
+ return{n,kill,f,ans:[a,b,c],see:(i,k)=>at(i,sh[k]),gos:i=>at(i,n-1),words:WD.map(w=>w[pick(4)]),tk:shuf(TK,r)}
+}
+const say=(s,k,v)=>k==0?`Tra le sette e mezza e le otto hai visto ${s} ${PL[v]}.`:k==1?`Passandoti accanto, ${s} ha lasciato una scia di ${SM[v]}.`:`Hai visto ${s} scrivere un biglietto con inchiostro ${IN[v]}.`;
+const proof=(k,v)=>k==0?`La fiala del veleno è stata ritrovata ${PLX[v]}. È stata nascosta lì tra le sette e mezza e le otto. Chi ha ucciso, a quell'ora, era ${PL[v]}.`:k==1?`La fiala era avvolta in un fazzoletto. Le iniziali sono state strappate, ma il profumo è rimasto: ${SM[v]}. È l'odore di chi ha ucciso.`:`Nel camino c'è un biglietto mezzo bruciato: «Brindi con questo calice, conte. È il migliore». Chi ha ucciso lo ha scritto con inchiostro ${IN[v]}.`;
+const e=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const app=document.getElementById("app"),$=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let S={v:"home",set:{total:14,pairs:0,cond:0}};
+let st={};
+const key=()=>"cena-"+enc(S.g,31);
+const keep=()=>{save(key(),st);save("cena-ultima",S.g)};
+const show=(html,top)=>{app.innerHTML=html;$("art").style.height=S.v=="home"?"":"130px";if(top)scrollTo(0,0)};
+const go=(o,top=true)=>{Object.assign(S,o);({home,regia,scheda,passa})[S.v](top)};
+const openRegia=g=>{S.g=g;st=load(key(),{step:0,names:{},votes:{}});go({v:"regia",ask:0})};
+
+function home(top){
+ const q=S.set,pl=q.total-q.cond,g={n:pl,pairs:q.pairs},c=cnt(g),last=load("cena-ultima",null);
+ show(`<div class="s"><h1>Delitto a Villa Alberico</h1><p>Lago di Como, 1925. Il conte ha invitato tutti a cena per annunciare chi erediterà. Prima del dolce è già morto, e chi l'ha ucciso è seduto a tavola.</p></div>
+ <form class="box s" id="f"><h3>Hai ricevuto un codice?</h3><div class="row"><input id="cod" style="flex:1 1 150px" class="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice personale" placeholder="Codice"><button class="go">Apri la mia scheda</button></div><p class="err" id="er" role="status"></p></form>
+ <details class="box" id="come"><summary style="min-height:44px;cursor:pointer;font-weight:700">Istruzioni per la serata</summary><div class="s"><h3>Prima di cena</h3><ul><li>Scegli quanti siete, da 6 a 16 giocatori, poi se giocate da soli o a coppie. Se siete dispari esce un terzetto. A coppie è meglio essere almeno in 10.</li><li>Scegli se giochi o conduci. Se giochi, il colpevole resta segreto anche per te. Se conduci, hai la soluzione e una guida.</li><li>Assegna i personaggi e manda a ognuno il link e il suo codice: apre la scheda con costume, segreto e movente.</li><li>Chi non ha il telefono può leggere la scheda dal tuo.</li><li>Se giochi anche tu, vedi i codici di tutti: apri solo la tua scheda.</li></ul><h3>A tavola</h3><ul><li>Leggi l'antefatto ad alta voce e fate le presentazioni.</li><li>Gli indizi escono in tre atti, con antipasto, primo e secondo. A ogni atto dici una parola, che apre la parte nuova sulle schede.</li><li>Prima del dolce si vota, poi arriva la soluzione.</li><li>Il colpevole cambia a ogni partita, quindi potete rigiocare.</li></ul></div></details>
+ <div class="s"><h2>Prepara la serata</h2>
+ <h3>Quanti siete a tavola, te compreso?</h3><div class="row"><button class="rnd" id="me" aria-label="Uno in meno" ${pl<=6?"disabled":""}>−</button><span class="num" aria-live="polite">${q.total}</span><button class="rnd" id="pi" aria-label="Uno in più" ${pl>=16?"disabled":""}>+</button></div></div>
+ <div class="s"><h3>Come giocate?</h3><div class="two">${[["Da soli","Un personaggio a testa"],["A coppie","Un personaggio in due"]].map((x,i)=>`<button data-p="${i}" aria-pressed="${q.pairs==i}">${x[0]}<small>${x[1]}</small></button>`).join("")}</div></div>
+ <div class="s"><h3>E tu?</h3><div class="two">${[["Gioco anch'io","Il colpevole resta segreto anche per te"],["Conduco","Hai la soluzione e la guida"]].map((x,i)=>`<button data-c="${i}" aria-pressed="${q.cond==i}">${x[0]}<small>${x[1]}</small></button>`).join("")}</div></div>
+ <div class="s"><p class="box">${pl} giocatori, ${c} personaggi${q.pairs?pl%2?`: ${c-1} coppie e un terzetto`:`: ${c} coppie`:""}${q.cond?", più te che conduci":""}.${c<5?" Con così pochi personaggi il giallo è più facile: da soli viene meglio.":""}</p>
+ <button class="go" id="crea">Crea la partita</button>${last?`<button id="rip">Riprendi l'ultima partita</button>`:""}</div>`,top);
+ const ch=o=>{Object.assign(q,o);q.total=Math.min(16+q.cond,Math.max(6+q.cond,q.total));const y=scrollY;home();scrollTo(0,y)};
+ $("me").onclick=()=>ch({total:q.total-1});$("pi").onclick=()=>ch({total:q.total+1});
+ app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>ch({pairs:+b.dataset.p}));
+ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>ch({cond:+b.dataset.c}));
+ $("crea").onclick=()=>openRegia({seed:Math.floor(Math.random()*16384),n:q.total-q.cond,pairs:q.pairs,cond:q.cond});
+ if(last)$("rip").onclick=()=>openRegia(last);
+ $("f").onsubmit=ev=>{ev.preventDefault();const d=dec($("cod").value);if(!d)return $("er").textContent="Questo codice non torna. Ricontrolla le sei lettere e cifre.";if(d.seat==31)return openRegia(d.g);S.g=d.g;go({v:"scheda",seat:d.seat,here:0,hide:0})};
+}
+const SITE=location.hostname.endsWith("github.io");
+const STEPS=["Invitati","Antefatto","Atto primo","Atto secondo","Atto terzo","Voto","Soluzione"];
+const ACT=[["Con l'antipasto","Mancava poco alla cena quando, tra le sette e mezza e le otto, gli ospiti si sono dispersi per la villa a cambiarsi. In quella mezz'ora qualcuno ha preparato il veleno.","Chiedete a tutti dove si trovavano tra le sette e mezza e le otto."],["Con il primo","La villa è isolata dal temporale e i carabinieri arriveranno solo all'alba. Frugando tra le cose del conte spunta un nuovo oggetto.","Avvicinatevi e chiedete che profumo usano gli altri. Chi mente può essere smentito."],["Con il secondo","Nel camino dello studio qualcosa non ha finito di bruciare. È l'ultima prova prima delle accuse.","Chiedete con quale inchiostro scrivono, poi rimettete insieme le tre prove."]];
+function regia(top){
+ const g=S.g,B=build(g),q=st.step,who=i=>st.names[i]?`${C[i].n} (${st.names[i]})`:C[i].n;
+ const seats=[...Array(B.n).keys()];let h=`<nav aria-label="Fasi">${STEPS.map((x,i)=>`<button data-s="${i}" aria-pressed="${q==i}" ${i>(st.max||0)+1||i==6&&!st.done?"disabled":""}>${x}</button>`).join("")}</nav>`;
+ if(q==0)h+=`<div class="s"><h2>Chi fa chi</h2><p>Scrivi i nomi accanto ai personaggi, poi manda a ciascuno il suo codice insieme al link di questa pagina. Chi non ha il telefono può leggere la scheda dal tuo.</p>${g.cond?"":`<p class="soft">Giochi anche tu: scegli il tuo personaggio e apri solo la tua scheda.</p>`}${g.pairs?`<p class="soft">In ogni coppia uno fa il personaggio e l'altro il suo confidente: vedono la stessa scheda e votano insieme.</p>`:""}</div>
+ <div>${seats.map(i=>`<div class="p"><h3>${C[i].n}</h3><p class="soft">${C[i].r[0].toUpperCase()+C[i].r.slice(1)}. ${C[i].k}.</p><input id="nm${i}" data-n="${i}" value="${e(st.names[i]||"")}" maxlength="50" autocomplete="off" aria-label="Chi interpreta ${C[i].n}" placeholder="${g.pairs?"Nomi della coppia":"Nome dell'invitato"}"><div class="row"><span class="code">${enc(g,i)}</span><button data-cp="${i}">Copia messaggio</button><button data-o="${i}">Apri qui</button></div></div>`).join("")}</div>
+ <p class="soft">Codice regia, per riprendere la serata da un altro telefono: <span class="code">${enc(g,31)}</span></p>`;
+ if(q==1)h+=`<div class="s"><h2>Da leggere ad alta voce</h2><div class="read"><p>Benvenuti a Villa Alberico. È una sera di tempesta del 1925 e il lago ha già inghiottito il pontile.</p><p>Il conte Alberico, ricchissimo e antipaticissimo, vi ha riuniti per annunciare chi erediterà ogni cosa. Alle otto e mezza si è alzato, ha preso il calice che qualcuno gli aveva preparato, ha detto: «Il mio erede è…» e ha bevuto.</p><p>È stata la sua ultima parola. Nel vino c'era del veleno.</p><p>Nessuno può lasciare la villa. Chi ha ucciso è seduto a questa tavola.</p></div>
+ <h3>Le regole</h3><ul><li>Presentatevi a turno: nome, chi siete, che rapporto avevate con il conte.</li><li>Ogni scheda ha tre fatti: dove eravate, il vostro profumo, il vostro inchiostro. Chi è innocente dice la verità, se glielo chiedono.</li><li>Sul segreto e sul movente potete svicolare.</li><li>Chi ha ucciso può mentire su tutto, ma qualcuno potrebbe averlo visto.</li></ul></div>`;
+ if(q>1&&q<5){const k=q-2;h+=`<div class="s"><p class="soft">${ACT[k][0]}, circa 20 minuti</p><h2>${STEPS[q]}</h2><div class="read"><p>${ACT[k][1]}</p></div><div class="proof"><p>${proof(k,B.ans[k])}</p></div><p>${ACT[k][2]}</p></div><div class="box s"><p>Parola per aprire l'atto sulle schede. Dilla a tutti:</p><p class="word">${B.words[k]}</p></div><div class="s"><h3>Senza telefono</h3><div class="row">${seats.map(i=>`<button data-o="${i}">${e(st.names[i]||C[i].n)}</button>`).join("")}</div></div>`}
+ if(q==5){const ok=seats.every(i=>st.votes[i]!=null);h+=`<div class="s"><h2>Chi è stato?</h2><p>Prima del dolce ognuno fa la sua accusa e la motiva. Segna qui i voti.</p></div><div>${seats.map(i=>`<div class="p"><label for="vt${i}">${e(who(i))} accusa</label><select id="vt${i}" data-v="${i}"><option value="">Scegli</option>${seats.filter(j=>j!=i).map(j=>`<option value="${j}" ${st.votes[i]===j?"selected":""}>${C[j].n}</option>`).join("")}</select></div>`).join("")}</div><button class="go" id="fine" ${ok?"":"disabled"}>Svela il colpevole</button>`}
+ if(q==6){const t=seats.map(j=>seats.filter(i=>st.votes[i]===j).length),mx=Math.max(...t),caught=t[B.kill]==mx&&t.filter(x=>x==mx).length==1,k=C[B.kill],good=seats.filter(i=>i!=B.kill&&st.votes[i]===B.kill);
+ h+=`<div class="s"><h2>Il colpevole è ${e(who(B.kill))}</h2><div class="read"><p>Ecco il movente, dalla sua scheda segreta: «${k.m}»</p></div><div class="proof"><p>Tra le sette e mezza e le otto era ${PL[B.ans[0]]} e lì ha nascosto la fiala. Il fazzoletto sapeva di ${SM[B.ans[1]]}, il suo profumo. Il biglietto che ha convinto il conte a bere era scritto con il suo inchiostro ${IN[B.ans[2]]}. Nessun altro corrisponde a tutte e tre le prove.</p></div><p><b>${caught?"Il tavolo ha smascherato il colpevole.":"Il tavolo ha sbagliato: il colpevole la fa franca e vince la serata."}</b> ${good.length?`Ci avevano visto giusto: ${e(good.map(who).join(", "))}.`:"Nessuno lo aveva accusato."}</p></div>
+ <div class="s"><h3>I voti</h3>${seats.filter(j=>t[j]).sort((a,b)=>t[b]-t[a]).map(j=>`<div><div>${C[j].n}: ${t[j]}</div><div class="bar" style="width:${t[j]/B.n*100}%"></div></div>`).join("")}</div>
+ <div class="s"><h3>I segreti degli altri</h3><p class="soft">Ognuno legga il proprio ad alta voce.</p><ul>${seats.map(i=>`<li><b>${C[i].n}.</b> ${C[i].s}</li>`).join("")}</ul></div>`}
+ if(g.cond&&q<6)h+=`<details class="box"><summary style="min-height:44px;cursor:pointer;font-weight:700">Solo per te: soluzione e guida</summary><div class="s"><p>Il colpevole è <b>${e(who(B.kill))}</b>: ${PL[B.ans[0]]}, ${SM[B.ans[1]]}, inchiostro ${IN[B.ans[2]]}.</p><p>Chi può smascherarlo:</p><ul>${[0,1,2].map(k=>`<li>${STEPS[k+2]}: ${e(who(seats.find(i=>B.see(i,k)==B.kill)))}</li>`).join("")}</ul><p>Se il tavolo si blocca, invita proprio queste persone a raccontare cosa hanno visto.</p><h3>I fatti di tutti</h3><ul>${seats.map(i=>`<li>${C[i].n}: ${PL[B.f[i][0]]}, ${SM[B.f[i][1]]}, ${IN[B.f[i][2]]}</li>`).join("")}</ul></div></details>`;
+ h+=`<div class="row">${q<5?`<button class="go" id="av">Avanti: ${STEPS[q+1].toLowerCase()}</button>`:""}${S.ask?`<span>Tornare all'inizio? La partita resta salvata su questo telefono.</span><button id="si">Sì, torna</button><button id="no">Resta</button>`:`<button id="esci">Torna all'inizio</button>`}</div>`;
+ show(h,top);
+ const to=i=>{st.step=i;st.max=Math.max(st.max||0,i);keep();go({ask:0})};
+ app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>to(+b.dataset.s));
+ app.querySelectorAll("[data-n]").forEach(b=>b.oninput=()=>{st.names[b.dataset.n]=b.value.trim();keep()});
+ app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>go({v:"passa",seat:+b.dataset.o,here:1}));
+ app.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.cp;try{await navigator.clipboard.writeText(`Sei invitato a Villa Alberico, lago di Como, 1925. Sarai ${C[i].n}, ${C[i].r}. Da indossare: ${C[i].k.toLowerCase()}. Il tuo codice segreto è ${enc(g,i)}: inseriscilo ${SITE?`qui: ${location.origin+location.pathname}`:"nella pagina del gioco"} e non mostrarlo a nessuno.`);b.textContent="Copiato"}catch{b.textContent="Copia a mano il codice"}});
+ app.querySelectorAll("[data-v]").forEach(b=>b.onchange=()=>{st.votes[b.dataset.v]=b.value===""?null:+b.value;keep();$("fine").disabled=!seats.every(i=>st.votes[i]!=null)});
+ if($("fine"))$("fine").onclick=()=>{st.done=1;to(6)};
+ if($("av"))$("av").onclick=()=>to(q+1);
+ if($("esci"))$("esci").onclick=()=>go({ask:1},false);
+ if($("si")){$("si").onclick=()=>go({v:"home",ask:0});$("no").onclick=()=>go({ask:0},false)}
+}
+function passa(top){
+ show(`<div class="s"><h2>Passa il telefono</h2><p>Questa scheda è solo per ${e(st.names[S.seat]||C[S.seat].n)}. Gli altri guardino il lago.</p><button class="go" id="ok">Sono io, apri</button><button id="ba">Indietro</button></div>`,top);
+ $("ok").onclick=()=>go({v:"scheda",hide:0});$("ba").onclick=()=>go({v:"regia"});
+}
+function scheda(top){
+ const g=S.g,i=S.seat,B=build(g),me=C[i],kk="cena-s-"+enc(g,i),d=load(kk,S.mem?.[kk]||{open:0,no:[]}),open=S.here?Math.max(0,Math.min(3,(st.max||0)-1)):d.open,K=B.kill==i;
+ const put=()=>{save(kk,d);S.mem={[kk]:d}};
+ let h=`<div class="s"><p class="soft">Tu sei</p><h1>${me.n}</h1><p>${me.r[0].toUpperCase()+me.r.slice(1)}. Da indossare: ${me.k.toLowerCase()}.</p><button id="hi">${S.hide?"Mostra la scheda":"Copri la scheda"}</button></div>`;
+ if(!S.hide){h+=`<div class="${K?"proof":"box"} s"><h3>${K?"Hai ucciso tu il conte":"Sei innocente"}</h3><p>${K?"Non farti scoprire. Puoi mentire su tutto, ma qualcuno ti ha visto: tieni pronta una spiegazione. Vinci se il tavolo accusa qualcun altro.":"Scopri chi è stato. Sui tuoi tre fatti devi dire la verità se te li chiedono. Segreto e movente puoi nasconderli."}</p></div>
+ <div class="s"><h3>Il tuo segreto</h3><p>${me.s}</p><h3>Perché potevi volerlo morto</h3><p>${me.m}</p><h3>I tuoi tre fatti</h3><ul><li>Tra le sette e mezza e le otto eri ${PL[B.f[i][0]]}.</li><li>Il tuo profumo è ${SM[B.f[i][1]]}.</li><li>Scrivi con inchiostro ${IN[B.f[i][2]]}.</li></ul></div>`;
+ for(let k=0;k<open;k++)h+=`<div class="box s"><h3>${STEPS[k+2]}</h3><p>${say(C[B.see(i,k)].n,k,B.f[B.see(i,k)][k])}</p>${k==0?`<p>Hai sentito dire che ${C[B.gos(i)].n} ${C[B.gos(i)].g}.</p>`:`<p><b>La tua missione:</b> ${B.tk[(i+(k-1)*5)%16]}</p>`}${K?`<p>Se ti conviene, questa testimonianza puoi cambiarla.</p>`:""}</div>`;
+ if(!S.here&&open<3)h+=`<form class="s" id="pw"><h3>${STEPS[open+2]}</h3><p>Si apre con la parola che senti a tavola.</p><div class="row"><input id="par" style="flex:1 1 150px" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Parola dell'atto"><button class="go">Apri</button></div><p class="err" id="er" role="status"></p></form>`;
+ if(!S.here)h+=`<div class="s"><h3>Taccuino</h3><p class="soft">Tocca chi, secondo te, è innocente.</p><div class="row">${[...Array(B.n).keys()].filter(j=>j!=i).map(j=>`<button data-x="${j}" aria-pressed="false" class="${d.no.includes(j)?"x":""}">${C[j].n}</button>`).join("")}</div></div>`;}
+ h+=`<button id="ba">${S.here?"Ho finito, chiudi":"Esci dalla scheda"}</button>`;
+ show(h,top);
+ $("hi").onclick=()=>go({hide:S.hide?0:1});$("ba").onclick=()=>go({v:S.here?"regia":"home"});
+ app.querySelectorAll("[data-x]").forEach(b=>{b.setAttribute("aria-pressed",false);b.onclick=()=>{const j=+b.dataset.x;d.no=d.no.includes(j)?d.no.filter(x=>x!=j):[...d.no,j];b.classList.toggle("x");put()}});
+ if($("pw"))$("pw").onsubmit=ev=>{ev.preventDefault();if($("par").value.trim().toUpperCase()!=B.words[open])return $("er").textContent="Non è la parola giusta.";d.open=open+1;put();go({},false)};
+}
+const start=x=>{if(x&&x.S){S=x.S;st=x.st||{}}go({},false)};
+window.claude?.hot?.snapshot?.(()=>({S,st}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+
+</body></html>
