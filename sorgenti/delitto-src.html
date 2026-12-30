@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d2b30">
+<title>Delitto a Villa Alberico</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Cena con delitto da giocare a tavola con il telefono, da 6 a 16 giocatori, con o senza conduttore. Si crea la partita, tutti entrano con lo stesso codice e scelgono il personaggio dalla sua caricatura, gli indizi escono in tre atti e alla fine si vota il colpevole. Ambientata in una villa sul lago nel 1925, stile manifesto art déco notturno. Murder mystery, giallo da tavola, gioco di ruolo investigativo.">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2b30;--deep:#081d21;--up:#16414a;--ink:#f7e9e1;--soft:#b9d0cd;--red:#e0354a;--pink:#f3b7a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,52px)}h2{font-size:clamp(26px,5vw,36px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}
+.w{padding-block:28px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:920px;margin:auto;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+#art{display:block;width:100%;height:clamp(230px,44vh,400px)}
+.s{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.soft{color:var(--soft)}
+button,input,select{font:inherit;color:inherit;min-height:48px;border-radius:4px}
+button{border:1.5px solid var(--soft);background:none;padding:8px 18px;cursor:pointer;font-weight:700}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input,select{background:var(--deep);border:1.5px solid #3f6b72;padding:8px 12px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two button{text-align:left;padding:12px 14px;line-height:1.25}.two small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+.num{font:400 64px/1 Limelight,Georgia,serif;min-width:88px;text-align:center}
+.num+button,.rnd{width:56px;height:56px;font-size:26px;padding:0;border-radius:50%}
+.box{background:var(--up);padding:18px;border-radius:6px}
+.read{background:var(--ink);color:#1c2526;padding:20px;border-radius:6px;font-size:18px}
+.read p+p{margin-top:10px}
+.proof{background:var(--red);color:#fff;padding:20px;border-radius:6px;font-size:19px}
+.word{font:400 34px/1.1 Limelight,Georgia,serif}
+.code{font:700 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.p{border-top:1px solid #3f6b72;padding-block:14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}nav button{flex:none}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.bar{height:12px;background:var(--red);border-radius:2px;min-width:3px}
+.x{text-decoration:line-through;opacity:.5}
+.err{color:var(--pink);min-height:1.5em}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pg{padding:0;overflow:hidden;text-align:left;background:var(--up);border-color:transparent;display:flex;flex-direction:column;border-radius:6px;font-weight:400}
+.pg svg,.rit svg{display:block;width:100%}.pg span{padding:10px 12px 12px;font-size:15px;line-height:1.25}.pg b{display:block;font:400 18px/1.15 Limelight,Georgia,serif;margin-bottom:4px}
+.pg:disabled{opacity:1}.pg:disabled svg{opacity:.35}.pg i{font-style:normal;font-weight:700;color:var(--pink)}
+.io{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:18px;align-items:center}.rit svg{border-radius:6px}
+.who{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid #3f6b72;padding-block:10px}.who svg{width:52px;border-radius:4px;display:block}
+.qr{background:#fff;padding:10px;border-radius:6px;width:210px}.qr svg{display:block;width:100%;height:auto}
+.cod{font:700 40px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:4px;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
+#off{background:var(--ink);color:#1c2526;padding:10px max(5vw,16px);font-weight:700}
+</style>
+</head><body>
+<p style="margin:0;padding:12px max(5vw,16px)"><a href="https://cponza-a11y.github.io/quizzone/" style="color:inherit">Tutti i giochi di Capodanno</a></p>
+
+<svg id="art" viewBox="0 0 900 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una villa illuminata sul lago di notte e un calice di vino rovesciato">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c2a33"/><stop offset="1" stop-color="#3b7378"/></linearGradient><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c6067"/><stop offset="1" stop-color="#0d2b30"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h900v270H0z"/><circle cx="265" cy="82" r="42" fill="#f7e9e1"/><circle cx="280" cy="74" r="36" fill="#f3d9cd"/>
+<path fill="#2d646b" d="M0 190Q90 90 180 160T360 130Q440 60 540 150T740 110Q820 70 900 150V270H0z"/>
+<path fill="#1b4a52" d="M0 240Q130 160 270 225T560 205Q700 140 900 215V275H0z"/>
+<path fill="url(#lake)" d="M0 265h900v135H0z"/>
+<g fill="#f7e9e1" opacity=".55"><path d="M225 282h84v4h-84zM240 296h58v3h-58zM215 311h96v4h-96zM250 328h40v3h-40z"/></g>
+<path fill="#12363c" d="M400 262q90-34 240-30t260 18v26H400z"/>
+<g><path fill="#e9cfc3" d="M500 130h230v124H500z"/><path fill="#c49d95" d="M665 130h65v124h-65z"/><path fill="#7d2532" d="M486 130l32-30h194l32 30z"/><path fill="#e9cfc3" d="M585 72h60v58h-60z"/><path fill="#c49d95" d="M627 72h18v58h-18z"/><path fill="#7d2532" d="M577 72l38-26 38 26z"/>
+<g fill="#ffd9a0"><path d="M520 150h22v32h-22zM558 150h22v32h-22zM634 150h22v32h-22zM520 202h22v36h-22zM558 202h22v36h-22zM634 202h22v36h-22zM604 86h18v26h-18z"/></g><path fill="#e0354a" d="M596 150h22v32h-22z"/><path fill="#5b1b27" d="M594 254v-40a13 13 0 0 1 26 0v40z"/><path fill="#5d8086" d="M682 150h20v32h-20zM682 202h20v36h-20z"/></g>
+<g fill="#0b262b"><path d="M445 262q-22-70 0-150 22 80 0 150zM472 264q-15-52 0-108 15 56 0 108zM772 262q-24-80 0-165 24 85 0 165zM806 264q-16-56 0-116 16 60 0 116z"/></g>
+<path fill="#f7e9e1" d="M0 362q450-26 900 0v38H0z"/>
+<path fill="#c42a3f" d="M330 372q-60-12-120 0-70 12 10 18 120 8 150-6z"/><g transform="translate(350 366) rotate(-96)"><path fill="#cfe3e0" opacity=".85" d="M-30 0q-6-62 6-84h48q12 22 6 84-4 24-30 26-26-2-30-26z"/><path fill="#c42a3f" d="M-30-6h26q22-30 8-78h-28q-12 24-6 78z"/><path fill="#cfe3e0" d="M-4 24h8v58h-8zM-26 82h52v7h-52z"/></g>
+</svg>
+<div id="off" role="status" hidden>Connessione assente, sto riprovando…</div>
+<main class="w" id="app"></main>
+<script>"use strict";/*LIB*/</script>
+<script>/*RIT*/
+{
+const C=[
+["Donna Ottavia","la giovane moglie del conte","Perle, abito da sera, ventaglio","Hai un amante e avevate già i biglietti per Parigi.","Il conte aveva scoperto tutto e stava per lasciarti senza una lira.","riceve lettere d'amore che non sono del marito"],
+["Ruggero","il nipote giocatore","Giacca chiara, fiore all'occhiello, un mazzo di carte in tasca","Hai perso al casinò più di quanto guadagnerai in vita tua.","Lo zio aveva deciso di non pagare più i tuoi debiti e di cancellarti dal testamento.","deve soldi a gente poco paziente"],
+["Zia Ersilia","la sorella devota del conte","Scialle nero, rosario, cappellino","Hai svuotato per anni la cassa delle opere pie di famiglia.","Il conte aveva chiesto di vedere i registri domattina.","in chiesa mette nell'offertorio solo bottoni"],
+["Ambrogio","il maggiordomo che sa tutto","Guanti bianchi, papillon, vassoio","Da vent'anni vendi ai giornali i segreti della casa.","Il conte ti aveva licenziato proprio oggi, senza liquidazione.","ascolta dietro ogni porta della villa"],
+["Palmira","la cuoca dal cuore tenero e la mano pesante","Grembiule, mestolo, cuffietta","Servi vino comune travasato in bottiglie pregiate e rivendi quello buono.","Il conte aveva riconosciuto l'inganno e voleva denunciarti.","in cantina ha più clienti che bottiglie"],
+["Dottor Malaspina","il medico di famiglia","Occhialini, panciotto, valigetta","Hai firmato un certificato di morte falso, anni fa, su richiesta del conte.","Il conte ti ricattava e ogni mese voleva qualcosa in più.","non trova più la sua laurea, ammesso che esista"],
+["Contessina Bianca","la figlia ribelle","Capelli corti, frangia, lungo bocchino","Hai sposato in segreto lo chauffeur di un vicino.","Tuo padre voleva annullare le nozze e chiuderti in collegio in Svizzera.","porta una fede appesa al collo, sotto il vestito"],
+["Notaio Quaglia","il notaio di fiducia","Cartella di pelle, orologio da taschino","Hai scritto un secondo testamento, con te tra gli eredi.","Il conte aveva chiesto di rileggere tutti i documenti stasera stessa.","esercita la firma altrui nel tempo libero"],
+["Madame Solange","la medium francese","Turbante, anelli, mani teatrali","Non sei francese e non parli con i morti: vieni da Voghera.","Il conte voleva smascherarti davanti a tutti dopo il dolce.","quando è in trance le scappa il dialetto"],
+["Capitano Brando","l'eroe di guerra","Medaglie, stivali, baffi","Le medaglie le hai comprate al mercato delle pulci.","Il conte aveva scritto al ministero e la risposta era arrivata oggi.","racconta ogni volta una battaglia diversa"],
+["Lola Fiamma","la diva del varietà","Boa di piume, rossetto rosso","Hai avuto dal conte una collana e poi l'hai venduta. Era della moglie.","Il conte rivoleva la collana entro mezzanotte, oppure i carabinieri.","ha impegnato gioielli che non erano suoi"],
+["Professor Tarcisio","l'archeologo distratto","Cappello di paglia, lente, taccuino","Il vaso etrusco che hai venduto al conte l'hai fatto tu, in cantina.","Il conte lo aveva fatto stimare e voleva indietro una fortuna.","ha una fornace per vasi antichi nuovissimi"],
+["Signorina Prassede","la governante inflessibile","Colletto alto, chignon, mazzo di chiavi","Sei la figlia che il conte non ha mai voluto riconoscere.","Stasera ti ha riso in faccia quando gli hai chiesto il suo cognome.","somiglia in modo strano a un ritratto di famiglia"],
+["Onorevole Cavalli","il politico dal sorriso facile","Fascia, spilla, sigaro","Il conte ha pagato la tua elezione, voto per voto.","Voleva i soldi indietro o avrebbe raccontato tutto ai giornali.","ha più elettori che abitanti nel suo collegio"],
+["Miss Violet","la fotografa inglese","Pantaloni larghi, macchina fotografica al collo","Hai fotografato il conte mentre consegnava denaro a un contrabbandiere.","Il conte aveva scoperto il tuo ricatto e ti teneva il passaporto.","ha una foto che vale più di una villa"],
+["Fulgenzio","il giardiniere filosofo","Stivali, guanti da lavoro, bretelle","Hai trovato monete d'oro nel parco e le hai sotterrate altrove.","Il conte aveva visto le buche e pretendeva il tesoro.","scava di notte e non pianta niente"]
+].map(a=>({n:a[0],r:a[1],k:a[2],s:a[3],m:a[4],g:a[5]}));
+const PL=["nella serra","in biblioteca","nella darsena","nella sala da musica"],
+PLX=["sotto un vaso di orchidee, nella serra","dietro l'enciclopedia, in biblioteca","in una barca, nella darsena","dentro il pianoforte, nella sala da musica"],
+SM=["violetta","tabacco da pipa","canfora","colonia al limone"],
+IN=["viola","verde","blu","seppia"],
+WD=[["ORCHIDEA","LANTERNA","GRAMMOFONO","CANOTTO"],["VENTAGLIO","CANDELABRO","TELEGRAMMA","SOPRABITO"],["MEZZANOTTE","CERALACCA","PIANOFORTE","TEMPORALE"]],
+TK=["Proponi un brindisi al conte, ma sbaglia il suo nome.","Fingi di trovare un capello nel piatto e guarda malissimo qualcuno.","Racconta l'ultima volta che hai visto il conte ridere. Inventa pure.","Abbassa la voce di colpo e chiedi al vicino: «Lei si fida di quella persona?»","Commuoviti per dieci secondi, poi chiedi del pane.","Cambia posto con qualcuno usando una scusa ridicola.","Accusa apertamente qualcuno, poi chiedi scusa due minuti dopo.","Fai un complimento sospetto a chi ti sta di fronte.","Convinci qualcuno a dirti che cosa ne farebbe dell'eredità.","Infila la parola «eredità» in tre frasi diverse.","Annusa il tuo bicchiere prima di bere e fatti notare.","Chiedi a tutto il tavolo un minuto di silenzio. Interrompilo tu.","Canticchia una marcia funebre finché qualcuno protesta.","Confida un segreto finto a qualcuno e guarda se gira.","Chiedi a qualcuno dove si trovava e scuoti la testa alla risposta.","Difendi a spada tratta una persona a caso."];
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=(s,k,v)=>k==0?`Tra le sette e mezza e le otto hai visto ${s} ${PL[v]}.`:k==1?`Passandoti accanto, ${s} ha lasciato una scia di ${SM[v]}.`:`Hai visto ${s} scrivere un biglietto con inchiostro ${IN[v]}.`;
+const proof=(k,v)=>k==0?`La fiala del veleno è stata ritrovata ${PLX[v]}. È stata nascosta lì tra le sette e mezza e le otto. Chi ha ucciso, a quell'ora, era ${PL[v]}.`:k==1?`La fiala era avvolta in un fazzoletto. Le iniziali sono state strappate, ma il profumo è rimasto: ${SM[v]}. È l'odore di chi ha ucciso.`:`Nel camino c'è un biglietto mezzo bruciato: «Brindi con questo calice, conte. È il migliore». Chi ha ucciso lo ha scritto con inchiostro ${IN[v]}.`;
+const ACT=[["Con l'antipasto","Mancava poco alla cena quando, tra le sette e mezza e le otto, gli ospiti si sono dispersi per la villa a cambiarsi. In quella mezz'ora qualcuno ha preparato il veleno.","Chiedete a tutti dove si trovavano tra le sette e mezza e le otto."],["Con il primo","La villa è isolata dal temporale e i carabinieri arriveranno solo all'alba. Frugando tra le cose del conte spunta un nuovo oggetto.","Avvicinatevi e chiedete che profumo usano gli altri. Chi mente può essere smentito."],["Con il secondo","Nel camino dello studio qualcosa non ha finito di bruciare. È l'ultima prova prima delle accuse.","Chiedete con quale inchiostro scrivono, poi rimettete insieme le tre prove."]];
+
+/* cast: personaggi in gioco. Il colpevole è l'unico che corrisponde a tutte e tre le prove */
+function build(seed,cast){
+ const n=cast.length,r=rng(seed),pick=(k,no)=>{let v;do v=Math.floor(r()*k);while(v===no);return v};
+ const kill=pick(n),others=shuf([...Array(n).keys()].filter(i=>i!=kill),r),a=pick(4),b=pick(4),c=pick(4);
+ const n1=Math.max(2,Math.round(n/2)),n2=Math.max(2,Math.round(n/4)),f=[];
+ f[kill]=[a,b,c];
+ others.forEach((i,k)=>{f[i]=k<n2-1?[a,b,pick(4,c)]:k<n1-1?[a,pick(4,b),pick(4)]:[pick(4,a),pick(4),pick(4)]});
+ const ring=shuf([...Array(n).keys()],r),pos=[];ring.forEach((p,i)=>pos[p]=i);
+ const sh=n>3?[1,2,3]:[1,2,1],ix=s=>cast.indexOf(s),at=(s,d)=>cast[ring[(pos[ix(s)]+d)%n]];
+ const words=WD.map(w=>w[pick(4)]),tk=shuf(TK,r);
+ return{n,kill:cast[kill],ans:[a,b,c],f:s=>f[ix(s)],see:(s,k)=>at(s,sh[k]),gos:s=>at(s,n-1),words,task:(s,k)=>tk[(ix(s)+(k-1)*5)%16]}
+}
+const AZ="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>AZ[x%32]).join("");
+const $=i=>document.getElementById(i),app=$("app"),E=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const up=s=>s[0].toUpperCase()+s.slice(1),ALL=[...Array(16).keys()],STEPS=["Invitati","Antefatto","Atto primo","Atto secondo","Atto terzo","Voto","Soluzione"];
+const NOMI=["Anna","Marco","Giulia","Luca","Sara","Paolo","Chiara","Andrea","Elena","Matteo","Francesca","Davide","Silvia","Stefano","Laura"];
+const qp=new URLSearchParams(location.search),local=["localhost","127.0.0.1"].includes(location.hostname);
+/* due servizi pubblici in parallelo: se uno cade, la partita continua sull'altro */
+const BROKERS=local&&qp.get("broker")?qp.get("broker").split(","):["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
+function net(subs,onMsg,onUp){
+ const cs=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:"dl_"+rnd(14),reconnectPeriod:2000,connectTimeout:8000,keepalive:20,clean:true});
+  c.on("connect",()=>{c.subscribe(subs,{qos:1},()=>setTimeout(onUp,1200));stat()});c.on("close",stat);c.on("error",()=>{});
+  c.on("message",(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch{return}if(m&&typeof m=="object")onMsg(t,m)});return c});
+ let dead=0;function stat(){if(!dead)$("off").hidden=cs.some(c=>c.connected)}
+ setTimeout(stat,5000);
+ const vis=()=>{if(!document.hidden)cs.forEach(c=>{if(!c.connected)c.reconnect()})};document.addEventListener("visibilitychange",vis);
+ return{pub(t,m){const s=JSON.stringify(m);cs.forEach(c=>c.connected&&c.publish(t,s,{qos:1,retain:true}))},end(){dead=1;document.removeEventListener("visibilitychange",vis);cs.forEach(c=>c.end(true))}}
+}
+/* posti: ogni personaggio ha una scheda {id,n,t,g}. Vince g più alto, poi chi ha scelto per primo. Così due telefoni non tengono lo stesso personaggio */
+const better=(a,b)=>!b||a.g>b.g||a.g==b.g&&(!!a.id&&!b.id||!!a.id&&!!b.id&&(a.t<b.t||a.t==b.t&&a.id<b.id));
+const same=(a,b)=>b&&a.id==b.id&&a.g==b.g&&a.t==b.t&&a.n==b.n;
+let ME=ls.get("delitto_id");if(typeof ME!="string"){ME=rnd(12);ls.set("delitto_id",ME)}
+let R=null,N=null,U={};
+/* R: partita su questo telefono {code,host,st,cl,vt,open,no,demo}. st è lo stato deciso da chi organizza */
+const save=()=>{if(R){ls.set("delitto_"+R.code,R);if(R.host&&!R.demo)ls.set("delitto_ultima",R.code)}};
+const T=()=>"cena-delitto-2026/"+R.code;
+const taken=()=>ALL.filter(i=>R.cl[i]?.id),mine=()=>ALL.find(i=>R.cl[i]?.id==ME),nm=i=>R.cl[i]?.n||"",who=i=>nm(i)?`${C[i].n} (${nm(i)})`:C[i].n;
+const cast=()=>R.st.cast||[],B=()=>build(R.st.seed,cast()),inGame=()=>R.st&&R.st.step>0;
+const url=()=>location.origin+location.pathname+location.search+"#"+R.code;
+function claim(i,rec){R.cl[i]=rec;save();if(N)N.pub(T()+"/s/"+i,rec)}
+const free=i=>claim(i,{id:"",n:"",t:Date.now(),g:(R.cl[i]?.g||0)+1});
+const take=(i,id,n)=>claim(i,{id,n,t:Date.now(),g:R.cl[i]?.g||0});
+function pushSt(){R.st.v=Math.max(Date.now(),(R.st.v||0)+1);if(R.st.step==6)R.st.votes=Object.fromEntries(cast().map(i=>[i,R.vt[i]?.to??null]));save();if(N)N.pub(T()+"/state",R.st)}
+function vote(i,to){R.vt[i]={to,t:Date.now()};save();if(N)N.pub(T()+"/v/"+i,R.vt[i])}
+const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+function recv(t,m){
+ const [,,k,i]=t.split("/");
+ if(k=="state"){
+  if(R.host||!int(m.v,1,9e15)||!int(m.step,0,6)||!int(m.n,4,16))return;
+  if(m.step>0&&!(int(m.seed,0,4e9)&&Array.isArray(m.cast)&&m.cast.length>=4&&m.cast.length<=16&&new Set(m.cast).size==m.cast.length&&m.cast.every(x=>int(x,0,15))))return;
+  if(R.st&&m.v<=R.st.v)return;const was=R.st;R.st=m;save();draw(!was||was.step!=m.step)
+ }else if(k=="s"&&int(+i,0,15)){
+  if(typeof m.id!="string"||m.id.length>20||typeof m.n!="string"||!Number.isFinite(m.t)||!int(m.g,0,1e6))return;
+  const r={id:m.id,n:m.n.slice(0,24),t:m.t,g:m.g},c=R.cl[i];
+  if(same(r,c))return;
+  if(better(r,c)){if(c?.id==ME&&r.id!=ME)U.lost=+i;R.cl[i]=r;save();draw()}
+  else if(c&&(R.host||c.id==ME))N.pub(T()+"/s/"+i,c)
+ }else if(k=="v"&&int(+i,0,15)){
+  if(!Number.isFinite(m.t)||m.to!==null&&!int(m.to,0,15)||(R.vt[i]&&m.t<=R.vt[i].t))return;
+  R.vt[i]={to:m.to,t:m.t};save();draw()}
+}
+function connect(){
+ if(N)N.end();N=null;if(R.demo)return;
+ N=net([T()+"/state",T()+"/s/+",T()+"/v/+"],recv,()=>{if(!N)return;
+  if(R.host){N.pub(T()+"/state",R.st);ALL.forEach(i=>{if(R.cl[i])N.pub(T()+"/s/"+i,R.cl[i])})}
+  else{const i=mine();if(i!=null){N.pub(T()+"/s/"+i,R.cl[i]);if(R.vt[i])N.pub(T()+"/v/"+i,R.vt[i])}}})
+}
+function enter(r){R=r;U={at:Date.now()};save();connect();draw(1);if(!R.host)setTimeout(()=>R&&!R.st&&draw(),9000)}
+function join(code){const o=ls.get("delitto_"+code);enter(o&&o.cl?o:{code,cl:{},vt:{},no:[],st:null})}
+function leave(){if(N)N.end();N=null;R=null;U={};$("off").hidden=true;if(location.hash)history.replaceState(null,"",location.pathname+location.search);draw(1)}
+function show(h,top){app.innerHTML=h;$("art").style.height=R?"120px":"";if(top)scrollTo(0,0);app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.i==null?null:+b.dataset.i,b))}
+function draw(top){
+ if(!top&&["INPUT","SELECT"].includes(document.activeElement?.tagName)&&app.contains(document.activeElement)&&U.lost==null&&!(U.pick!=null&&R?.cl[U.pick]?.id))return;
+ if(!R)return home(top);
+ if(U.sel&&inGame()){U={};top=1}
+ if(U.card!=null)return card(top);
+ if(U.sel)return choose(top);
+ R.host?regia(top):guest(top)}
+
+const Q=ls.get("delitto_set")||{n:14,cond:0};
+function home(top){
+ const last=ls.get("delitto_ultima"),pl=Q.n-Q.cond;
+ show(`<div class="s"><h1>Delitto a Villa Alberico</h1><p>Lago di Como, 1925. Il conte ha invitato tutti a cena per annunciare chi erediterà. Prima del dolce è già morto, e chi l'ha ucciso è seduto a tavola.</p></div>
+ <form class="box s" id="f"><h3>Hai il codice della partita?</h3><div class="row"><input id="cod" style="flex:1 1 150px" class="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice della partita" placeholder="Codice"><button class="go">Entra</button></div><p class="err" id="er" role="status"></p></form>
+ <div class="s"><h2>Prepara la serata</h2><h3>Quanti siete a tavola, te compreso?</h3><div class="row"><button class="rnd" data-a="meno" aria-label="Uno in meno" ${pl<=6?"disabled":""}>−</button><span class="num" aria-live="polite">${Q.n}</span><button class="rnd" data-a="piu" aria-label="Uno in più" ${pl>=16?"disabled":""}>+</button></div></div>
+ <div class="s"><h3>E tu?</h3><div class="two">${[["Gioco anch'io","Il colpevole resta segreto anche per te"],["Conduco","Hai la soluzione e la guida"]].map((x,i)=>`<button data-a="cond" data-i="${i}" aria-pressed="${Q.cond==i}">${x[0]}<small>${x[1]}</small></button>`).join("")}</div></div>
+ <div class="s"><button class="go" data-a="crea">Crea la partita</button>${last&&ls.get("delitto_"+last)?`<button data-a="riprendi">Riprendi la partita ${E(last)}</button>`:""}<button data-a="demo">Guarda un esempio con 14 giocatori</button></div>
+ <details class="box"><summary style="min-height:44px;cursor:pointer;font-weight:700">Istruzioni per la serata</summary><div class="s"><h3>Prima di cena</h3><ul><li>Scegli quanti siete, da 6 a 16 giocatori, e se giochi o conduci. Poi crea la partita.</li><li>Manda a tutti lo stesso invito, per esempio nel gruppo WhatsApp. A tavola basta inquadrare il QR.</li><li>Ognuno guarda le caricature, sceglie il personaggio e scrive il suo nome. Chi è già preso non si può più scegliere.</li><li>Per chi non ha il telefono, scegli tu il personaggio: leggerà la scheda dal tuo.</li><li>Quando ci siete tutti, tocca Inizia. Solo allora si aprono i segreti e si scopre chi è il colpevole.</li></ul><h3>A tavola</h3><ul><li>Leggi l'antefatto ad alta voce e fate le presentazioni.</li><li>Gli indizi escono in tre atti, con antipasto, primo e secondo. Le schede si aggiornano da sole.</li><li>Prima del dolce ognuno vota dal suo telefono, poi arriva la soluzione.</li><li>Il colpevole cambia a ogni partita, quindi potete rigiocare.</li></ul></div></details>`,top);
+ $("f").onsubmit=ev=>{ev.preventDefault();const c=$("cod").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(!okCode(c))return $("er").textContent="Il codice ha sei lettere o cifre. Ricontrollalo.";history.replaceState(null,"","#"+c);join(c)};
+}
+const okCode=c=>c.length==6&&[...c].every(x=>AZ.includes(x));
+const gal=()=>{const full=!R.host&&R.st&&taken().length>=R.st.n;return`<div class="gal">${ALL.map(i=>{const t=R.cl[i]?.id;return`<button class="pg" data-a="pick" data-i="${i}" ${t||full?"disabled":""}>${RIT(i)}<span><b>${C[i].n}</b>${t?`<i>${E(nm(i))}</i>`:up(C[i].r)}</span></button>`}).join("")}</div>`};
+function choose(top){
+ const p=U.pick,other=U.sel=="h";
+ if(p!=null&&R.cl[p]?.id&&R.cl[p].id!=ME){U.pick=null;U.msg=`Qualcuno ha appena preso ${C[p].n}. Scegli un altro personaggio.`;top=1}
+ if(U.pick==null)return show(`<div class="s"><h2>${other?"Scegli per chi non ha il telefono":"Scegli chi sarai"}</h2><p>Tocca un personaggio.</p>${U.msg?`<p class="err" role="status">${E(U.msg)}</p>`:""}</div>${gal()}<button data-a="chiudi">Indietro</button>`,top);
+ show(`<div class="io"><div class="rit">${RIT(p)}</div><div class="s"><h2>${C[p].n}</h2><p>${up(C[p].r)}.</p></div></div><p>Da indossare: ${C[p].k.toLowerCase()}.</p>
+ <form class="box s" id="nf"><label for="no"><b>${other?"Nome di chi gioca":"Il tuo nome"}</b></label><input id="no" maxlength="24" autocomplete="off" value="${E(U.name||"")}"><p class="err" id="er" role="status"></p><button class="go">${other?"Assegna":"Sarò io"}</button></form><button data-a="nopick">Scegli un altro</button>`,top);
+ $("no").oninput=ev=>U.name=ev.target.value;
+ $("nf").onsubmit=ev=>{ev.preventDefault();const n=$("no").value.trim();if(!n)return $("er").textContent="Scrivi il nome.";
+  if(inGame()){U={};return draw(1)}
+  if(!R.host&&taken().filter(i=>R.cl[i].id!=ME).length>=R.st.n){U={sel:"me",msg:"I posti sono finiti. Chiedi a chi organizza."};return draw(1)}
+  if(!other){const m=mine();if(m!=null)free(m)}take(p,other?"h"+rnd(8):ME,n);U={};draw(1)};
+}
+const list=btn=>taken().map(i=>`<div class="who">${RIT(i)}<div><b>${E(nm(i))}</b><br><span class="soft">${C[i].n}</span></div>${btn(i)}</div>`).join("");
+function guest(top){
+ const m=mine();
+ if(!R.st){const late=Date.now()-U.at>8000;return show(`<div class="s"><h2>${late?"Non trovo la partita":"Cerco la partita…"}</h2><p>Codice <span class="code">${E(R.code)}</span></p>${late?"<p>Controlla il codice e la connessione. Chi organizza deve aver aperto la partita almeno una volta con internet acceso.</p>":""}<button data-a="esci">Torna all'inizio</button></div>`,top)}
+ if(!inGame()){
+  if(m==null){if(U.lost!=null){U.msg=`Il posto di ${C[U.lost].n} è stato liberato o preso da altri. Scegli di nuovo.`;U.lost=null}
+   U.sel="me";return choose(top)}
+  U.lost=null;const k=taken().length;
+  return show(`<div class="io"><div class="rit">${RIT(m)}</div><div class="s"><p class="soft">${E(nm(m))}, sarai</p><h2>${C[m].n}</h2><p>${up(C[m].r)}.</p></div></div><div class="box s"><h3>Da indossare</h3><p>${C[m].k}.</p></div><p>Il tuo posto è preso. I segreti si aprono quando chi organizza fa iniziare la serata: riapri questa pagina a cena.</p><button data-a="cambia">Cambia personaggio</button><div><h3>${k} su ${R.st.n} hanno scelto</h3>${list(()=>"")}</div>`,top)}
+ if(m==null||!cast().includes(m))return show(`<div class="s"><h2>La partita è già iniziata</h2><p>Questo telefono non ha un personaggio. Chiedi a chi organizza di vedere la scheda dal suo.</p><button data-a="esci">Torna all'inizio</button></div>`,top);
+ U.card=m;card(top)}
+function finale(){
+ const b=B(),V=R.st.votes||{},s=cast(),t=s.map(j=>s.filter(i=>V[i]===j).length),kt=t[s.indexOf(b.kill)],mx=Math.max(...t),caught=mx>0&&kt==mx&&t.filter(x=>x==mx).length==1,good=s.filter(i=>i!=b.kill&&V[i]===b.kill);
+ return`<div class="io"><div class="rit">${RIT(b.kill)}</div><div class="s"><p class="soft">Il colpevole è</p><h2>${E(who(b.kill))}</h2></div></div><div class="read"><p>Ecco il movente, dalla sua scheda segreta: «${C[b.kill].m}»</p></div><div class="proof"><p>Tra le sette e mezza e le otto era ${PL[b.ans[0]]} e lì ha nascosto la fiala. Il fazzoletto sapeva di ${SM[b.ans[1]]}, il suo profumo. Il biglietto che ha convinto il conte a bere era scritto con il suo inchiostro ${IN[b.ans[2]]}. Nessun altro corrisponde a tutte e tre le prove.</p></div>
+ <p><b>${caught?"Il tavolo ha smascherato il colpevole.":"Il tavolo ha sbagliato: il colpevole la fa franca e vince la serata."}</b> ${good.length?`Ci avevano visto giusto: ${E(good.map(who).join(", "))}.`:"Nessuno lo aveva accusato."}</p>
+ <div class="s"><h3>I voti</h3>${s.map((j,x)=>[j,t[x]]).filter(x=>x[1]).sort((a,c)=>c[1]-a[1]).map(([j,x])=>`<div><div>${E(who(j))}: ${x}</div><div class="bar" style="width:${x/s.length*100}%"></div></div>`).join("")}</div>
+ <div class="s"><h3>I segreti di tutti</h3><p class="soft">Ognuno legga il proprio ad alta voce.</p><ul>${s.map(i=>`<li><b>${C[i].n}.</b> ${C[i].s}</li>`).join("")}</ul></div>`}
+function card(top){
+ const i=U.card,b=B(),me=C[i],own=i==mine(),K=b.kill==i,step=R.st.step,open=Math.max(0,Math.min(3,(R.st.max||step)-1),own?(R.open||0):0),f=b.f(i);
+ if(U.pass)return show(`<div class="s"><h2>Passa il telefono</h2><p>Questa scheda è solo per ${E(nm(i))}. Gli altri guardino il lago.</p><button class="go" data-a="sonoio">Sono io, apri</button><button data-a="chiudi">Indietro</button></div>`,top);
+ let h=`<div class="io"><div class="rit">${RIT(i)}</div><div class="s"><p class="soft">${E(nm(i))}, tu sei</p><h2>${me.n}</h2><p>${up(me.r)}.</p></div></div>${step<6?`<button data-a="copri">${U.hide?"Mostra la scheda":"Copri la scheda"}</button>`:""}`;
+ if(step==6)h+=finale();
+ else if(!U.hide){
+  if(step==5)h+=`<div class="box s"><h2>Chi è stato?</h2><label for="vo">Accusa chi vuoi. Puoi cambiare idea finché non arriva la soluzione.</label><select id="vo"><option value="">Scegli</option>${cast().filter(j=>j!=i).map(j=>`<option value="${j}" ${R.vt[i]?.to===j?"selected":""}>${E(who(j))}</option>`).join("")}</select><p role="status">${R.vt[i]?.to!=null?"Voto registrato.":""}</p></div>`;
+  h+=`<div class="${K?"proof":"box"} s"><h3>${K?"Hai ucciso tu il conte":"Sei innocente"}</h3><p>${K?"Non farti scoprire. Puoi mentire su tutto, ma qualcuno ti ha visto: tieni pronta una spiegazione. Vinci se il tavolo accusa qualcun altro.":"Scopri chi è stato. Sui tuoi tre fatti devi dire la verità se te li chiedono. Segreto e movente puoi nasconderli."}</p></div>
+  <div class="s"><h3>Il tuo segreto</h3><p>${me.s}</p><h3>Perché potevi volerlo morto</h3><p>${me.m}</p><h3>I tuoi tre fatti</h3><ul><li>Tra le sette e mezza e le otto eri ${PL[f[0]]}.</li><li>Il tuo profumo è ${SM[f[1]]}.</li><li>Scrivi con inchiostro ${IN[f[2]]}.</li></ul></div>`;
+  for(let k=open-1;k>=0;k--){const s=b.see(i,k);h+=`<div class="box s"><h3>${STEPS[k+2]}</h3><p>${say(C[s].n,k,b.f(s)[k])}</p>${k==0?`<p>Hai sentito dire che ${C[b.gos(i)].n} ${C[b.gos(i)].g}.</p>`:`<p><b>La tua missione:</b> ${b.task(i,k)}</p>`}${K?`<p>Se ti conviene, questa testimonianza puoi cambiarla.</p>`:""}<p class="soft">La prova trovata: ${proof(k,b.ans[k])}</p></div>`}
+  if(own&&!R.host&&open<3)h+=`<details><summary class="soft" style="min-height:44px;cursor:pointer">L'atto nuovo non si apre da solo?</summary><form class="s" id="pw"><p>Scrivi la parola che leggi sul telefono di chi organizza.</p><div class="row"><input id="par" style="flex:1 1 150px" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Parola dell'atto"><button>Apri</button></div><p class="err" id="er" role="status"></p></form></details>`;
+  if(own)h+=`<div class="s"><h3>Taccuino</h3><p class="soft">Tocca chi, secondo te, è innocente.</p><div class="row">${cast().filter(j=>j!=i).map(j=>`<button data-a="segna" data-i="${j}" aria-pressed="false" class="${R.no.includes(j)?"x":""}">${C[j].n}</button>`).join("")}</div></div>`}
+ if(R.host)h+=`<button data-a="chiudi">Torna alla regia</button>`;
+ show(h,top);
+ if($("vo"))$("vo").onchange=ev=>{const v=ev.target.value;ev.target.blur();vote(i,v===""?null:+v);draw()};
+ if($("pw"))$("pw").onsubmit=ev=>{ev.preventDefault();if($("par").value.trim().toUpperCase()!=b.words[open])return $("er").textContent="Non è la parola giusta.";R.open=open+1;save();document.activeElement?.blur();draw()};
+}
+function regia(top){
+ const st=R.st,q=st.step,k=taken().length,m=mine(),s=cast();let h="";
+ if(R.demo)h+=`<p class="box">Questo è un esempio con nomi inventati, solo su questo telefono. Puoi provare tutta la serata.</p>`;
+ if(q>0)h+=`<nav aria-label="Fasi">${STEPS.map((x,i)=>i?`<button data-a="vai" data-i="${i}" aria-pressed="${q==i}" ${i>(st.max||0)||st.max==6&&i<6?"disabled":""}>${x}</button>`:"").join("")}</nav>`;
+ if(q>0&&q<6&&m!=null)h+=`<button data-a="mia">Apri la mia scheda</button>`;
+ if(q==0){
+  const need=!st.cond&&m==null,qr=qrcode(0,"M");qr.addData(url());qr.make();
+  const txt=`Sei invitato a Villa Alberico, lago di Como, 1925. Una cena, un delitto, e il colpevole è a tavola. Apri il link, scegli il tuo personaggio e scrivi il tuo nome: ${url()}`;
+  h+=`<div class="s"><h2>Invita tutti</h2><p>Un solo codice per tutto il tavolo:</p><p class="cod">${R.code}</p>${R.demo?`<p class="soft">Nella partita vera qui trovi anche il QR e il pulsante per l'invito.</p>`:`<div class="qr">${qr.createSvgTag({cellSize:4,margin:1,scalable:true})}</div><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Manda su WhatsApp</a><button data-a="copia">Copia l'invito</button></div>`}</div>
+  ${st.cond?"":m==null?`<button class="go" data-a="scelgo">Scegli il tuo personaggio</button>`:`<button data-a="scelgo">Cambia il tuo personaggio</button>`}
+  <div class="s"><h2>${k} su ${st.n} hanno scelto</h2><div>${list(i=>i==m?"<span>Tu</span>":`<button data-a="libera" data-i="${i}" aria-label="Libera ${C[i].n}">${U.del==i?"Confermi?":"Libera"}</button>`)}</div>${k<16?`<button data-a="altro">Aggiungi chi non ha il telefono</button>`:""}</div>
+  <div class="s">${need?"<p>Prima di iniziare scegli il tuo personaggio.</p>":k<4?"<p>Per iniziare servono almeno 4 personaggi.</p>":U.go?`<p><b>${k<st.n?`Mancano ancora ${st.n-k}. Se inizi adesso, il gioco si adatta a ${k} personaggi.`:"Si parte."}</b> Dopo l'inizio non si può più cambiare personaggio.</p>`:""}<button class="go" data-a="inizia" ${need||k<4?"disabled":""}>${U.go?"Sì, inizia la serata":"Inizia la serata"}</button></div>`}
+ const b=q>0?B():null;
+ if(q==1)h+=`<div class="s"><h2>Da leggere ad alta voce</h2><div class="read"><p>Benvenuti a Villa Alberico. È una sera di tempesta del 1925 e il lago ha già inghiottito il pontile.</p><p>Il conte Alberico, ricchissimo e antipaticissimo, vi ha riuniti per annunciare chi erediterà ogni cosa. Alle otto e mezza si è alzato, ha preso il calice che qualcuno gli aveva preparato, ha detto: «Il mio erede è…» e ha bevuto.</p><p>È stata la sua ultima parola. Nel vino c'era del veleno.</p><p>Nessuno può lasciare la villa. Chi ha ucciso è seduto a questa tavola.</p></div>
+ <h3>Le regole</h3><ul><li>Presentatevi a turno: nome, chi siete, che rapporto avevate con il conte.</li><li>Ogni scheda ha tre fatti: dove eravate, il vostro profumo, il vostro inchiostro. Chi è innocente dice la verità, se glielo chiedono.</li><li>Sul segreto e sul movente potete svicolare.</li><li>Chi ha ucciso può mentire su tutto, ma qualcuno potrebbe averlo visto.</li></ul></div>`;
+ if(q>1&&q<5){const a=q-2;h+=`<div class="s"><p class="soft">${ACT[a][0]}, circa 20 minuti</p><h2>${STEPS[q]}</h2><div class="read"><p>${ACT[a][1]}</p></div><div class="proof"><p>${proof(a,b.ans[a])}</p></div><p>${ACT[a][2]}</p><p class="soft">Le schede si aggiornano da sole. Se a qualcuno non succede, la parola è <b>${b.words[a]}</b>.</p></div>`}
+ const off=s.filter(i=>R.cl[i]?.id[0]=="h"&&R.cl[i].id!=ME);
+ if(q>0&&q<5&&off.length)h+=`<div class="s"><h3>Senza telefono</h3><div class="row">${off.map(i=>`<button data-a="passa" data-i="${i}">${E(nm(i))}</button>`).join("")}</div></div>`;
+ if(q==5){const v=s.filter(i=>R.vt[i]?.to!=null);h+=`<div class="s"><h2>Chi è stato?</h2><p>Ognuno fa la sua accusa ad alta voce e la segna sul telefono. Per chi non riesce, segnala tu qui.</p><h3>${v.length} su ${s.length} hanno votato</h3></div><div>${s.map(i=>v.includes(i)&&!off.includes(i)?`<div class="p"><span>${E(who(i))}: ha votato</span></div>`:`<div class="p"><label for="vt${i}">${E(who(i))} accusa</label><select id="vt${i}" data-v="${i}"><option value="">Scegli</option>${s.filter(j=>j!=i).map(j=>`<option value="${j}" ${R.vt[i]?.to===j?"selected":""}>${E(who(j))}</option>`).join("")}</select></div>`).join("")}</div><button class="go" data-a="svela" ${v.length?"":"disabled"}>${U.go?`${v.length<s.length?`Mancano ${s.length-v.length} voti. `:""}Sì, svela il colpevole`:"Svela il colpevole"}</button>`}
+ if(q==6)h+=finale();
+ if(st.cond&&q>0&&q<6)h+=`<details class="box" ${U.sol?"open":""} id="sol"><summary style="min-height:44px;cursor:pointer;font-weight:700">Solo per te: soluzione e guida</summary><div class="s"><p>Il colpevole è <b>${E(who(b.kill))}</b>: ${PL[b.ans[0]]}, ${SM[b.ans[1]]}, inchiostro ${IN[b.ans[2]]}.</p><p>Chi può smascherarlo:</p><ul>${[0,1,2].map(a=>`<li>${STEPS[a+2]}: ${E(who(s.find(i=>b.see(i,a)==b.kill)))}</li>`).join("")}</ul><p>Se il tavolo si blocca, invita proprio queste persone a raccontare cosa hanno visto.</p><h3>I fatti di tutti</h3><ul>${s.map(i=>`<li>${C[i].n}: ${PL[b.f(i)[0]]}, ${SM[b.f(i)[1]]}, ${IN[b.f(i)[2]]}</li>`).join("")}</ul></div></details>`;
+ h+=`<div class="row">${q>0&&q<5?`<button class="go" data-a="vai" data-i="${q+1}">Avanti: ${STEPS[q+1].toLowerCase()}</button>`:""}<button data-a="esci">Torna all'inizio</button></div>${R.demo?"":`<p class="soft">La partita ${R.code} resta salvata su questo telefono.</p>`}`;
+ show(h,top);
+ if($("sol"))$("sol").ontoggle=ev=>U.sol=ev.target.open;
+ app.querySelectorAll("[data-v]").forEach(x=>x.onchange=()=>{const v=x.value;x.blur();vote(+x.dataset.v,v===""?null:+v);draw()});
+}
+const fresh=(n,cond,demo)=>({code:rnd(6),host:1,demo,cl:{},vt:{},no:[],st:{v:1,n,cond,step:0,max:0}});
+async function act(a,i,b){
+ if(a!="inizia"&&a!="svela")U.go=0;if(a!="libera")U.del=null;
+ if(a=="meno"||a=="piu"||a=="cond"){if(a=="cond")Q.cond=i;else Q.n+=a=="piu"?1:-1;Q.n=Math.min(16+Q.cond,Math.max(6+Q.cond,Q.n));ls.set("delitto_set",Q);return home()}
+ if(a=="crea")return enter(fresh(Q.n-Q.cond,Q.cond));
+ if(a=="riprendi")return enter(ls.get("delitto_"+ls.get("delitto_ultima")));
+ if(a=="demo"){const r=fresh(14,0,1);let k=0;ALL.filter(x=>![0,1,14].includes(x)).forEach(x=>r.cl[x]={id:"h"+rnd(6),n:NOMI[k++],t:1,g:0});return enter(r)}
+ if(a=="esci")return leave();
+ if(a=="copia"){try{await navigator.clipboard.writeText(`Sei invitato a Villa Alberico, lago di Como, 1925. Una cena, un delitto, e il colpevole è a tavola. Apri il link, scegli il tuo personaggio e scrivi il tuo nome: ${url()}`);b.textContent="Copiato"}catch{b.textContent="Non riesco a copiare: usa il QR"}return}
+ if(a=="scelgo"||a=="cambia"){U={sel:"me",at:U.at,name:mine()!=null?nm(mine()):""};return draw(1)}
+ if(a=="altro"){U={sel:"h"};return draw(1)}
+ if(a=="pick"){U.pick=i;U.msg="";return draw(1)}
+ if(a=="nopick"){U.pick=null;return draw(1)}
+ if(a=="chiudi"){const at=U.at;U={at};if(!R.host&&!inGame()&&mine()==null){return leave()}return draw(1)}
+ if(a=="libera"){if(U.del==i){U.del=null;free(i)}else U.del=i;return draw()}
+ if(a=="inizia"){if(!U.go){U.go=1;return draw()}U={};Object.assign(R.st,{step:1,max:1,seed:crypto.getRandomValues(new Uint32Array(1))[0]%4e9,cast:taken()});pushSt();return draw(1)}
+ if(a=="vai"){R.st.step=i;R.st.max=Math.max(R.st.max,i);
+  if(R.demo&&i==5){const s=cast(),k=B().kill;s.filter(x=>x!=mine()).forEach((x,j)=>{const o=s.filter(y=>y!=x);vote(x,j%2&&x!=k?k:o[(j*5+2)%o.length])})}
+  pushSt();return draw(1)}
+ if(a=="svela"){if(!U.go){U.go=1;return draw()}U={};R.st.step=R.st.max=6;pushSt();return draw(1)}
+ if(a=="mia"){U={card:mine()};return draw(1)}
+ if(a=="passa"){U={card:i,pass:1};return draw(1)}
+ if(a=="sonoio"){U.pass=0;return draw(1)}
+ if(a=="copri"){U.hide=!U.hide;return draw()}
+ if(a=="segna"){R.no=R.no.includes(i)?R.no.filter(x=>x!=i):[...R.no,i];save();b.classList.toggle("x")}
+}
+const boot=()=>{const c=location.hash.slice(1).toUpperCase();if(okCode(c)){if(R?.code!=c)join(c)}else if(!R)draw(1)};
+addEventListener("hashchange",boot);
+if(local)window.__build=build;
+boot();
+}
+</script>
+</body></html>
