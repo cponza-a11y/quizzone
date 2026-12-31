@@ -9,3 +9,5 @@ La stessa pagina contiene due giochi, a scelta dall'ingresso: Quizzone e Cento n
 Ogni conduttore che entra da un telefono diverso apre una partita separata, con il suo QR. `test-tavoli.js` prova due tavoli insieme.
 
 `delitto.html` è la cena con delitto (Delitto a Villa Alberico): pagina a sé, con un solo codice per tutto il tavolo e la scelta del personaggio dal telefono, collegata dall'ingresso di `index.html`. I sorgenti sono `delitto-src.html` e `delitto-ritratti.js` (caricature); `node build.js` crea `dist/delitto.html`, `test-delitto.js` simula una serata intera.
+
+`torre.html` è la escape room (La torre di mezzanotte), stessa rete della cena con delitto. I sorgenti sono `torre-src.html` e `torre-ritratti.js`; `node build.js` crea `dist/torre.html`, `test-torre.js` controlla gli enigmi e simula una partita.

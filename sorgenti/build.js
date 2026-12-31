@@ -6,3 +6,6 @@ fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/index.html',src);
 /* cena con delitto */
 const ritratti=fs.readFileSync('delitto-ritratti.js','utf8');
 fs.writeFileSync('dist/delitto.html',fs.readFileSync('delitto-src.html','utf8').replace('/*LIB*/',()=>lib).replace('/*RIT*/',()=>ritratti));
+
+/* escape room */
+fs.writeFileSync('dist/torre.html',fs.readFileSync('torre-src.html','utf8').replace('/*LIB*/',()=>lib).replace('/*RIT*/',()=>fs.readFileSync('torre-ritratti.js','utf8')));

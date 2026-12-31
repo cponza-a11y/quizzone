@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#3a1220">
+<title>La torre di mezzanotte</title>
+<link href="https://fonts.googleapis.com/css2?family=Metamorphous&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a1220;--deep:#260a14;--up:#542033;--ink:#fdf1e6;--soft:#e3bfc0;--ice:#9adcf0;--line:#86505f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans","Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Metamorphous,Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,8vw,52px)}h2{font-size:clamp(25px,5vw,34px)}h3{font-size:19px}
+p{margin:0;max-width:66ch}
+.w{padding-block:26px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:920px;margin:auto;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+#art{display:block;width:100%;height:clamp(250px,46vh,420px)}#art.sm{height:150px}
+.s{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.soft{color:var(--soft)}
+button,input,select{font:inherit;color:inherit;min-height:48px;border-radius:8px}
+button{border:1.5px solid var(--soft);background:none;padding:8px 18px;cursor:pointer;font-weight:700;touch-action:manipulation}
+button.go,a.btn{background:var(--ice);border-color:var(--ice);color:#12303c}
+button:disabled{opacity:.4}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,select{background:var(--deep);border:1.5px solid var(--line);padding:8px 12px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two button{text-align:left;padding:12px 14px;line-height:1.25}.two small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+.num{font:400 58px/1 Metamorphous,Georgia,serif;min-width:92px;text-align:center}
+.rnd{width:56px;height:56px;font-size:26px;padding:0;border-radius:50%}
+.box{background:var(--up);padding:18px;border-radius:12px}
+.read{background:var(--ink);color:#2a1a1e;padding:20px;border-radius:12px;font-size:18px}.read p+p{margin-top:10px}
+.clue{background:var(--ice);color:#12303c;padding:20px;border-radius:12px;font-size:21px;line-height:1.35;font-weight:500}.clue p+p{margin-top:12px;padding-top:12px;border-top:1px solid #12303c55}.clue h3{font-size:17px;margin-bottom:10px}
+.big{font:400 72px/1 Metamorphous,Georgia,serif}
+.code{font:700 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.err{color:#ffc7a8;min-height:1.5em;font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pg{padding:0;overflow:hidden;text-align:left;background:var(--up);border-color:transparent;display:flex;flex-direction:column;font-weight:400}
+.pg svg,.rit svg{display:block;width:100%}.pg span{padding:10px 12px 12px;font-size:15px;line-height:1.25}.pg b{display:block;font:400 16px/1.2 Metamorphous,Georgia,serif;margin-bottom:4px}
+.pg:disabled{opacity:1}.pg:disabled svg{opacity:.35}.pg i{font-style:normal;font-weight:700;color:var(--ice)}
+.io{display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr);gap:16px;align-items:center}.rit svg{border-radius:12px}
+.io.mini{grid-template-columns:56px minmax(0,1fr) auto;gap:12px}
+.who{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding-block:10px}.who svg{width:52px;border-radius:8px;display:block}
+.qr{background:#fff;padding:10px;border-radius:8px;width:210px}.qr svg{display:block;width:100%;height:auto}
+.cod{font:700 40px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:8px;font-weight:700;text-decoration:none}
+#off{background:var(--ink);color:#2a1a1e;padding:10px max(5vw,16px);font-weight:700}
+#bar{position:sticky;top:0;z-index:3;background:var(--deep);padding:calc(8px + env(safe-area-inset-top,0px)) max(5vw,16px) 8px;display:flex;align-items:center;gap:14px;justify-content:space-between}
+#tm{font:700 30px/1.1 ui-monospace,Menlo,monospace}#bar.hot #tm{color:#ffb08a}
+.dots{display:flex;gap:6px}.dots i{width:13px;height:18px;border-radius:7px 7px 2px 2px;border:2px solid var(--soft)}.dots i.d{background:var(--ice);border-color:var(--ice)}.dots i.n{background:var(--ink);border-color:var(--ink)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lv button{background:var(--c);color:var(--t);border:3px solid transparent;min-height:72px;line-height:1.15;padding:6px}.lv button[aria-pressed=true]{background:var(--c);color:var(--t);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--deep)}
+.dr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dr button{background:var(--c);color:var(--t);border:3px solid transparent;padding:6px 2px;min-height:70px;font-size:15px;line-height:1.15;font-weight:500;border-radius:6px}.dr b{display:block;font-size:22px}.dr button[aria-pressed=true]{background:var(--c);color:var(--t);border-color:#fff;box-shadow:inset 0 0 0 4px #000}
+.strip{background:#fff;border-radius:4px;overflow:hidden}.strip svg{display:block;width:100%;height:46vh;max-height:420px}.strip div{display:flex;justify-content:space-between;padding:6px 10px;color:#12303c;font-weight:700;font-size:17px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.trio input{text-align:center;font-size:24px;padding:8px 2px}
+summary{min-height:44px;cursor:pointer;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.fw{animation:f 1.6s ease-out infinite}.fw:nth-child(2){animation-delay:.5s}.fw:nth-child(3){animation-delay:.9s}@keyframes f{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(1.15)}}}.fw{transform-box:fill-box;transform-origin:center}
+</style>
+</head><body>
+<p style="padding:12px max(5vw,16px);max-width:none"><a href="index.html" style="color:inherit">Tutti i giochi di Capodanno</a></p>
+<div id="bar" hidden><div id="tm" role="timer"></div><div class="dots" id="dt" role="img"></div></div>
+<svg id="art" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Una torre dell'orologio di mattoni sotto la neve, con le lancette vicine alla mezzanotte">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c4f68"/><stop offset="1" stop-color="#a9dcea"/></linearGradient><linearGradient id="g2"><stop stop-color="#a8393f"/><stop offset="1" stop-color="#7c2433"/></linearGradient></defs>
+<path fill="url(#g1)" d="M0 0h900v420H0z"/>
+<g fill="none" stroke-width="6" stroke-linecap="round" id="fw" hidden><g class="fw" stroke="#fff"><path d="M170 60v40M170 150v40M105 125h40M195 125h40M124 79l28 28M188 143l28 28M124 171l28-28M188 107l28-28"/></g><g class="fw" stroke="#ff9f7a"><path d="M735 40v40M735 130v40M670 105h40M760 105h40M689 59l28 28M753 123l28 28M689 151l28-28M753 87l28-28"/></g><g class="fw" stroke="#ffe9a8"><path d="M620 190v26M620 246v26M579 231h26M635 231h26"/></g></g>
+<path fill="#5a9db2" d="M0 330l70-50 50 30 80-70 90 80 60-40 70 60v80H0zM900 320l-60-60-70 50-70-70-80 80-70-30v130h350z"/>
+<g fill="#23586e"><path d="M0 420V330l40-34 40 34v16l50-40 60 44v70zM900 420v-94l-46-36-46 36v20l-56-44-62 48v70z"/></g><g fill="#ffe9a8"><path d="M30 344h16v20H30zM120 350h16v20h-16zM150 372h14v20h-14zM846 342h16v20h-16zM742 352h16v20h-16zM770 376h14v20h-14z"/></g>
+<path fill="#fff" d="M0 330l40-38 40 38-8 2-32-26L6 336zM80 346l50-44 60 48-8 4-52-40-44 36zM900 326l-46-40-46 40 6 6 40-32 46 34zM690 350l62-52 56 48-8 4-48-38-54 44z"/>
+<path fill="url(#g2)" d="M330 70h240v350H330z"/><path fill="#5d1828" d="M500 70h70v350h-70z" opacity=".55"/>
+<g stroke="#5d1828" stroke-width="3" opacity=".5"><path d="M345 330h40M400 350h40M350 372h34M345 100h26M352 118h24M420 392h40M345 290h22"/></g>
+<path fill="#c9584f" d="M310 58h280v22H310z"/><path fill="#fff" d="M304 44q146-16 292 0v16q-20 10-38 0-24 14-46 0-20 8-42 0-30 16-56 0-24 8-48 0-34 12-62 0z"/>
+<path fill="#4a1524" d="M330 46L450-96 570 46z"/><path fill="#fff" d="M450-96L330 46h40z" opacity=".9"/>
+<circle cx="450" cy="208" r="122" fill="#4a1524" opacity=".5"/><circle cx="450" cy="202" r="118" fill="#e6b9a0"/><circle cx="450" cy="202" r="104" fill="#fff8ec"/>
+<g stroke="#3a1220" stroke-width="7" stroke-linecap="round"><path d="M450 108v16M450 280v16M356 202h16M528 202h16"/><path stroke-width="4" d="M497 121l-5 9M531 155l-9 5M531 249l-9-5M497 283l-5-9M403 283l5-9M369 249l9-5M369 155l9 5M403 121l5 9"/></g>
+<path id="hh" stroke="#3a1220" stroke-width="13" stroke-linecap="round" d="M450 210v-60" transform="rotate(-30 450 202)"/><path id="mh" stroke="#b5323d" stroke-width="8" stroke-linecap="round" d="M450 218v-104"/><circle cx="450" cy="202" r="10" fill="#3a1220"/>
+<path fill="#4a1524" d="M410 420v-46a40 40 0 0 1 80 0v46z"/><path fill="#ffe9a8" d="M424 420v-44a26 26 0 0 1 52 0v44z" opacity=".9"/>
+<path fill="#fff" d="M0 398q220-26 450-4t450-4v30H0z"/>
+<g fill="#fff"><circle cx="90" cy="60" r="4"/><circle cx="230" cy="130" r="3"/><circle cx="270" cy="40" r="5"/><circle cx="60" cy="190" r="5"/><circle cx="160" cy="230" r="4"/><circle cx="640" cy="60" r="4"/><circle cx="700" cy="160" r="5"/><circle cx="800" cy="50" r="4"/><circle cx="850" cy="200" r="3"/><circle cx="620" cy="250" r="4"/><circle cx="300" cy="230" r="4"/><circle cx="360" cy="330" r="4"/><circle cx="545" cy="350" r="5"/></g>
+</svg>
+<div id="off" role="status" hidden>Connessione assente, sto riprovando…</div>
+<main class="w" id="app"></main>
+<script>"use strict";/*LIB*/</script>
+<script>/*RIT*/
+{
+/* personaggi: nome, chi è, cosa mettere (roba che si trova a tavola), mania da recitare */
+const C=[
+["Cleofe","sacerdotessa del Nilo","Un tovagliolo in testa come copricapo","Predici cose ovvie con voce solenne."],
+["Tito Mazzata","gladiatore in pensione","Un piatto come scudo","Prima di ogni prova saluta il pubblico dell'arena."],
+["Fra Luppolo","monaco e birraio","Una sciarpa legata in vita","Benedici ogni bicchiere che vedi passare."],
+["Dama Isotta","castellana con poca pazienza","Un cono di carta in testa","Chiama tutti «messere» e «madama»."],
+["Capitan Sgarro","pirata che soffre il mal di mare","Un occhio coperto dal tovagliolo","Ogni porta che si apre è un tesoro: esulta."],
+["Mastro Leonzio","inventore del Rinascimento","Una penna dietro l'orecchio","Di ogni oggetto dici: «Questa l'ho inventata io»."],
+["Marchesa Cipria","dama alla corte di Versailles","Un ventaglio di carta","Trova tutto terribilmente volgare."],
+["Ispettor Nebbia","investigatore di Londra","Due baffi finti, anche di carta","Sospetti di qualcuno. Sempre."],
+["Rosa Winchester","la più veloce del West","Una salvietta al collo come bandana","Quando qualcuno ha ragione, spara in aria con le dita."],
+["Ottorino Vetta","alpinista che non si perde mai","Berretto di lana e sciarpa","Dici che manca poco alla cima. Non è vero."],
+["Lulù Charleston","ballerina degli anni Venti","Una collana fatta con quel che c'è","Festeggia ogni risposta giusta con un passo di danza."],
+["Elica Bonfanti","aviatrice senza paracadute","Occhiali sulla fronte","Dai gli annunci come un comandante di volo."],
+["Tony Febbre","re della discoteca, 1977","Occhiali da sole e colletto alto","Indica il soffitto ogni volta che parli."],
+["Jessica Lycra","istruttrice di aerobica, 1985","Una fascia sulla fronte","Incita tutti: «Ancora uno!»"],
+["Zeta","pirata informatica, 1999","Cappuccio in testa","Dai la colpa al Millennium Bug."],
+["Stella Orbitò","astronauta, 2050","Un colapasta o una ciotola in testa","Muoviti come se non ci fosse gravità."]
+].map(a=>({n:a[0],r:a[1],k:a[2],m:a[3]}));
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const up=s=>s[0].toUpperCase()+s.slice(1),ORD=["prima","seconda","terza","quarta","quinta","sesta"];
+
+/* ---------- le sei stanze: tutto nasce dal seme, uguale su ogni telefono ---------- */
+/* una parola lunga quanto il numero di giocatori: una lettera a testa */
+const PAR={4:["GUFO","NEVE","LUCE"],5:["TORRE","TEMPO","SCALA"],6:["CHIAVE","CAMINO","NOTTE!"],7:["PENDOLO","CAMPANA","LUCERNA"],8:["LANTERNA","BRINDISI","LANCETTA"],9:["CAMPANILE","CAPODANNO"],10:["MEZZANOTTE","INGRANAGGI","OROLOGIAIO"],11:["BARBAGIANNI"],12:["CAMPANELLINO","FINE DELL'ANNO"],13:["BUON FINE D'ANNO","NOTTE DI FUOCHI"],14:["COLPO DI FULMINE","CHIAVE D'ARGENTO","BUON ANNO A TUTTI","LANTERNA MAGICA"],15:["SCACCIAPENSIERI"],16:["FUOCHI D'ARTIFICIO"]};
+const only=s=>s.toUpperCase().normalize("NFD").replace(/[^A-Z]/g,"");
+for(const k in PAR)PAR[k]=PAR[k].filter(p=>only(p).length==k);
+const HW=["","l'una","le due","le tre","le quattro","le cinque","le sei","le sette","le otto","le nove","le dieci","le undici"];
+const MW={5:"cinque",10:"dieci",15:"un quarto",20:"venti",25:"venticinque",30:"mezza"};
+function ora(m,dig){const h=m/60|0,q=m%60;if(dig)return`${String(h).padStart(2,"0")}:${String(q).padStart(2,"0")}`;const H=q>30?h+1:h,nm=H==12?"mezzogiorno":HW[H%12],pt=H==12?"":H<12?" di mattina":H<18?" del pomeriggio":" di sera";return nm+(q?q<=30?" e "+MW[q]:" meno "+MW[60-q]:"")+pt}
+const LV=[["rossa","#c8323c","#fff"],["blu","#2f62b5","#fff"],["gialla","#f0cf4a","#231a08"],["bianca","#fbf7f0","#231a08"],["nera","#15131a","#fff"],["verde","#2f8a57","#fff"]];
+const PERM=(()=>{const o=[];(function f(a,b){if(!b.length)return o.push(a);b.forEach((x,i)=>f([...a,x],b.filter((_,j)=>j!=i)))})([],[0,1,2,3,4,5]);return o})();
+const BORD=["luna","gatto","neve","chiave","stella","pane","gufo","sole","barca","corona","pera","treno","fungo","rana","ponte","vela"];
+const SEG={0:"abcdef",2:"abged",3:"abgcd",4:"fgbc",5:"afgcd",6:"afgedc",7:"abc",8:"abcdefg",9:"abcdfg"},SP={a:"8,8 52,8 52,22 8,22",b:"38,8 52,8 52,54 38,54",c:"38,46 52,46 52,92 38,92",d:"8,78 52,78 52,92 8,92",e:"8,46 22,46 22,92 8,92",f:"8,8 22,8 22,54 8,54",g:"8,43 52,43 52,57 8,57"};
+const MAT=[["ferro","pugno sul tavolo","di ferro"],["vetro","alza un bicchiere","di vetro"],["oro","tocca un dito, dove sta l'anello","d'oro"]];
+const AUT=["il Soldatino","la Ballerina","il Gufo","l'Arlecchino","la Sirena","il Pinguino","la Strega","il Cuoco","la Regina","il Fabbro","la Volpe","il Mago","la Lattaia","il Drago","la Gallina","il Giullare"];
+const COL=[["rosso","#c8323c","#fff"],["blu","#2f62b5","#fff"],["giallo","#f0cf4a","#231a08"],["bianco","#fbf7f0","#231a08"]],SIM=["luna","stella","sole","cuore"];
+const memo={};
+function rooms(seed,cast){
+ const key=seed+"|"+cast;if(memo[key])return memo[key];
+ const n=cast.length,nm=s=>`{${cast[s]}}`,out=[];
+ /* deal: distribuisce i pezzi, almeno uno a testa quando bastano */
+ const deal=(ps,r)=>{const o=shuf([...Array(n).keys()],r),h=cast.map(()=>[]);ps.forEach((p,i)=>h[o[i%n]].push(p));return h};
+ {const r=rng(seed+11),opt=PAR[n],w=opt[Math.floor(r()*opt.length)],L=only(w),T=[];
+  for(let m=8*60;m<23*60;m+=5)if((m/60|0)!=12&&m%60!=35)T.push(m);
+  let t;do t=shuf(T,r).slice(0,n).sort((a,b)=>a-b);while(t.some((x,i)=>i&&x-t[i-1]<10));
+  const ps=t.map((x,i)=>`<p>Il tuo orologio si è fermato ${(z=>/^\d/.test(z)?"alle "+z:z=="mezzogiorno"||z.startsWith("mezzogiorno")?"a "+z:z.startsWith("l'")?"al"+z:"al"+z)(ora(x,r()<.35))}.</p><p>Sul retro è incisa una lettera:</p><p class="big">${L[i]}</p>`);
+  out.push({t:"L'atrio degli orologi",w,times:t,
+   read:"Il portone si chiude alle vostre spalle. Alle pareti ci sono orologi fermi, uno per ciascuno di voi. Sulla porta interna una targa dice: «Il tempo cammina in una sola direzione. Mettetevi in cammino con lui, e parlerà».",
+   do:"Scoprite la parola che apre la porta.",kind:"word",ph:"La parola",ok:v=>only(v)==L,sol:w,
+   h:["Alzatevi e mettetevi in fila, dall'ora più presto a quella più tardi. Poi leggete le lettere.",`Sono ${n} lettere e le prime tre sono ${L.slice(0,3)}.`],hand:deal(ps,r)})}
+ {const r=rng(seed+22),ans=shuf([0,1,2,3,4,5],r),P=p=>{const o=[];p.forEach((x,i)=>o[x]=i);return o},me=P(ans),c=i=>LV[i][0],pool=[];
+  for(let a=0;a<6;a++){for(let b=0;b<6;b++)if(a!=b){
+    if(me[a]<me[b])pool.push([`La leva ${c(a)} va tirata prima della ${c(b)}.`,p=>p[a]<p[b]]);
+    if(a<b&&Math.abs(me[a]-me[b])==2)pool.push([`Tra la leva ${c(a)} e la ${c(b)} ce n'è una sola di mezzo.`,p=>Math.abs(p[a]-p[b])==2]);
+    if(a<b&&Math.abs(me[a]-me[b])==1)pool.push([`La leva ${c(a)} e la ${c(b)} vanno tirate una dopo l'altra, ma non si sa quale per prima.`,p=>Math.abs(p[a]-p[b])==1]);
+    if(a<b&&Math.abs(me[a]-me[b])>1)pool.push([`La leva ${c(a)} e la ${c(b)} non vanno mai tirate una dopo l'altra.`,p=>Math.abs(p[a]-p[b])>1])}
+   for(let k=0;k<6;k++)if(me[a]!=k)pool.push([`La leva ${c(a)} non è la ${ORD[k]}.`,p=>p[a]!=k]);
+   if(me[a]%5==0)pool.push([`La leva ${c(a)} è la prima oppure l'ultima.`,p=>p[a]%5==0]);
+   pool.push(me[a]<3?[`La leva ${c(a)} è tra le prime tre.`,p=>p[a]<3]:[`La leva ${c(a)} è tra le ultime tre.`,p=>p[a]>2])}
+  const all=PERM.map(P);let left=all,use=[];const q=shuf(pool,r);
+  while(left.length>1){let best=null,bl=1e9;q.slice(0,40).forEach((x,i)=>{const l=left.filter(x[1]).length;if(l<bl&&l<left.length){bl=l;best=i}});if(best==null){q.push(...q.splice(0,40));continue}const x=q.splice(best,1)[0];use.push(x);left=left.filter(x[1])}
+  for(let i=use.length-1;i>=0;i--){const u=use.filter((_,j)=>j!=i);if(all.filter(p=>u.every(x=>x[1](p))).length==1)use=u}
+  const tot=Math.max(n,use.length),ex=q.filter(x=>!use.includes(x)).slice(0,tot-use.length);
+  out.push({t:"La sala degli ingranaggi",me,tests:[...use,...ex].map(x=>x[1]),
+   read:"Sei leve di sei colori escono dal pavimento. Tirate nell'ordine giusto fanno girare la grande ruota. Nell'ordine sbagliato fanno girare solo la testa. Il vecchio custode ha lasciato a ognuno di voi un ricordo diverso.",
+   do:"Mettete insieme quello che sapete, poi uno tira le sei leve in ordine.",kind:"lever",ok:v=>Array.isArray(v)&&v.join()==ans.join(),sol:ans.map(c).join(", "),
+   h:[`Ogni indizio è vero. La prima leva è la ${c(ans[0])}.`,`L'ordine comincia con ${ans.slice(0,3).map(c).join(", ")}.`],hand:deal([...use,...ex].map(x=>`<p>${x[0]}</p>`),r),ans})}
+ {const r=rng(seed+33),d=Math.max(3,Math.round(n/2.7)),D=[...Array(d)].map(()=>"023456789"[Math.floor(r()*9)]);if(D[0]=="0")D[0]="7";
+  const W=d*60/n,b=shuf(BORD,r),ps=[...Array(n).keys()].map(i=>`<p>Tieni il telefono dritto e metti la luminosità al massimo.</p><div class="strip"><svg viewBox="${(i*W).toFixed(3)} 0 ${W.toFixed(3)} 100" preserveAspectRatio="none" role="img" aria-label="Frammento del disegno">${D.map((x,k)=>[...SEG[x]].map(s=>`<polygon fill="#3a1220" transform="translate(${k*60})" points="${SP[s]}"/>`).join("")).join("")}</svg><div><span>${i?b[i-1]:"inizio"}</span><span>${i<n-1?b[i]:"fine"}</span></div></div>`);
+  out.push({t:"Il quadrante in pezzi",
+   read:"Un grande quadrante di vetro è caduto e si è rotto. Ognuno di voi ne ha raccolto una scheggia. Sui bordi di ogni scheggia c'è scritta una parola, e ogni parola cerca la sua gemella.",
+   do:`Ricomponete il disegno: apparirà un numero di ${d} cifre.`,kind:"num",ph:"Il numero",ok:v=>String(v).replace(/\D/g,"")==D.join(""),sol:D.join(""),D,
+   h:["Mettete i telefoni sul tavolo uno accanto all'altro: i bordi con la stessa parola si toccano. Guardate da un po' lontano.",`Le prime due cifre sono ${D[0]} e ${D[1]}.`],hand:deal(ps,r)})}
+ {const r=rng(seed+44),o=shuf([...Array(n).keys()],r),m=o.map((_,i)=>i%3),v=o.map(()=>1+Math.floor(r()*9));
+  let bad=Math.floor(r()*n);const sum=()=>[0,1,2].map(k=>v.reduce((a,x,i)=>a+(m[i]==k?(i==bad?-x:x):0),0));
+  for(let g=0;g<60&&(sum()[m[bad]]<=0||m.filter(x=>x==m[bad]).length<2);g++)bad=(bad+1)%n;if(sum()[m[bad]]<=0)bad=-1;
+  const S=sum(),hand=cast.map(()=>[]);o.forEach((s,i)=>hand[s].push(`<p>Hai un contrappeso ${MAT[m[i]][2]} che pesa <b>${v[i]}</b>.</p>${i==bad?"<p><b>Attenzione, il tuo tira al contrario:</b> va tolto dalla somma, non aggiunto. Fallo capire a tutti. A gesti.</p>":""}<p>Per dire «${MAT[m[i]][0]}»: ${MAT[m[i]][1]}.</p>`));
+  out.push({t:"La camera del silenzio",S,m,v,bad,
+   read:"Sopra di voi dorme la campana più grande del mondo, e ha il sonno leggero. Tre bilance aspettano i vostri contrappesi: ferro, vetro e oro. Da questo momento è vietato parlare. Solo gesti.",
+   do:"Trovate il peso totale su ciascuna bilancia. In silenzio.",kind:"trio",ok:x=>Array.isArray(x)&&S.every((s,i)=>+x[i]===s&&String(x[i]).trim()!=""),sol:`ferro ${S[0]}, vetro ${S[1]}, oro ${S[2]}`,
+   h:[`Raggruppatevi per materiale e sommate i pesi, mostrando i numeri con le dita.${bad>=0?" Uno di voi ha un peso che va tolto.":""}`,`Il ferro pesa ${S[0]}, il vetro pesa ${S[1]}.`],hand})}
+ {let r,k,sts,cs,ss,lie,M=Math.max(n,7);
+  for(let g=0;;g++){r=rng(seed+55+g*101);k=Math.floor(r()*16);cs=shuf([...Array(16).keys()].map(i=>i%4),r);ss=shuf([...Array(16).keys()].map(i=>i%4),r);
+   const c=i=>COL[i][0],pool=[];
+   for(let a=0;a<4;a++){for(let b=a+1;b<4;b++){pool.push([`La chiave è in un cassetto ${c(a)} o ${c(b)}.`,d=>cs[d]==a||cs[d]==b],[`Il cassetto giusto ha il disegno: ${SIM[a]} oppure ${SIM[b]}.`,d=>ss[d]==a||ss[d]==b])}
+    pool.push([`Il cassetto giusto non è ${c(a)}.`,d=>cs[d]!=a],[`Sul cassetto giusto non c'è il disegno ${SIM[a]}.`,d=>ss[d]!=a],[`La chiave non è nella ${ORD[a]} fila dall'alto.`,d=>(d>>2)!=a],[`La chiave non è nella ${ORD[a]} colonna da sinistra.`,d=>d%4!=a])}
+   pool.push(["La chiave è in un cassetto con il numero pari.",d=>d%2==1],["La chiave è in un cassetto con il numero dispari.",d=>d%2==0],["La chiave è nelle due file in alto.",d=>d<8],["La chiave è nelle due file in basso.",d=>d>7],["La chiave è nelle due colonne a sinistra.",d=>d%4<2],["La chiave è nelle due colonne a destra.",d=>d%4>1]);
+   const q=shuf(pool,r),T=q.filter(x=>x[1](k)).slice(0,M-1),F=q.find(x=>!x[1](k));sts=shuf([...T,F],r);lie=sts.indexOf(F);
+   if([...Array(16).keys()].filter(d=>sts.filter(x=>!x[1](d)).length==1).length==1)break}
+  const au=shuf(AUT,r).slice(0,M);
+  out.push({t:"Gli automi",cs,ss,au,key:k,lie,tests:sts.map(x=>x[1]),
+   read:"Una fila di automi a molla si sveglia di colpo. Davanti a loro c'è un mobile con sedici cassetti, e in uno solo c'è la chiave. Ogni automa sussurra una frase a uno di voi. Tutti dicono la verità, tranne uno: ha una molla rotta e mente.",
+   do:"Scoprite in quale cassetto è la chiave e quale automa mente. Potete parlare di nuovo.",kind:"draw",ok:x=>x&&x.d==k&&x.l==lie,sol:`cassetto ${k+1}, mente ${au[lie]}`,
+   h:[`La chiave è nella ${ORD[k>>2]} fila dall'alto. Cercate il cassetto che va d'accordo con tutti tranne uno.`,`Chi mente è ${au[lie]}.`],hand:deal(sts.map((x,i)=>`<p>${up(au[i])} ti sussurra: «${x[0]}»</p>`),r)})}
+ {const r=rng(seed+66),o=shuf([...Array(n).keys()],r),A=out,st=[];let v=A[4].key+1;st.push(["Parti dal numero del cassetto dove avete trovato la chiave.",v]);
+  const ref=shuf([["Aggiungi il numero di lettere della parola dell'atrio.",n],[`Aggiungi il peso totale del ferro.`,A[3].S[0]],["Aggiungi la prima cifra del numero nel quadrante.",+A[2].D[0]],...[0,1].map(z=>{const l=Math.floor(r()*3)+z*3;return[`Aggiungi il posto della leva ${LV[l][0]} nell'ordine giusto: uno se è la prima, due se è la seconda, e così via.`,A[1].me[l]+1]})],r);
+  let dbl=0,inv=0,last="";
+  for(let i=1;i<n;i++){let x;const z=r();
+   if((i%2||i==1)&&ref.length){const f=ref.pop();v+=f[1];x=f[0];last="r"}
+   else if(z<.22&&v<45&&dbl<2&&last!="d"){v*=2;dbl++;x="Raddoppia.";last="d"}
+   else if(z<.4&&v>9&&v<100&&v%10&&v%11&&!inv){v=(v%10)*10+(v/10|0);inv=1;x="Scambia le due cifre: per esempio 27 diventa 72.";last="i"}
+   else if(z<.7&&v>14){const k=2+Math.floor(r()*8);v-=k;x=`Togli ${k}.`;last="-"}
+   else{const k=3+Math.floor(r()*9);v+=k;x=`Aggiungi ${k}.`;last="+"}
+   st.push([x,v])}
+  const hand=cast.map(()=>[]),ps=st.map((x,i)=>`<p>${i?`Aspetta che <b>${nm(o[i-1])}</b> ti sussurri un numero.`:"<b>Cominci tu.</b>"}</p><p>${x[0]}</p><p>${i<n-1?`Sussurra il risultato all'orecchio di <b>${nm(o[i+1])}</b>.`:"<b>Sei l'ultimo anello:</b> di' il numero a voce alta."}</p>`);
+  ps.forEach((p,i)=>hand[o[i]].push(p));const h=Math.floor(n/2);
+  out.push({t:"La catena della campana",st,
+   read:"Siete in cima. Manca solo la grande campana di mezzanotte, e la sua catena siete voi: un anello per ciascuno. Il numero passa di orecchio in orecchio e cambia a ogni anello. Se si spezza, si ricomincia.",
+   do:"Passatevi il numero sussurrando, dal primo all'ultimo. Le risposte che servono sono nel diario.",kind:"num",ph:"Il numero finale",ok:x=>String(x).trim()!=""&&+x===v,sol:String(v),
+   h:[`Il numero giusto da cui partire è ${st[0][1]}. L'ordine è: ${o.map(nm).join(", ")}.`,`Dopo ${nm(o[h])} il numero deve essere ${st[h][1]}.`],hand})}
+ return memo[key]=out}
+
+/* ---------- rete e stato, come nella cena con delitto ---------- */
+const AZ="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>AZ[x%32]).join("");
+const $=i=>document.getElementById(i),app=$("app"),E=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const ALL=[...Array(16).keys()],COST=[2,3,6],ERR=.5;
+const NOMI=["Anna","Marco","Giulia","Luca","Sara","Paolo","Chiara","Andrea","Elena","Matteo","Francesca","Davide","Silvia","Stefano","Laura"];
+const qp=new URLSearchParams(location.search),local=["localhost","127.0.0.1"].includes(location.hostname);
+const BROKERS=local&&qp.get("broker")?qp.get("broker").split(","):["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
+function net(subs,onMsg,onUp){
+ const cs=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:"to_"+rnd(14),reconnectPeriod:2000,connectTimeout:8000,keepalive:20,clean:true});
+  c.on("connect",()=>{c.subscribe(subs,{qos:1},()=>setTimeout(onUp,1200));stat()});c.on("close",stat);c.on("error",()=>{});
+  c.on("message",(t,b)=>{let m;try{m=JSON.parse(b.toString())}catch{return}if(m&&typeof m=="object")onMsg(t,m)});return c});
+ let dead=0;function stat(){if(!dead)$("off").hidden=cs.some(c=>c.connected)}
+ setTimeout(stat,5000);
+ const vis=()=>{if(!document.hidden)cs.forEach(c=>{if(!c.connected)c.reconnect()})};document.addEventListener("visibilitychange",vis);
+ return{pub(t,m){const s=JSON.stringify(m);cs.forEach(c=>c.connected&&c.publish(t,s,{qos:1,retain:true}))},end(){dead=1;document.removeEventListener("visibilitychange",vis);cs.forEach(c=>c.end(true))}}
+}
+const better=(a,b)=>!b||a.g>b.g||a.g==b.g&&(!!a.id&&!b.id||!!a.id&&!!b.id&&(a.t<b.t||a.t==b.t&&a.id<b.id));
+const same=(a,b)=>b&&a.id==b.id&&a.g==b.g&&a.t==b.t&&a.n==b.n;
+let ME=ls.get("torre_id");if(typeof ME!="string"){ME=rnd(12);ls.set("torre_id",ME)}
+let R=null,N=null,U={};
+/* R: {code,host,st,cl posti,rs porte aperte,hs aiuti,er errori per personaggio}. st.step: 0 invito, 1 storia, 2 gioco, 3 resa */
+const save=()=>{if(R){ls.set("torre_"+R.code,R);if(R.host&&!R.demo)ls.set("torre_ultima",R.code)}};
+const T=()=>"torre-mezzanotte-2026/"+R.code;
+const taken=()=>ALL.filter(i=>R.cl[i]?.id),mine=()=>ALL.find(i=>R.cl[i]?.id==ME),nm=i=>R.cl[i]?.n||"",who=i=>nm(i)?`${C[i].n} (${nm(i)})`:C[i]?.n||"chi organizza";
+/* nella catena i nomi si scrivono {numero}: qui diventano personaggio e persona */
+const X=t=>t.replace(/\{(\d+)\}/g,(_,i)=>E(who(+i)));
+const cast=()=>R.st.cast||[],G=()=>rooms(R.st.seed,cast()),inGame=()=>R?.st&&R.st.step>0;
+const cur=()=>{let k=0;while(k<6&&R.rs[k])k++;return k},won=()=>inGame()&&cur()==6;
+const pen=()=>Object.keys(R.hs).reduce((a,k)=>a+COST[+k.split("-")[1]],0)+Object.values(R.er).reduce((a,x)=>a+x.c,0)*ERR;
+function left(){const s=R.st;if(!s||!s.t0&&s.rem==null)return(s?.dur||60)*6e4;const now=won()?Math.max(...Object.values(R.rs).map(x=>x.t)):Date.now();return s.rem-(s.t0?Math.max(0,now-s.t0):0)-pen()*6e4}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return`${String(s/60|0).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`};
+const url=()=>location.origin+location.pathname+location.search+"#"+R.code;
+function claim(i,rec){R.cl[i]=rec;save();if(N)N.pub(T()+"/s/"+i,rec)}
+const free=i=>claim(i,{id:"",n:"",t:Date.now(),g:(R.cl[i]?.g||0)+1}),take=(i,id,n)=>claim(i,{id,n,t:Date.now(),g:R.cl[i]?.g||0});
+function pushSt(){R.st.v=Math.max(Date.now(),(R.st.v||0)+1);save();if(N)N.pub(T()+"/state",R.st)}
+function solve(k,by){R.rs[k]={t:Date.now(),by};save();if(N)N.pub(T()+"/r/"+k,R.rs[k])}
+function hint(k,l,by){R.hs[k+"-"+l]={by};save();if(N)N.pub(T()+"/h/"+k+"-"+l,{by})}
+function wrong(i){const j=i??16;R.er[j]={c:(R.er[j]?.c||0)+1};save();if(N)N.pub(T()+"/e/"+j,R.er[j])}
+const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+function recv(t,m){
+ const [,,k,i]=t.split("/");
+ if(k=="state"){
+  if(R.host||!int(m.v,1,9e15)||!int(m.step,0,3)||!int(m.n,4,16)||!int(m.dur,10,240))return;
+  if(m.step>0&&!(int(m.seed,0,4e9)&&Array.isArray(m.cast)&&m.cast.length>=4&&m.cast.length<=16&&new Set(m.cast).size==m.cast.length&&m.cast.every(x=>int(x,0,15))))return;
+  if(m.step>1&&!(Number.isFinite(m.rem)&&Number.isFinite(m.t0)))return;
+  if(R.st&&m.v<=R.st.v)return;const was=R.st;R.st=m;save();draw(!was||was.step!=m.step||!was.t0!=!m.t0)
+ }else if(k=="s"&&int(+i,0,15)){
+  if(typeof m.id!="string"||m.id.length>20||typeof m.n!="string"||!Number.isFinite(m.t)||!int(m.g,0,1e6))return;
+  const r={id:m.id,n:m.n.slice(0,24),t:m.t,g:m.g},c=R.cl[i];if(same(r,c))return;
+  if(better(r,c)){if(c?.id==ME&&r.id!=ME)U.lost=+i;R.cl[i]=r;save();draw()}
+  else if(c&&(R.host||c.id==ME))N.pub(T()+"/s/"+i,c)
+ }else if(k=="r"&&int(+i,0,5)){
+  if(!Number.isFinite(m.t)||!int(m.by,-1,15)||R.rs[i]&&R.rs[i].t<=m.t)return;const n=!R.rs[i];R.rs[i]={t:m.t,by:m.by};save();draw(n)
+ }else if(k=="h"&&/^[0-5]-[0-2]$/.test(i)){if(R.hs[i]||!int(m.by,-1,15))return;R.hs[i]={by:m.by};save();draw()
+ }else if(k=="e"&&int(+i,0,16)){if(!int(m.c,1,999)||(R.er[i]?.c||0)>=m.c)return;R.er[i]={c:m.c};save();draw()}
+}
+function connect(){
+ if(N)N.end();N=null;if(R.demo)return;
+ N=net(["/state","/s/+","/r/+","/h/+","/e/+"].map(x=>T()+x),recv,()=>{if(!N)return;
+  if(R.host){N.pub(T()+"/state",R.st);ALL.forEach(i=>{if(R.cl[i])N.pub(T()+"/s/"+i,R.cl[i])})}
+  else{const i=mine();if(i!=null)N.pub(T()+"/s/"+i,R.cl[i])}
+  for(const[k,o]of[["r",R.rs],["h",R.hs]])for(const i in o)N.pub(`${T()}/${k}/${i}`,o[i]);
+  const j=mine();if(j!=null&&R.er[j])N.pub(T()+"/e/"+j,R.er[j])})
+}
+function enter(r){R=r;U={at:Date.now()};save();connect();draw(1);if(!R.host)setTimeout(()=>R&&!R.st&&draw(),9000)}
+const blank=code=>({code,cl:{},rs:{},hs:{},er:{},st:null});
+function join(code){const o=ls.get("torre_"+code);enter(o&&o.cl&&o.rs?o:blank(code))}
+function leave(){if(N)N.end();N=null;R=null;U={};$("off").hidden=true;if(location.hash)history.replaceState(null,"",location.pathname+location.search);draw(1)}
+
+/* ---------- schermate ---------- */
+function tick(){
+ const on=R&&inGame()&&R.st.step>1;$("bar").hidden=!on;let l=on?left():36e5;
+ if(on){const t=won()?"Salvi!":R.st.step==3?"Tempo finito":l<=0?"Mezzanotte":R.st.t0?mmss(l):"In pausa";if($("tm").textContent!=t)$("tm").textContent=t;$("bar").classList.toggle("hot",!won()&&l<6e5);
+  const k=cur(),h=ALL.slice(0,6).map(i=>`<i class="${i<k?"d":i==k?"n":""}"></i>`).join("");if($("dt").dataset.k!=k){$("dt").innerHTML=h;$("dt").dataset.k=k;$("dt").setAttribute("aria-label",`Porte aperte: ${k} su 6`)}
+  const z=l<=0;if(z!=!!U.zero&&!won()){U.zero=z;draw()}}
+ if(won())l=0;const m=Math.max(0,l)/6e4;$("mh").setAttribute("transform",`rotate(${-m*6} 450 202)`);$("hh").setAttribute("transform",`rotate(${-m/2} 450 202)`);
+ if($("fw").hasAttribute("hidden")==!!won())won()?$("fw").removeAttribute("hidden"):$("fw").setAttribute("hidden","")
+}
+setInterval(tick,500);
+function show(h,top){const y=scrollY;app.innerHTML=h;$("art").classList.toggle("sm",!!R&&!(inGame()&&won()));if(top)scrollTo(0,0);else scrollTo(0,y);app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.i==null?null:+b.dataset.i,b));tick()}
+function draw(top){
+ if(!top&&["INPUT","SELECT"].includes(document.activeElement?.tagName)&&app.contains(document.activeElement)&&U.lost==null&&!(U.pick!=null&&R?.cl[U.pick]?.id))return;
+ if(!R)return home(top);
+ if(U.sel&&inGame()){U={};top=1}
+ if(U.k!=null&&inGame()&&U.k!=cur()){U={card:U.card,pass:U.pass};top=1}
+ if(U.sel)return choose(top);
+ if(!R.st||!inGame())return R.host?lobby(top):wait(top);
+ if(R.st.step==1)return story(top);
+ if(won()||R.st.step==3)return finale(top);
+ play(top)}
+
+const Q=ls.get("torre_set")||{n:15,cond:0,dur:60};
+function home(top){
+ const last=ls.get("torre_ultima"),pl=Q.n-Q.cond;
+ show(`<div class="s"><h1>La torre di mezzanotte</h1><p>È il 31 dicembre e siete chiusi nella torre dell'orologio. Sei porte, sei enigmi. Se a mezzanotte siete ancora dentro, l'anno nuovo non comincia.</p></div>
+ <form class="box s" id="f"><h3>Hai il codice della partita?</h3><div class="row"><input id="cod" style="flex:1 1 150px" class="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice della partita" placeholder="Codice"><button class="go">Entra</button></div><p class="err" id="er" role="status"></p></form>
+ <div class="s"><h2>Prepara la fuga</h2><h3>Quanti siete, te compreso?</h3><div class="row"><button class="rnd" data-a="meno" aria-label="Uno in meno" ${pl<=6?"disabled":""}>−</button><span class="num" aria-live="polite">${Q.n}</span><button class="rnd" data-a="piu" aria-label="Uno in più" ${pl>=16?"disabled":""}>+</button></div></div>
+ <div class="s"><h3>E tu?</h3><div class="two">${[["Gioco anch'io","Le soluzioni restano segrete anche per te"],["Conduco","Hai le soluzioni e aiuti chi si blocca"]].map((x,i)=>`<button data-a="cond" data-i="${i}" aria-pressed="${Q.cond==i}">${x[0]}<small>${x[1]}</small></button>`).join("")}</div></div>
+ <div class="s"><h3>Quanto tempo avete?</h3><div class="row">${[45,60,75,90].map(x=>`<button data-a="dur" data-i="${x}" aria-pressed="${Q.dur==x}">${x} minuti</button>`).join("")}</div></div>
+ <div class="s"><button class="go" data-a="crea">Crea la partita</button>${last&&ls.get("torre_"+last)?`<button data-a="riprendi">Riprendi la partita ${E(last)}</button>`:""}<button data-a="demo">Guarda un esempio con 15 giocatori</button></div>
+ <details class="box"><summary>Istruzioni</summary><div class="s"><h3>Prima di giocare</h3><ul><li>Scegli quanti siete, da 6 a 16 giocatori, se giochi o conduci, e il tempo. Poi crea la partita.</li><li>Manda a tutti lo stesso invito, oppure fai inquadrare il QR. Ognuno sceglie il personaggio e scrive il suo nome.</li><li>Per chi non ha il telefono, scegli tu il personaggio: guarderà i suoi indizi dal tuo.</li><li>Quando ci siete tutti, tocca Inizia.</li></ul><h3>Nella torre</h3><ul><li>Si gioca tutti insieme contro il tempo. In ogni stanza ognuno ha sul telefono un indizio diverso, e servono tutti.</li><li>Gli indizi si dicono a voce. Non passatevi i telefoni.</li><li>La risposta la può inserire chiunque e la porta si apre su tutti i telefoni. Ogni risposta sbagliata costa 30 secondi.</li><li>Se siete bloccati ci sono due aiuti per stanza, che costano 2 e 3 minuti. La soluzione ne costa 6.</li><li>Chi organizza può mettere in pausa, per esempio quando arriva un piatto.</li><li>Gli enigmi cambiano a ogni partita, quindi potete rigiocare.</li></ul><h3>Due squadre?</h3><p>Dividetevi, da almeno 6 per parte, e create due partite, una da un telefono e una da un altro. Fatele partire insieme: vince chi esce con più tempo.</p></div></details>`,top);
+ $("f").onsubmit=ev=>{ev.preventDefault();const c=$("cod").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(!okCode(c))return $("er").textContent="Il codice ha sei lettere o cifre. Ricontrollalo.";history.replaceState(null,"","#"+c);join(c)};
+}
+const okCode=c=>c.length==6&&[...c].every(x=>AZ.includes(x));
+const gal=()=>{const full=!R.host&&R.st&&taken().length>=R.st.n;return`<div class="gal">${ALL.map(i=>{const t=R.cl[i]?.id;return`<button class="pg" data-a="pick" data-i="${i}" ${t||full?"disabled":""}>${RIT(i)}<span><b>${C[i].n}</b>${t?`<i>${E(nm(i))}</i>`:up(C[i].r)}</span></button>`}).join("")}</div>`};
+function choose(top){
+ const p=U.pick,other=U.sel=="h";
+ if(p!=null&&R.cl[p]?.id&&R.cl[p].id!=ME){U.pick=null;U.msg=`Qualcuno ha appena preso ${C[p].n}. Scegli un altro personaggio.`;top=1}
+ if(U.pick==null)return show(`<div class="s"><h2>${other?"Scegli per chi non ha il telefono":"Scegli chi sarai"}</h2><p>L'orologio si è inceppato e ha risucchiato viaggiatori da ogni epoca. Tocca il tuo.</p>${U.msg?`<p class="err" role="status">${E(U.msg)}</p>`:""}</div>${gal()}<button data-a="chiudi">Indietro</button>`,top);
+ show(`<div class="io"><div class="rit">${RIT(p)}</div><div class="s"><h2>${C[p].n}</h2><p>${up(C[p].r)}.</p></div></div>
+ <form class="box s" id="nf"><label for="no"><b>${other?"Nome di chi gioca":"Il tuo nome"}</b></label><input id="no" maxlength="24" autocomplete="off" value="${E(U.name||"")}"><p class="err" id="er" role="status"></p><button class="go">${other?"Assegna":"Sarò io"}</button></form><button data-a="nopick">Scegli un altro</button>`,top);
+ $("no").oninput=ev=>U.name=ev.target.value;
+ $("nf").onsubmit=ev=>{ev.preventDefault();const n=$("no").value.trim();if(!n)return $("er").textContent="Scrivi il nome.";
+  if(inGame()){U={};return draw(1)}
+  if(!R.host&&taken().filter(i=>R.cl[i].id!=ME).length>=R.st.n){U={sel:"me",msg:"I posti sono finiti. Chiedi a chi organizza."};return draw(1)}
+  if(!other){const m=mine();if(m!=null)free(m)}take(p,other?"h"+rnd(8):ME,n);U={};draw(1)};
+}
+const list=btn=>taken().map(i=>`<div class="who">${RIT(i)}<div><b>${E(nm(i))}</b><br><span class="soft">${C[i].n}</span></div>${btn(i)}</div>`).join("");
+const ident=i=>`<div class="io"><div class="rit">${RIT(i)}</div><div class="s"><p class="soft">${E(nm(i))}, tu sei</p><h2>${C[i].n}</h2><p>${up(C[i].r)}.</p></div></div><div class="box s"><h3>Da indossare</h3><p>${C[i].k}.</p><h3>La tua mania</h3><p>${C[i].m}</p></div>`;
+function wait(top){
+ const m=mine();
+ if(!R.st){const late=Date.now()-U.at>8000;return show(`<div class="s"><h2>${late?"Non trovo la partita":"Cerco la partita…"}</h2><p>Codice <span class="code">${E(R.code)}</span></p>${late?"<p>Controlla il codice e la connessione. Chi organizza deve aver aperto la partita almeno una volta con internet acceso.</p>":""}<button data-a="esci">Torna all'inizio</button></div>`,top)}
+ if(m==null){if(U.lost!=null){U.msg=`Il posto di ${C[U.lost].n} è stato liberato o preso da altri. Scegli di nuovo.`;U.lost=null}U.sel="me";return choose(top)}
+ U.lost=null;show(`${ident(m)}<p>Il tuo posto è preso. Tieni aperta questa pagina: la torre si apre quando chi organizza tocca Inizia.</p><button data-a="cambia">Cambia personaggio</button><div><h3>${taken().length} su ${R.st.n} hanno scelto</h3>${list(()=>"")}</div>`,top)}
+const inv=()=>`Sei invitato nella torre di mezzanotte: sei porte, sei enigmi, un solo orologio. Apri il link, scegli il tuo personaggio e scrivi il tuo nome: ${url()}`;
+function lobby(top){
+ const st=R.st,k=taken().length,m=mine(),need=!st.cond&&m==null,qr=qrcode(0,"M");qr.addData(url());qr.make();
+ show(`${R.demo?`<p class="box">Questo è un esempio con nomi inventati, solo su questo telefono. Scegli un personaggio e prova le stanze.</p>`:""}<div class="s"><h2>Invita tutti</h2><p>Un solo codice per tutti:</p><p class="cod">${R.code}</p>${R.demo?`<p class="soft">Nella partita vera qui trovi anche il QR e il pulsante per l'invito.</p>`:`<div class="qr">${qr.createSvgTag({cellSize:4,margin:1,scalable:true})}</div><div class="row"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(inv())}" target="_blank" rel="noopener">Manda su WhatsApp</a><button data-a="copia">Copia l'invito</button></div>`}</div>
+ ${st.cond?"":m==null?`<button class="go" data-a="scelgo">Scegli il tuo personaggio</button>`:`<button data-a="scelgo">Cambia il tuo personaggio</button>`}
+ <div class="s"><h2>${k} su ${st.n} hanno scelto</h2><div>${list(i=>i==m?"<span>Tu</span>":`<button data-a="libera" data-i="${i}" aria-label="Libera ${C[i].n}">${U.del==i?"Confermi?":"Libera"}</button>`)}</div>${k<16?`<button data-a="altro">Aggiungi chi non ha il telefono</button>`:""}</div>
+ <div class="s">${need?"<p>Prima di iniziare scegli il tuo personaggio.</p>":k<4?"<p>Per iniziare servono almeno 4 personaggi.</p>":U.go?`<p><b>${k<st.n?`Mancano ancora ${st.n-k}. Se inizi adesso, gli enigmi si adattano a ${k} giocatori.`:"Ci siete tutti."}</b> Dopo l'inizio non si può più entrare.</p>`:""}<button class="go" data-a="inizia" ${need||k<4?"disabled":""}>${U.go?"Sì, inizia":"Inizia"}</button><button data-a="esci">Torna all'inizio</button></div>`,top)}
+function story(top){
+ const m=mine();
+ show(`<div class="s"><h2>${R.host?"Da leggere ad alta voce":"La storia"}</h2><div class="read"><p>31 dicembre. Qualche minuto fa eravate ognuno nella propria epoca, con il bicchiere in mano. Poi il grande orologio si è inceppato e vi ha tirati tutti qui dentro.</p><p>Il portone è chiuso. Per uscire bisogna salire: sei stanze, sei porte, e in cima la campana che fa nascere l'anno nuovo.</p><p>Se a mezzanotte la campana non suona, il 31 dicembre ricomincia da capo. Tutto. Anche il conto del ristorante.</p></div>
+ <h3>Le regole</h3><ul><li>In ogni stanza ognuno ha un indizio diverso sul telefono. Servono quelli di tutti.</li><li>Gli indizi si dicono a voce, senza passarsi i telefoni.</li><li>Chiunque può inserire la risposta. Se è sbagliata perdete 30 secondi.</li><li>Gli aiuti ci sono, ma costano minuti.</li></ul></div>
+ ${m!=null&&cast().includes(m)?ident(m):""}
+ ${R.host?`<p>Fate il giro delle presentazioni, ognuno con la sua mania. Poi parte il tempo: ${R.st.dur} minuti.</p><button class="go" data-a="via">Fai partire l'orologio</button>`:"<p><b>Tra poco parte il tempo.</b> Presentatevi, ognuno con la sua mania.</p>"}`,top)}
+const btn=(x,i,a,on,t)=>`<button type="button" data-a="${a}" data-i="${i}" style="--c:${x[1]};--t:${x[2]}" aria-pressed="${on}">${t}</button>`;
+function form(k,o){
+ U.v??=o.kind=="trio"?["","",""]:"";let h="";
+ if(o.kind=="word"||o.kind=="num")h=`<input id="a0" data-f="" value="${E(U.v)}" ${o.kind=="num"?'inputmode="numeric"':'autocapitalize="characters"'} class="code" autocomplete="off" spellcheck="false" maxlength="40" aria-label="${o.ph}" placeholder="${o.ph}">`;
+ if(o.kind=="trio")h=`<div class="trio">${MAT.map((m,i)=>`<label>${up(m[0])}<input id="a${i}" data-f="${i}" value="${E(U.v[i])}" inputmode="numeric" autocomplete="off" maxlength="4"></label>`).join("")}</div>`;
+ if(o.kind=="lever"){U.lv??=[];h=`<div class="lv">${LV.map((x,i)=>btn(x,i,"leva",U.lv.includes(i),`${up(x[0])}${U.lv.includes(i)?`<br>${U.lv.indexOf(i)+1}ª`:""}`)).join("")}</div><p class="soft">Tocca le leve in ordine. Tocca di nuovo per togliere.</p>`}
+ if(o.kind=="draw")h=`<div class="dr">${ALL.map(d=>btn(COL[o.cs[d]],d,"cass",U.d==d,`<b>${d+1}</b>${SIM[o.ss[d]]}`)).join("")}</div><p class="soft">Colori: rosso, blu, giallo, bianco. Quattro file e quattro colonne.</p><label>Chi mente?<select id="li"><option value="">Scegli l'automa</option>${o.au.map((a,i)=>`<option value="${i}" ${U.l===i?"selected":""}>${up(a)}</option>`).join("")}</select></label>`;
+ return`<form class="box s" id="af"><h3>${o.do}</h3>${h}<p class="err" id="er" role="status">${U.bad||""}</p><button class="go">Prova ad aprire</button></form>`}
+function play(top){
+ const k=cur(),g=G(),o=g[k],me=mine(),i=U.card??(cast().includes(me)?me:null),boss=R.host&&R.st.cond&&i==null,paused=!R.st.t0;U.k=k;
+ if(U.pass)return show(`<div class="s"><h2>Passa il telefono</h2><p>Questo indizio è solo per ${E(nm(i))}.</p><button class="go" data-a="sonoio">Sono io, apri</button><button data-a="chiudi">Indietro</button></div>`,top);
+ let h="";
+ if(k)h+=`<p class="soft" role="status">Porta aperta: ci ha pensato ${R.rs[k-1].by<0?"chi conduce":E(who(R.rs[k-1].by))}.</p>`;
+ if(U.zero)h+=`<div class="read"><p><b>È scoccata la mezzanotte, e siete ancora dentro.</b></p><p>${R.host?"Potete darvi dieci minuti in più oppure arrendervi.":"Chi organizza può concedere dieci minuti in più."}</p></div>${R.host?`<div class="row"><button class="go" data-a="piu10">Dieci minuti in più</button><button data-a="resa">${U.go?"Sì, mostra le soluzioni":"Ci arrendiamo"}</button></div>`:""}`;
+ h+=`<div class="s"><p class="soft">Stanza ${k+1} di 6</p><h2>${o.t}</h2></div>`;
+ if(paused){h+=`<div class="box"><p>Il tempo è fermo e gli indizi sono coperti. ${R.host?"":"Riparte quando lo decide chi organizza."}</p></div>`}
+ else{
+  h+=`<div class="read"><p>${o.read}</p></div>`;
+  if(i!=null)h+=`<div class="clue"><h3>${U.card!=null&&U.card!=me?`Solo per ${E(nm(i))}`:"Solo per te"}</h3>${X(o.hand[cast().indexOf(i)].join(""))}</div>`;
+  if(boss)h+=`<div class="clue"><h3>Solo per chi conduce</h3><p>Soluzione: <b>${o.sol}</b></p></div><details class="box"><summary>Gli indizi di tutti</summary><div class="s">${cast().map((c,s)=>`<div><b>${E(who(c))}</b>${k==2?"<p>Ha una scheggia del disegno.</p>":X(o.hand[s].join(""))}</div>`).join("")}</div></details>`;
+  h+=i==null&&!boss?`<p class="box">Questo telefono non ha un personaggio: puoi guardare, ma non rispondere.</p>`:form(k,o);
+  if(k==3&&i!=null)h+=`<button data-a="parlato">Qualcuno ha parlato: togli 30 secondi</button>`;
+  if(k==5||k&&boss)h+=`<div class="s"><h3>Diario</h3><ul>${g.slice(0,k).map(x=>`<li>${x.t}: <b>${x.sol}</b></li>`).join("")}</ul></div>`;
+  const got=[0,1,2].filter(l=>R.hs[k+"-"+l]);
+  h+=`<div class="s">${got.map(l=>`<div class="box"><p><b>${l<2?`Aiuto ${l+1}.`:"Soluzione."}</b> ${l<2?X(o.h[l]):up(o.sol)+"."}</p></div>`).join("")}${got.length<3&&(i!=null||boss)?`<button data-a="aiuto" data-i="${got.length}">${U.ask?"Confermi? Costa":got.length<2?"Chiedi un aiuto: costa":"Mostra la soluzione: costa"} ${COST[got.length]} minuti</button>`:""}</div>`}
+ if(U.card!=null)h+=`<button data-a="chiudi">Torna alla mia schermata</button>`;
+ else if(R.host)h+=`<details class="box" id="rg" ${U.rg||paused?"open":""}><summary>Regia</summary><div class="s"><button class="${paused?"go":""}" data-a="pausa">${paused?"Riprendi il tempo":"Metti in pausa"}</button><button data-a="piu10">Aggiungi dieci minuti</button>${boss?`<button data-a="apri">Apri questa porta</button>`:""}${U.zero?"":`<button data-a="resa">${U.go?"Sì, finisci e mostra le soluzioni":"Finisci la partita"}</button>`}
+  <h3>Vedi l'indizio di</h3><p class="soft">Per chi non ha il telefono o ha la batteria scarica.</p><div class="row">${cast().filter(x=>x!=me).map(x=>`<button data-a="passa" data-i="${x}">${E(nm(x))}</button>`).join("")}</div><button data-a="esci">Torna all'inizio</button><p class="soft">La partita ${R.code} resta salvata su questo telefono.</p></div></details>`;
+ if(i!=null&&U.card==null)h+=`<div class="io mini">${`<div class="rit">${RIT(i)}</div>`}<p><b>${C[i].n}.</b> ${C[i].m}</p></div>`;
+ show(h,top);
+ if($("rg"))$("rg").ontoggle=ev=>U.rg=ev.target.open;
+ app.querySelectorAll("[data-f]").forEach(x=>x.oninput=()=>{x.dataset.f===""?U.v=x.value:U.v[+x.dataset.f]=x.value});
+ if($("li"))$("li").onchange=ev=>U.l=ev.target.value===""?null:+ev.target.value;
+ if($("af"))$("af").onsubmit=ev=>{ev.preventDefault();
+  const v=o.kind=="lever"?U.lv:o.kind=="draw"?{d:U.d,l:U.l}:U.v,say=t=>{U.bad=t;$("er").textContent=t};
+  if(o.kind=="lever"&&U.lv.length<6)return say("Servono tutte e sei le leve.");
+  if(o.kind=="draw"&&(U.d==null||U.l==null))return say("Scegli un cassetto e l'automa che mente.");
+  if((o.kind=="word"||o.kind=="num")&&!String(U.v).trim()||o.kind=="trio"&&U.v.some(x=>!String(x).trim()))return say("Scrivi la risposta.");
+  document.activeElement?.blur();
+  if(k!=cur())return draw(1);
+  if(o.ok(v)){solve(k,i??-1);return draw(1)}
+  const key=JSON.stringify(v);if(U.last==key)return say("Questa l'hai già provata.");
+  U.last=key;wrong(i);U.bad="No, la porta non si muove. Avete perso 30 secondi.";draw()}
+}
+function finale(top){
+ const w=won(),g=G(),k=cur(),l=left(),cnt=(o,f)=>{const c={};for(const x in o){const b=f(o[x],x);if(b>=0&&b<16)c[b]=(c[b]||0)+(o[x].c||1)}return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]};
+ const a=cnt(R.rs,x=>x.by),b=cnt(R.er,(x,i)=>+i),c=cnt(R.hs,x=>x.by),he=Object.keys(R.hs).length,er=Object.values(R.er).reduce((s,x)=>s+x.c,0);
+ show(`<div class="s"><h1>${w?"La campana suona!":"Il 31 dicembre ricomincia"}</h1><div class="read">${w?`<p>La porta in cima si apre, l'aria è gelida e la città intera sta guardando in su. L'anno nuovo può cominciare, e il merito è vostro.</p><p>${l>0?`Siete usciti con <b>${mmss(l)}</b> ancora sull'orologio.`:"Siete usciti a mezzanotte passata, ma la campana ha chiuso un occhio."}</p>`:`<p>Avete aperto ${k} ${k==1?"porta":"porte"} su 6. La torre vi rimanda all'inizio della giornata: almeno il cenone si rifà.</p>`}</div></div>
+ <div class="s"><h2>I premi della torre</h2><ul>${a?`<li><b>Grimaldello d'oro</b> a ${E(who(+a[0]))}: ${a[1]==1?"una porta aperta":a[1]+" porte aperte"}.</li>`:""}${b?`<li><b>Dito veloce</b> a ${E(who(+b[0]))}: ${b[1]==1?"un tentativo sbagliato":b[1]+" tentativi sbagliati"}.</li>`:""}${c?`<li><b>Bandiera bianca</b> a ${E(who(+c[0]))}: ha chiesto più aiuti di tutti.</li>`:""}<li>Aiuti usati: ${he}. Risposte sbagliate: ${er}.</li></ul></div>
+ <div class="s"><h2>Le soluzioni</h2><ul>${g.map(x=>`<li>${x.t}: <b>${x.sol}</b></li>`).join("")}</ul></div>
+ <p>La mania più bella la scegliete voi, con un applauso.</p><button data-a="esci">${R.host?"Torna all'inizio e gioca ancora":"Torna all'inizio"}</button>`,top)}
+const fresh=(n,cond,dur,demo)=>({...blank(rnd(6)),host:1,demo,st:{v:1,n,cond,dur,step:0}});
+async function act(a,i,b){
+ if(a!="inizia"&&a!="resa")U.go=0;if(a!="libera")U.del=null;if(a!="aiuto")U.ask=0;
+ if(["meno","piu","cond","dur"].includes(a)){if(a=="cond")Q.cond=i;else if(a=="dur")Q.dur=i;else Q.n+=a=="piu"?1:-1;Q.n=Math.min(16+Q.cond,Math.max(6+Q.cond,Q.n));ls.set("torre_set",Q);return home()}
+ if(a=="crea")return enter(fresh(Q.n-Q.cond,Q.cond,Q.dur));
+ if(a=="riprendi")return enter(ls.get("torre_"+ls.get("torre_ultima")));
+ if(a=="demo"){const r=fresh(15,0,60,1);let k=0;ALL.filter(x=>![4,12].includes(x)).forEach(x=>r.cl[x]={id:"h"+rnd(6),n:NOMI[k++],t:1,g:0});return enter(r)}
+ if(a=="esci")return leave();
+ if(a=="copia"){try{await navigator.clipboard.writeText(inv());b.textContent="Copiato"}catch{b.textContent="Non riesco a copiare: usa il QR"}return}
+ if(a=="scelgo"||a=="cambia"){U={sel:"me",at:U.at,name:mine()!=null?nm(mine()):""};return draw(1)}
+ if(a=="altro"){U={sel:"h"};return draw(1)}
+ if(a=="pick"){U.pick=i;U.msg="";return draw(1)}
+ if(a=="nopick"){U.pick=null;return draw(1)}
+ if(a=="chiudi"){U={at:U.at};if(!R.host&&!inGame()&&mine()==null)return leave();return draw(1)}
+ if(a=="libera"){if(U.del==i){U.del=null;free(i)}else U.del=i;return draw()}
+ if(a=="inizia"){if(!U.go){U.go=1;return draw()}U={};Object.assign(R.st,{step:1,seed:crypto.getRandomValues(new Uint32Array(1))[0]%4e9,cast:taken()});pushSt();return draw(1)}
+ if(a=="via"){U={};Object.assign(R.st,{step:2,rem:R.st.dur*6e4,t0:Date.now()});pushSt();return draw(1)}
+ if(a=="pausa"){const s=R.st,n=Date.now();if(s.t0){s.rem-=n-s.t0;s.t0=0}else s.t0=n;pushSt();U.rg=0;return draw(1)}
+ if(a=="piu10"){const l=left();R.st.rem+=6e5+(l<0?-l:0);U.zero=false;pushSt();return draw()}
+ if(a=="resa"){if(!U.go){U.go=1;return draw()}U={};R.st.step=3;pushSt();return draw(1)}
+ if(a=="apri"){solve(cur(),-1);return draw(1)}
+ if(a=="passa"){U={card:i,pass:1};return draw(1)}
+ if(a=="sonoio"){U.pass=0;return draw(1)}
+ if(a=="leva"){U.lv=U.lv.includes(i)?U.lv.filter(x=>x!=i):[...U.lv,i];return draw()}
+ if(a=="cass"){U.d=i;return draw()}
+ if(a=="parlato"){wrong(U.card??mine());b.textContent="Trenta secondi in meno. Shhh.";return}
+ if(a=="aiuto"){if(!U.ask){U.ask=1;return draw()}U.ask=0;hint(cur(),i,U.card??mine()??-1);return draw()}
+}
+const boot=()=>{const c=location.hash.slice(1).toUpperCase();if(okCode(c)){if(R?.code!=c)join(c)}else if(!R)draw(1)};
+addEventListener("hashchange",boot);
+if(local){window.__rooms=rooms;window.__R=()=>R;window.__PERM=PERM}
+boot();
+}
+</script>
+</body></html>

@@ -2497,8 +2497,9 @@ if(['#conduttore','#centonoi'].includes(location.hash))hostGate();else if(room)p
 function home(){paint(`<h1>Giochi di Capodanno</h1><p>Per giocare inquadra il QR che ti mostra il conduttore. Se conduci tu, scegli il gioco.</p>
   <div class="card"><h2>Quizzone</h2><p>Da soli o in coppia. Curiosità assurde ma vere, poi il Flipperone: vero o falso, con i punti decisi dalla sorte.</p><button class="go" data-h="conduttore">Scegli il Quizzone</button></div>
   <div class="card"><h2>Cento noi</h2><p>Da soli o in coppia. Ognuno dice la sua, poi si scopre cosa pensa il tavolo.</p><button class="go" data-h="centonoi">Scegli Cento noi</button></div>
-  <div class="card"><h2>Delitto a Villa Alberico</h2><p>Cena con delitto da 6 a 16 giocatori. Ognuno ha un personaggio e un segreto, e uno di voi è il colpevole. Le istruzioni sono nella pagina del gioco.</p><button class="go" id="delitto">Apri la cena con delitto</button></div>`);
-  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h});document.getElementById('delitto').onclick=()=>{location.href='delitto.html'}}
+  <div class="card"><h2>Delitto a Villa Alberico</h2><p>Cena con delitto da 6 a 16 giocatori. Ognuno ha un personaggio e un segreto, e uno di voi è il colpevole. Le istruzioni sono nella pagina del gioco.</p><button class="go" id="delitto">Apri la cena con delitto</button></div>
+  <div class="card"><h2>La torre di mezzanotte</h2><p>Escape room da 6 a 16 giocatori, tutti insieme contro il tempo. Sei porte, sei enigmi, e ognuno ha un indizio diverso. Le istruzioni sono nella pagina del gioco.</p><button class="go" id="torre">Apri la escape room</button></div>`);
+  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.h});document.getElementById('delitto').onclick=()=>{location.href='delitto.html'};document.getElementById('torre').onclick=()=>{location.href='torre.html'}}
 
 /* ================= CONDUTTORE ================= */
 function hostGate(){
