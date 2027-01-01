@@ -31,7 +31,7 @@ const Q=[['L’ultima fetta di pizza',['La prendo io','La offro per educazione',
 ['Il tuo ballo di Capodanno',['Trenino','Lento','Balli di gruppo','Resto seduto a guardare'],[4,0,2,4]]];
 const a=document.getElementById('a');let n=0,timer;
 const paint=h=>{clearInterval(timer);a.innerHTML=h;scrollTo(0,0)},on=(s,f)=>a.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
-function home(){n=0;paint(`<h1>Giochi di Capodanno</h1><p>Scegli a cosa si gioca stasera.</p>
+function home(){n=0;paint(`<h1>Giochi</h1><p>Scegli a cosa si gioca stasera.</p>
 <div class="card"><h2>Quizzone</h2><p>A coppie. Curiosità assurde ma vere, poi il Flipperone: vero o falso, con i punti decisi dalla sorte.</p><button class="go" id="q">Scegli il Quizzone</button><p id="m" role="status" style="margin:12px 0 0" hidden>In questa simulazione si prova solo Cento noi.</p></div>
 <div class="card"><h2>Cento noi</h2><p>Da soli o in coppia. Ognuno dice la sua, poi si scopre cosa pensa il tavolo.</p><button class="go" id="c">Scegli Cento noi</button></div>`);
 on('#q',()=>{a.querySelector('#m').hidden=false});on('#c',ask)}

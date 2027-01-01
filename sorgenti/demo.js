@@ -2,8 +2,8 @@ const fs=require('fs');let s=fs.readFileSync('src.html','utf8');
 const css=s.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/#app\{/,'.app{').replace(/body\.host #app\{[^}]*\}/,'').replace(/@media\(min-width:820px\)\{\.grid\{[^}]*\}\}/,'').replace('100dvh','100%').replace('body{margin:0;','body{color-scheme:light;margin:0;');
 let js=s.match(/<script>\n\{\n([\s\S]*)\n\}\n<\/script>/)[1];
 const qr=fs.readFileSync('node_modules/qrcode-generator/qrcode.js','utf8');
-const out=`<title>Demo dei giochi di Capodanno</title>
-<meta name="claude:search" content="Demo giocabile di due giochi per Capodanno, a scelta: il Quizzone e Cento noi, da soli o in coppia. A sinistra la regia del conduttore, a destra il telefono di un giocatore. Quattro iscritti finti rispondono da soli.">
+const out=`<title>Demo dei giochi</title>
+<meta name="claude:search" content="Demo giocabile di due giochi a scelta: il Quizzone e Cento noi, da soli o in coppia. A sinistra la regia del conduttore, a destra il telefono di un giocatore. Quattro iscritti finti rispondono da soli.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>${css}

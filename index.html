@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#d4002a">
-<title>Giochi di Capodanno</title>
+<title>Giochi</title>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#d4002a;--dark:#8f001c;--yel:#ffd400;--ink:#22060c;--paper:#fff}
@@ -2355,7 +2355,7 @@ var qrcode = function() {
 /* ============ DOMANDE: si possono modificare qui. "g" = numero della risposta giusta (0 = prima) ============ */
 const PIN='024';
 /* due giochi in una pagina: #conduttore e #s-… sono il Quizzone, #centonoi e #c-… sono Cento noi */
-const CENTO=/^#c(entonoi$|-)/.test(location.hash),TITLE=CENTO?'Cento noi':'Quizzone di Capodanno';
+const CENTO=/^#c(entonoi$|-)/.test(location.hash),TITLE=CENTO?'Cento noi':'Quizzone';
 const SURVEY=[
 ['Il tuo 2026 in una parola',['Montagne russe','Tranquillo','Da dimenticare','Da rifare uguale']],
 ['Il primo passo lo fai',['Io, senza pensarci','Io, dopo un bicchiere','Aspetto l’altra persona','Mando segnali che nessuno capisce']],
@@ -2490,7 +2490,7 @@ const room=(location.hash.match(/^#[sc]-([a-z0-9]{8})$/)||[])[1];
 addEventListener('hashchange',()=>location.reload());
 if(['#conduttore','#centonoi'].includes(location.hash))hostGate();else if(room)player(room);else home();
 
-function home(){paint(`<h1>Giochi di Capodanno</h1><p>Per giocare inquadra il QR che ti mostra il conduttore. Se conduci tu, scegli il gioco.</p>
+function home(){paint(`<h1>Giochi</h1><p>Per giocare inquadra il QR che ti mostra il conduttore. Se conduci tu, scegli il gioco.</p>
   <div class="card"><h2>Quizzone</h2><p>Da soli o in coppia. Curiosità assurde ma vere, poi il Flipperone: vero o falso, con i punti decisi dalla sorte.</p><button class="go" data-h="conduttore">Scegli il Quizzone</button></div>
   <div class="card"><h2>Cento noi</h2><p>Da soli o in coppia. Ognuno dice la sua, poi si scopre cosa pensa il tavolo.</p><button class="go" data-h="centonoi">Scegli Cento noi</button></div>
   <div class="card"><h2>Delitto a Villa Alberico</h2><p>Cena con delitto da 6 a 16 giocatori. Ognuno ha un personaggio e un segreto, e uno di voi è il colpevole. Le istruzioni sono nella pagina del gioco.</p><button class="go" id="delitto">Apri la cena con delitto</button></div>
