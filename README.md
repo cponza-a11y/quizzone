@@ -13,3 +13,5 @@ Ogni conduttore che entra da un telefono diverso apre una partita separata, con 
 `torre.html` è la escape room (La torre di mezzanotte), stessa rete della cena con delitto. I sorgenti sono `torre-src.html` e `torre-ritratti.js`; `node build.js` crea `dist/torre.html`, `test-torre.js` controlla gli enigmi e simula una partita.
 
 In Cento noi il conduttore può giocare anche lui dalla regia ("Gioco anch'io"); `test-regia.js` lo prova.
+
+Delitto e torre si giocano anche da soli contro il PC (`delitto.html#solo`, `torre.html#solo`), senza rete: `test-solo.js` prova una partita intera di ciascuno.

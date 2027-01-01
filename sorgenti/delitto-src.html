@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d2b30">
 <title>Delitto a Villa Alberico</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Cena con delitto da giocare a tavola con il telefono, da 6 a 16 giocatori, con o senza conduttore. Si crea la partita, tutti entrano con lo stesso codice e scelgono il personaggio dalla sua caricatura, gli indizi escono in tre atti e alla fine si vota il colpevole. Ambientata in una villa sul lago nel 1925, stile manifesto art déco notturno. Murder mystery, giallo da tavola, gioco di ruolo investigativo.">
+<meta name="claude:search" content="Cena con delitto da giocare a tavola con il telefono, da 6 a 16 giocatori, con o senza conduttore. Si crea la partita, tutti entrano con lo stesso codice e scelgono il personaggio dalla sua caricatura, gli indizi escono in tre atti e alla fine si vota il colpevole. Ambientata in una villa sul lago nel 1925, stile manifesto art déco notturno. Si può giocare anche da soli contro il computer, interrogando i sospettati. Murder mystery, giallo da tavola, gioco di ruolo investigativo.">
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d2b30;--deep:#081d21;--up:#16414a;--ink:#f7e9e1;--soft:#b9d0cd;--red:#e0354a;--pink:#f3b7a8}
@@ -50,6 +50,8 @@ ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .qr{background:#fff;padding:10px;border-radius:6px;width:210px}.qr svg{display:block;width:100%;height:auto}
 .cod{font:700 40px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em}
 a.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:4px;font-weight:700;text-decoration:none;background:var(--red);color:#fff}
+.sq{width:100%;display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:start;text-align:left;font-weight:400;border:0;border-top:1px solid #3f6b72;border-radius:0;padding:12px 0}.sq svg{width:60px;border-radius:4px;display:block}.sq b{font:400 19px/1.15 Limelight,Georgia,serif}.sq span{display:block;font-size:16px;line-height:1.35;margin-top:3px}.sq em{font-style:normal;font-weight:700;color:var(--pink)}
+.say{background:var(--ink);color:#1c2526;padding:14px 16px;border-radius:6px}.ask{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.ask button{text-align:left}
 #off{background:var(--ink);color:#1c2526;padding:10px max(5vw,16px);font-weight:700}
 </style>
 </head><body>
@@ -175,9 +177,10 @@ function connect(){
 function enter(r){R=r;U={at:Date.now()};save();connect();draw(1);if(!R.host)setTimeout(()=>R&&!R.st&&draw(),9000)}
 function join(code){const o=ls.get("delitto_"+code);enter(o&&o.cl?o:{code,cl:{},vt:{},no:[],st:null})}
 function leave(){if(N)N.end();N=null;R=null;U={};$("off").hidden=true;if(location.hash)history.replaceState(null,"",location.pathname+location.search);draw(1)}
-function show(h,top){app.innerHTML=h;$("art").style.height=R?"120px":"";if(top)scrollTo(0,0);app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.i==null?null:+b.dataset.i,b))}
+function show(h,top){app.innerHTML=h;$("art").style.height=R||Z?"120px":"";if(top)scrollTo(0,0);app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.i==null?null:+b.dataset.i,b))}
 function draw(top){
  if(!top&&["INPUT","SELECT"].includes(document.activeElement?.tagName)&&app.contains(document.activeElement)&&U.lost==null&&!(U.pick!=null&&R?.cl[U.pick]?.id))return;
+ if(Z)return solo(top);
  if(!R)return home(top);
  if(U.sel&&inGame()){U={};top=1}
  if(U.card!=null)return card(top);
@@ -189,6 +192,7 @@ function home(top){
  const last=ls.get("delitto_ultima"),pl=Q.n-Q.cond;
  show(`<div class="s"><h1>Delitto a Villa Alberico</h1><p>Lago di Como, 1925. Il conte ha invitato tutti a cena per annunciare chi erediterà. Prima del dolce è già morto, e chi l'ha ucciso è seduto a tavola.</p></div>
  <form class="box s" id="f"><h3>Hai il codice della partita?</h3><div class="row"><input id="cod" style="flex:1 1 150px" class="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Codice della partita" placeholder="Codice"><button class="go">Entra</button></div><p class="err" id="er" role="status"></p></form>
+ <div class="box s"><h2>Gioca da solo contro il PC</h2><p>I sospettati li fa il computer, tu li interroghi. Circa 15 minuti.</p><button class="go" data-a="zsolo">Gioca da solo</button></div>
  <div class="s"><h2>Prepara la serata</h2><h3>Quanti siete a tavola, te compreso?</h3><div class="row"><button class="rnd" data-a="meno" aria-label="Uno in meno" ${pl<=6?"disabled":""}>−</button><span class="num" aria-live="polite">${Q.n}</span><button class="rnd" data-a="piu" aria-label="Uno in più" ${pl>=16?"disabled":""}>+</button></div></div>
  <div class="s"><h3>E tu?</h3><div class="two">${[["Gioco anch'io","Il colpevole resta segreto anche per te"],["Conduco","Hai la soluzione e la guida"]].map((x,i)=>`<button data-a="cond" data-i="${i}" aria-pressed="${Q.cond==i}">${x[0]}<small>${x[1]}</small></button>`).join("")}</div></div>
  <div class="s"><button class="go" data-a="crea">Crea la partita</button>${last&&ls.get("delitto_"+last)?`<button data-a="riprendi">Riprendi la partita ${E(last)}</button>`:""}<button data-a="demo">Guarda un esempio con 14 giocatori</button></div>
@@ -271,6 +275,7 @@ function regia(top){
 }
 const fresh=(n,cond,demo)=>({code:rnd(6),host:1,demo,cl:{},vt:{},no:[],st:{v:1,n,cond,step:0,max:0}});
 async function act(a,i,b){
+ if(a[0]=="z")return zact(a,i);
  if(a!="inizia"&&a!="svela")U.go=0;if(a!="libera")U.del=null;
  if(a=="meno"||a=="piu"||a=="cond"){if(a=="cond")Q.cond=i;else Q.n+=a=="piu"?1:-1;Q.n=Math.min(16+Q.cond,Math.max(6+Q.cond,Q.n));ls.set("delitto_set",Q);return home()}
  if(a=="crea")return enter(fresh(Q.n-Q.cond,Q.cond));
@@ -295,9 +300,97 @@ async function act(a,i,b){
  if(a=="copri"){U.hide=!U.hide;return draw()}
  if(a=="segna"){R.no=R.no.includes(i)?R.no.filter(x=>x!=i):[...R.no,i];save();b.classList.toggle("x")}
 }
-const boot=()=>{const c=location.hash.slice(1).toUpperCase();if(okCode(c)){if(R?.code!=c)join(c)}else if(!R)draw(1)};
+
+/* ---------- da solo contro il computer ----------
+   Z: partita in solitaria, solo su questo telefono. Chi gioca è sempre innocente. Gli innocenti dicono il vero,
+   il colpevole mente almeno una volta, ma solo su di sé: quello che si dice degli altri è sempre vero. */
+let Z=null;
+const LIV=[["Facile",6,4,1],["Normale",8,5,3],["Difficile",10,5,6]];
+const VOCE=["Che caldo, mi sventolo un attimo.","Ci scommetto quello che non ho.","Lo giuro sul mio rosario.","Con permesso, rispondo io prima della domanda.","Parlo, ma intanto mescolo.","In via strettamente professionale.","Che noia, un interrogatorio.","Metta a verbale.","Gli spiriti parlano, e anch'io.","Come dissi al generale, sul Piave.","Una diva non mente mai, tesoro.","Dunque, dov'ero rimasto… ah, sì.","Stia composto e ascolti.","Con la massima trasparenza, come sempre.","Oh dear, che domanda.","Le radici sanno tutto. Io qualcosa."];
+const SHORT=[["serra","biblioteca","darsena","sala da musica"],SM,IN],LAB=["Dov'era","Profumo","Inchiostro"];
+const memoZ={};
+function zb(z){
+ const key=z.seed+"|"+z.cast+"|"+z.me;if(memoZ[key])return memoZ[key];
+ const b=build(z.seed,z.cast),r=rng(z.seed+31),pc=z.cast.filter(i=>i!=z.me),ring=shuf(pc,r),sh=shuf([1,2,3,4],r),m=pc.length;
+ const lies=[0,1,2].map(()=>r()<.75);if(!lies.some(x=>x))lies[Math.floor(r()*3)]=true;
+ const fake=b.ans.map(a=>(a+1+Math.floor(r()*3))%4);
+ const see=(i,k)=>ring[(ring.indexOf(i)+sh[k])%m],mySee=[0,1,2].map(()=>pc[Math.floor(r()*m)]);
+ return memoZ[key]={...b,pc,lies,see,mySee,says:(i,k)=>i==b.kill&&lies[k]?fake[k]:b.f(i)[k]}}
+/* quello che si sa dopo una lista di domande {i,k,s}: s=1 chiede chi ha visto, s=0 chiede di sé */
+function know(b,log,acts,free){
+ const K={};b.pc.forEach(i=>K[i]={d:[],v:[]});
+ if(free)for(let k=0;k<acts;k++){const x=b.mySee[k];K[x].v[k]=b.f(x)[k]}
+ log.forEach(({i,k,s})=>{if(s){const x=b.see(i,k);K[x].v[k]=b.f(x)[k]}else K[i].d[k]=b.says(i,k)});return K}
+function guess(b,K,r){
+ let best=[],mx=-1;b.pc.forEach(i=>{let p=1;const{d,v}=K[i];
+  for(let k=0;k<3;k++){if(d[k]!=null&&v[k]!=null&&d[k]!=v[k])p*=1e6;if(v[k]!=null)p*=v[k]==b.ans[k]?3:0;else if(d[k]!=null)p*=d[k]==b.ans[k]?1.1:.8}
+  if(p>mx){mx=p;best=[i]}else if(p==mx)best.push(i)});
+ return best[Math.floor(r()*best.length)]}
+/* il commissario fa le sue domande, a caso ma senza ripetersi, e poi ragiona come può */
+function rival(z){
+ const b=zb(z),r=rng(z.seed+77),q=LIV[z.lv][3],log=[];
+ for(let k=0;k<3;k++)shuf(b.pc,r).slice(0,q).forEach(i=>log.push({i,k,s:r()<.8?1:0}));
+ return{log,to:guess(b,know(b,log,3,0),r)}}
+function znew(lv,me){const r=Math.random,cast=[me,...shuf(ALL.filter(i=>i!=me),r).slice(0,LIV[lv][1]-1)].sort((a,b)=>a-b);
+ let seed;do seed=Math.floor(r()*4e9);while(build(seed,cast).kill==me);return{lv,me,cast,seed,step:0,left:0,log:[],no:[],acc:null}}
+const zsave=()=>ls.set("delitto_solo",Z);
+function zopen(z){if(N)N.end();N=null;R=null;U={};Z=z;$("off").hidden=true;if(location.hash!="#solo")history.replaceState(null,"","#solo");draw(1)}
+const QF=["Dov'era tra le sette e mezza e le otto?","Che profumo porta?","Con che inchiostro scrive?"],QS=["Chi ha visto in quella mezz'ora?","Di chi ha sentito il profumo?","Chi ha visto scrivere?"];
+function zsay(b,{i,k,s}){const x=s?b.see(i,k):i,v=s?b.f(x)[k]:b.says(i,k),n=C[x].n;
+ return s?[`Ho visto ${n} ${PL[v]}.`,`Ho sentito il profumo di ${n}: ${SM[v]}.`,`Ho visto ${n} scrivere con inchiostro ${IN[v]}.`][k]:[`Ero ${PL[v]}.`,`Porto solo ${SM[v]}.`,`Scrivo con inchiostro ${IN[v]}.`][k]}
+function solo(top){
+ const lvb=()=>`<div class="row">${LIV.map((x,i)=>`<button data-a="zliv" data-i="${i}" aria-pressed="${(U.lv??1)==i}">${x[0]}</button>`).join("")}</div><p class="soft">${LIV[U.lv??1][1]-1} sospettati e ${LIV[U.lv??1][2]} domande per atto.</p>`;
+ if(!Z.cast){const old=ls.get("delitto_solo");
+  return show(`<div class="s"><h1>Da solo contro il PC</h1><p>I sospettati li interpreta il computer. Tu li interroghi e cerchi chi ha ucciso il conte. Anche il commissario Valvola, un cervellone a molla, sta indagando: devi fare meglio di lui.</p></div>
+  ${old?.cast&&old.step<5?`<button class="go" data-a="zrip">Riprendi la tua partita</button>`:""}
+  <div class="s"><h3>Quanto la vuoi difficile?</h3>${lvb()}</div><div class="s"><h2>Chi vuoi essere?</h2><p>Tocca un personaggio e si comincia. Tu sei innocente.</p></div>
+  <div class="gal">${ALL.map(i=>`<button class="pg" data-a="zme" data-i="${i}">${RIT(i)}<span><b>${C[i].n}</b>${up(C[i].r)}</span></button>`).join("")}</div><button data-a="zesci">Torna all'inizio</button>`,top)}
+ const b=zb(Z),q=Z.step,acts=Math.min(3,q),K=know(b,Z.log,acts,1),end=`<button data-a="zesci">Esci, la partita resta salvata</button>`;
+ const val=(k,v)=>v==null?"":v==b.ans[k]?`<em>${SHORT[k][v]}</em>`:SHORT[k][v];
+ const notes=i=>[0,1,2].slice(0,acts).map(k=>{const{d,v}=K[i];return d[k]==null&&v[k]==null?"":`<span>${LAB[k]}: ${[d[k]!=null?`dice ${val(k,d[k])}`:"",v[k]!=null?`risulta ${val(k,v[k])}`:""].filter(x=>x).join(", ")}</span>`}).join("");
+ if(q==0)return show(`<div class="io"><div class="rit">${RIT(Z.me)}</div><div class="s"><p class="soft">Tu sei</p><h2>${C[Z.me].n}</h2><p>${up(C[Z.me].r)}.</p></div></div>
+  <div class="read"><p>È una sera di tempesta del 1925. Il conte Alberico si alza, prende il calice che qualcuno gli ha preparato, dice: «Il mio erede è…» e beve. È la sua ultima parola.</p><p>Nel vino c'era del veleno. Nessuno può lasciare la villa, e chi ha ucciso è ancora a tavola.</p></div>
+  <div class="s"><h3>Come si gioca</h3><ul><li>In tre atti trovi tre prove: dov'era chi ha ucciso, il suo profumo, il suo inchiostro. Una sola persona corrisponde a tutte e tre.</li><li>In ogni atto hai ${LIV[Z.lv][2]} domande. Puoi chiedere a qualcuno di sé, oppure che cosa ha visto degli altri.</li><li>Gli innocenti dicono sempre la verità. Chi ha ucciso mente almeno una volta, ma solo su di sé.</li><li>Quindi, se quello che uno dice non torna con quello che risulta dagli altri, l'hai trovato.</li><li>Alla fine accusi tu e accusa il commissario Valvola.</li></ul></div>
+  <button class="go" data-a="zav">Comincia l'indagine</button>${end}`,top);
+ if(q==5){const v=rival(Z),me=Z.acc==b.kill,pc=v.to==b.kill,k=b.kill;
+  return show(`<div class="s"><h1>${me?pc?"Pari: l'avete preso in due":"Hai vinto tu":pc?"Ha vinto il PC":"La fa franca"}</h1></div><div class="io"><div class="rit">${RIT(k)}</div><div class="s"><p class="soft">Ha ucciso il conte</p><h2>${C[k].n}</h2><p>${up(C[k].r)}.</p></div></div>
+  <ul><li>Tu hai accusato <b>${C[Z.acc].n}</b>.</li><li>Il commissario Valvola ha accusato <b>${C[v.to].n}</b>.</li></ul>
+  <div class="read"><p>Ecco il movente, dalla sua scheda segreta: «${C[k].m}»</p></div>
+  <div class="proof"><p>Era ${PL[b.ans[0]]}, profumava di ${SM[b.ans[1]]} e scriveva con inchiostro ${IN[b.ans[2]]}. Ha mentito ${[0,1,2].filter(x=>b.lies[x]).map(x=>["su dove si trovava","sul profumo","sull'inchiostro"][x]).join(", ").replace(/, ([^,]*)$/," e $1")}.</p></div>
+  <div class="s"><h3>La verità su tutti</h3><ul>${b.pc.map(i=>`<li><b>${C[i].n}</b>: ${[0,1,2].map(x=>val(x,b.f(i)[x])).join(", ")}</li>`).join("")}</ul></div>
+  <button class="go" data-a="znuova">Gioca ancora</button><button data-a="zesci">Torna all'inizio</button>`,top)}
+ if(q==4)return show(`<div class="s"><h2>Chi è stato?</h2><p>Il commissario Valvola ha già scritto un nome e ha chiuso la busta. Tocca chi vuoi accusare.</p></div><div>${b.pc.map(i=>`<button class="sq" data-a="zacc" data-i="${i}" ${Z.no.includes(i)?'style="opacity:.5"':""}>${RIT(i)}<div><b>${C[i].n}</b>${notes(i)||"<span>Non sai niente</span>"}${U.acc==i?"<span><em>Tocca di nuovo per confermare l'accusa</em></span>":""}</div></button>`).join("")}</div><button data-a="zind">Torna alle prove</button>`,top);
+ const k=q-1;
+ if(U.p!=null){const i=U.p,mine=Z.log.filter(x=>x.i==i),has=(k,s)=>mine.some(x=>x.k==k&&x.s==s);
+  return show(`<div class="io"><div class="rit">${RIT(i)}</div><div class="s"><h2>${C[i].n}</h2><p>${up(C[i].r)}.</p><p class="soft">Si dice in giro: ${C[i].g}.</p></div></div>
+  ${mine.length?`<div class="s" role="status">${mine.map((x,j)=>`<p class="soft">${(x.s?QS:QF)[x.k]}</p><p class="say">${j==mine.length-1?VOCE[i]+" ":""}${zsay(b,x)}</p>`).join("")}</div>`:""}
+  <div class="s"><h3>${Z.left?`Ti ${Z.left==1?"resta una domanda":`restano ${Z.left} domande`}`:"Hai finito le domande di questo atto"}</h3><div class="ask">${[...Array(acts).keys()].reverse().flatMap(k=>[0,1].map(s=>has(k,s)?"":`<button data-a="zask" data-i="${k*2+s}" ${Z.left?"":"disabled"}>${(s?QS:QF)[k]}</button>`)).join("")}</div></div>
+  <button data-a="zno" data-i="${i}" aria-pressed="${Z.no.includes(i)}">${Z.no.includes(i)?"Segnato innocente":"Segna come innocente"}</button><button class="go" data-a="zback">Torna ai sospettati</button>`,top)}
+ const my=b.mySee[k];
+ show(`<div class="s"><p class="soft">Atto ${q} di 3</p><h2>${["Il veleno","Il fazzoletto","Il biglietto bruciato"][k]}</h2></div><div class="proof"><p>${proof(k,b.ans[k])}</p></div>
+ <p class="box">Un tuo ricordo: ${say(C[my].n,k,b.f(my)[k]).replace(/^./,x=>x.toLowerCase())}</p>
+ <div class="s"><h3>${Z.left?`Hai ${Z.left==1?"una domanda":Z.left+" domande"}`:"Domande finite"}</h3><p>${Z.left?"Tocca una persona per interrogarla.":q<3?"Passa al prossimo atto.":"È il momento di accusare."} <span class="soft">In rosa quello che corrisponde alle prove.</span></p></div>
+ <div>${b.pc.map(i=>`<button class="sq" data-a="zp" data-i="${i}" ${Z.no.includes(i)?'style="opacity:.5"':""}>${RIT(i)}<div><b>${C[i].n}</b>${notes(i)||"<span class='soft'>Ancora niente</span>"}</div></button>`).join("")}</div>
+ <button class="go" data-a="zav">${U.go?`Ti ${Z.left==1?"resta una domanda, che vale":`restano ${Z.left} domande, che valgono`} anche dopo. Avanti`:q<3?"Prossimo atto":"Fai la tua accusa"}</button>${end}`,top)}
+function zact(a,i){
+ if(a!="zav")U.go=0;
+ if(a=="zsolo")return zopen({});
+ if(a=="zesci"){Z=null;return leave()}
+ if(a=="zliv"){U.lv=i;return draw()}
+ if(a=="zrip")return zopen(ls.get("delitto_solo"));
+ if(a=="znuova"){const lv=Z.lv;zopen({});U.lv=lv;return draw(1)}
+ if(a=="zme"){Z=znew(U.lv??1,i);U={};zsave();return draw(1)}
+ if(a=="zav"){if(Z.step>0&&Z.step<3&&Z.left&&!U.go){U.go=1;return draw()}U={};Z.step++;if(Z.step<4)Z.left+=LIV[Z.lv][2];zsave();return draw(1)}
+ if(a=="zind"){Z.step=3;U={};zsave();return draw(1)}
+ if(a=="zp"){U={p:i};return draw(1)}
+ if(a=="zback"){U={};return draw(1)}
+ if(a=="zask"){if(Z.left<1)return;Z.left--;Z.log.push({i:U.p,k:i>>1,s:i&1});zsave();return draw()}
+ if(a=="zno"){Z.no=Z.no.includes(i)?Z.no.filter(x=>x!=i):[...Z.no,i];zsave();return draw()}
+ if(a=="zacc"){if(U.acc!=i){U.acc=i;return draw()}Z.acc=i;Z.step=5;U={};zsave();return draw(1)}
+}
+const boot=()=>{if(location.hash=="#solo"){if(!Z)zopen({});return}Z=null;const c=location.hash.slice(1).toUpperCase();if(okCode(c)){if(R?.code!=c)join(c)}else if(!R)draw(1)};
 addEventListener("hashchange",boot);
-if(local)window.__build=build;
+if(local){window.__build=build;window.__solo={znew,zb,know,guess,rival,LIV,Z:()=>Z}}
 boot();
 }
 </script>
