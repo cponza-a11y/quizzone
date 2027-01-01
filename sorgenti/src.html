@@ -48,58 +48,36 @@ const PIN='024';
 /* due giochi in una pagina: #conduttore e #s-… sono il Quizzone, #centonoi e #c-… sono Cento noi */
 const CENTO=/^#c(entonoi$|-)/.test(location.hash),TITLE=CENTO?'Cento noi':'Quizzone di Capodanno';
 const SURVEY=[
-/* piccanti */
-['Cosa ti accende di più',['Uno sguardo','La voce','Il profumo','Il messaggio giusto al momento giusto']],
-['Il bacio che ti fa perdere la testa',['Sulla bocca','Sul collo','Sulla schiena','Più giù, grazie']],
-['Il messaggio piccante',['Lo mando io per primo','Rispondo a tono','Arrossisco e cambio discorso','L’ho mandato alla persona sbagliata']],
-['L’intimo per la serata importante',['Coordinato e studiato','Il primo del cassetto','Quello portafortuna','Nessuno, si fa prima']],
-['Sul più bello, la luce',['Accesa','Spenta','Soffusa','Chi ha tempo di pensarci']],
-['Il momento migliore per fare l’amore',['Appena svegli','Dopo pranzo','Di notte','Quando capita, capita']],
-['Fuori dal letto, dove lo faresti',['In auto','In spiaggia','In ascensore','Il letto va benissimo']],
-['A letto sei',['Chi comanda','Chi si lascia guidare','Chi ride sul più bello','Chi dopo si addormenta subito']],
-['Quanto deve durare',['Cinque minuti fatti bene','Mezz’ora','Tutta la notte','Basta che poi si mangi']],
-['La fantasia che confesseresti stasera',['Uno sconosciuto in viaggio','Qualcuno del lavoro','Un travestimento','Non la dico nemmeno sotto tortura']],
-/* imbarazzanti */
-['La bugia che hai detto a letto',['«È stato bellissimo»','«Ho mal di testa»','«Non mi era mai successo»','Mai una bugia, giuro']],
-['Il nome sbagliato nel momento sbagliato',['Mai successo','Una volta, un disastro','Solo nella mia testa','Per questo dico sempre «amore»']],
-['La figuraccia intima che ti somiglia di più',['Ci hanno scoperti','Un crampo sul più bello','Un rumore inopportuno','La caduta dal letto']],
-['Il telefono di chi sta con te',['Mai guardato','Una sbirciata sola','So il PIN a memoria','Guardo solo se lo lascia lì']],
-['Se il tavolo aprisse ora il tuo telefono, cosa nasconderesti',['Le foto','Le chat','La cronologia','Le ricerche sul mio ex']],
-/* per tutti */
-['La pizza che ordini quando non vuoi pensarci',['Margherita','Diavola','Quattro formaggi','Una strana, sempre diversa']],
-['L’ananas sulla pizza',['Reato','Si può provare','Mi piace e non mi vergogno','Solo se paga un altro']],
-['Dove scapperesti domani mattina',['Spiaggia tropicale','Baita in montagna','Una grande città','Resto nel mio letto']],
-['Cosa fai quando suona la sveglia',['Mi alzo subito','La rimando tre volte','La spengo e spero','Mi sveglio prima io']],
-['Cosa canti sotto la doccia',['Classici italiani','Pop straniero','Sigle dei cartoni','Niente, penso ai problemi']],
-['Il messaggio vocale da 4 minuti',['Lo ascolto tutto','A velocità doppia','Rispondo «ok» senza ascoltarlo','Sono io che li mando']],
-['Il tuo ruolo in una serata tra amici',['Chi organizza','Chi arriva tardi','Chi fa ridere','Chi va a casa presto']],
-['Il proposito che non manterrai nel 2027',['Palestra','Mangiare sano','Meno telefono','Risparmiare']],
-['Il superpotere che vorresti',['Teletrasporto','Leggere nel pensiero','Fermare il tempo','Mangiare senza ingrassare']],
-['Se il telefono è al 3%',['Panico totale','Cerco un caricatore ovunque','Pazienza, si spegne','Impossibile, ho sempre la batteria esterna']],
-['A mezzanotte e un minuto',['Bacio qualcuno','Mando messaggi','Brindo ancora','Penso al letto']],
-['Il conto in pizzeria',['Alla romana','Ognuno paga il suo','Offro io','Scusate, sono in bagno']],
-['La tua scusa per non uscire',['Ho mal di testa','Sono stanco morto','Domani lavoro presto','Dico la verità']],
-['Al karaoke',['Canto per primo','Solo in gruppo','Solo dopo due birre','Mai, nemmeno pagato']],
-['Il regalo riciclato',['Mai fatto','Una volta sola','Ogni Natale','Ne ho uno con me stasera']],
-['Cosa guardi per prima in una persona',['Gli occhi','Il sorriso','Le mani','Le scarpe']],
-['Cosa non presteresti mai',['L’auto','Il telefono','I soldi','Lo spazzolino']],
-['Un ex ti scrive «auguri»',['Rispondo gentile','Ignoro','Faccio subito lo screenshot','«Scusa, chi sei?»']],
-['La prima cosa che fai in hotel',['Salto sul letto','Controllo il bagno','Guardo la vista','Cerco il wifi']],
-['L’ultima fetta di pizza',['La prendo io','La offro per educazione','Si divide in quattro','Resta lì a raffreddarsi']],
-['Il gruppo WhatsApp che silenzieresti subito',['Famiglia','Lavoro','Condominio','Amici del calcetto o della palestra']],
-['Il bacio al primo appuntamento',['Certo, se no che ci vado a fare','Solo se mi fa ridere','Mai, mi faccio desiderare','Dipende dal dopocena']],
-['Quando ti perdi in auto',['Colpa del navigatore','Chiedo a un passante','Giro finché capisco','Io non mi perdo mai']],
-['Con un milione di euro, domani',['Mi licenzio','Compro casa','Parto per un anno','Non lo dico a nessuno']],
-['Panettone o pandoro',['Panettone','Pandoro','Tutti e due','Solo se c’è la crema']],
-['Cosa trovi sempre nel tuo frigo',['Formaggio','Birra o vino','Avanzi misteriosi','Praticamente niente']],
-['La cosa più sexy in una persona',['Come ride','Come cucina','Come bacia','Come parcheggia al primo colpo']],
-['Se senti un rumore di notte',['Vado a controllare','Mi nascondo sotto le coperte','Mando qualcun altro','Non sento niente, dormo']],
-['Il difetto che perdoni meno',['Il ritardo','L’avarizia','Le bugie','Parlare al cinema']],
-['Al buffet',['Antipasti a volontà','Dritto ai dolci','Assaggio tutto','Tre giri come minimo']],
-['«Sali a bere qualcosa?» vuol dire',['Bere qualcosa','Tutto tranne bere','Dipende da chi lo chiede','Una volta c’era davvero la tisana']],
-['Il lavoro di casa che odi di più',['Stirare','Pulire il bagno','Lavare i piatti','Piegare i panni']],
-['A letto, la cosa imperdonabile',['I calzini','Russare','Rubare le coperte','Guardare il telefono']],
-['Il tuo ballo di Capodanno',['Trenino','Lento','Balli di gruppo','Resto seduto a guardare']]];
+['Il tuo 2026 in una parola',['Montagne russe','Tranquillo','Da dimenticare','Da rifare uguale']],
+['Il primo passo lo fai',['Io, senza pensarci','Io, dopo un bicchiere','Aspetto l’altra persona','Mando segnali che nessuno capisce']],
+['A una festa dove non conosci nessuno',['Parlo con tutti','Resto vicino al cibo','Cerco un cane da accarezzare','Invento una scusa e vado']],
+['Cosa ti toglieresti per primo a strip poker',['Le scarpe','La maglia','I pantaloni','Niente, io vinco']],
+['Il tuo talento inutile',['Ricordo date e compleanni','Imito le voci','Dormo ovunque','Trovo sempre parcheggio']],
+['Il messaggio piccante finito nella chat sbagliata',['Mai successo','A un amico','Al lavoro','In famiglia, e ne parlano ancora']],
+['In macchina con gli altri sei',['Chi guida','Chi sceglie la musica','Chi dorme','Chi frena con il piede dal sedile']],
+['Il gioco a due che proveresti',['La benda sugli occhi','Il massaggio con l’olio','Il ghiaccio','Il gioco di ruolo']],
+['Cosa compri e non usi mai',['Attrezzi per la palestra','Libri','Vestiti','Aggeggi da cucina']],
+['Dopo l’amore',['Coccole','Una doccia','Uno spuntino','Si ricomincia']],
+['Il cibo a cui non sai dire di no',['Patatine','Cioccolato','Salumi e formaggi','Gelato']],
+['Hai mai finto sul più bello',['Mai','Una volta, per gentilezza','Spesso, merito un Oscar','Forse hanno finto con me']],
+['Se vinci una discussione',['Faccio finta di niente','«Te l’avevo detto»','Chiedo scusa lo stesso','Non mi è mai capitato']],
+['Una notte e via',['Già successo, bel ricordo','Già successo, mai più','Mai, ma non si sa mai','Non fa per me']],
+['La vacanza rovinata da',['La pioggia','La compagnia sbagliata','La valigia persa','Il mal di pancia']],
+['Il dettaglio fisico che ti distrae',['Il sedere','Le labbra','Le spalle','La scollatura']],
+['In ascensore con uno sconosciuto',['Parlo del tempo','Guardo il telefono','Fisso i numeri dei piani','Prendo le scale']],
+['Sotto i vestiti, stasera',['Intimo rosso','Intimo comodo e bruttino','Intimo elegante','Preferisco non rispondere']],
+['Quanti «cinque minuti e arrivo» sono veri',['Tutti','Uno su due','Sono ancora in doccia','Non sono ancora uscito dal letto']],
+['La musica giusta per una notte bollente',['Lenta e sensuale','Rock','Nessuna, parlano i vicini','Quella che parte a caso']],
+['L’app che ti ruba più tempo',['Instagram o TikTok','WhatsApp','YouTube','I giochi']],
+['Il cibo che porteresti a letto',['Panna montata','Fragole e cioccolato','Spumante','Una pizza, ma per dopo']],
+['Cosa faresti se fossi invisibile per un giorno',['Ascolterei chi parla di me','Entrerei gratis ovunque','Farei scherzi a tutti','Finalmente starei in pace']],
+['L’ex che non racconti a nessuno',['Il mio più grande errore','L’ex di un amico o di un’amica','Una persona molto più grande o giovane','Racconto sempre tutto']],
+['Il complimento che ti fa più piacere',['Sei simpatico','Sei affascinante','Sei intelligente','Cucini benissimo']],
+['Un bagno nudi a mezzanotte',['Mi sto già spogliando','Solo se è buio','Solo con la persona giusta','Io tengo i vestiti di tutti']],
+['Davanti a una foto di gruppo',['Mi metto in prima fila','Mi nascondo dietro','Chiudo sempre gli occhi','La scatto io']],
+['Cosa ti fa passare subito la voglia',['L’alito','Chi parla dell’ex','Chi guarda l’orologio','I calzini bucati']],
+['Domani, primo gennaio, a pranzo',['Lenticchie e avanzi','Brodino','Dai parenti','Dormo fino a cena']],
+['La cosa più imbarazzante fatta per conquistare qualcuno',['Ho finto una passione','Ho spiato tutti i suoi social','Ho cantato o ballato','Mi sono presentato sotto casa']]];
 const ROUNDS=[
 {n:'Ma davvero?',d:'Curiosità assurde ma vere. Più sei veloce, più punti fai.',sec:20,q:[
 {t:'Quante ore al giorno dorme, circa, un koala?',o:['8','12','16','20'],g:3},
@@ -223,6 +201,9 @@ function host(){
   let H=ls.get(HK)||fresh(),tick,confirmEnd=false,confirmDel='',confirmClose=false;
   /* partite salvate quando il Quizzone aveva più manche: restano la prima e l'ultima */
   if(H.done.length>ROUNDS.length){const z=H.done.length-1;H.done=[H.done[0],H.done[z]];if(H.at)H.at={0:H.at[0],1:H.at[z]};if(H.r===z)H.r=1;else if(H.r){H.r=0;H.i=0;H.picks={};if(H.phase!=='final')H.phase='lobby'}if(H.phase==='lobby'&&H.done.every(Boolean))H.phase='final'}
+  /* domande cambiate a partita aperta: se il segno è oltre l'ultima, si torna al menu */
+  if(H.i>=ROUNDS[H.r].q.length){H.i=0;H.last=0;H.picks={};if(H.phase!=='final')H.phase='lobby'}
+  if(H.at)for(const k in H.at)if(H.at[k]>=ROUNDS[k]?.q.length)H.at[k]=0;
   const base=()=>'quizzone-capodanno/'+H.room;
   let N=null;
   const save=()=>ls.set(HK,H);
@@ -279,7 +260,12 @@ function host(){
   function closeRound(){H.done[H.r]=1;H.last=0;H.picks={};H.phase=H.done.every(Boolean)?'final':'lobby';push()}
   const url=()=>location.origin+location.pathname+location.search+(CENTO?'#c-':'#s-')+H.room;
   function qr(){const q=qrcode(0,'M');q.addData(url());q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+  /* in Cento noi il conduttore può giocare dalla regia: è un iscritto con p='regia' */
+  const meH=()=>CENTO&&H.teams.find(t=>t.m.some(x=>x.p==='regia'));
+  let myName='';
+  app.addEventListener('input',e=>{if(e.target.id==='hn')myName=e.target.value});
   function draw(){
+    const foc=document.activeElement?.id==='hn',me=meH(),my=me&&H.picks[me.id]?.c;
     const R=ROUNDS[H.r],p=H.phase,inQ=['ready','q','rev'].includes(p);
     let a='';
     if(p==='lobby'){
@@ -291,7 +277,7 @@ function host(){
       a=`<div class="card"><p><strong>${R.n}</strong>, domanda ${H.i+1} di ${count()}</p>
       ${H.i===0&&p==='ready'?`<p>${R.d}</p>`:''}<h2>${E(Q().t)}</h2>
       ${lastFlip()?'<p><strong>Ultima domanda:</strong> chi indovina raddoppia, chi sbaglia va a zero, chi non risponde resta com’è.</p>':R.flip&&p!=='ready'?`<p>Vale <strong>${H.mult*200} punti</strong> (×${H.mult}).</p>`:''}
-      ${CENTO&&p==='rev'?resHTML(Q().o,votes()):Q().o.map((o,i)=>`<div class="ans ${ok.includes(i)?'right':''}"><span>${L[i]}. ${E(o)}${ok.includes(i)?' (giusta)':''}</span></div>`).join('')}
+      ${CENTO&&p==='rev'?resHTML(Q().o,votes(),my,1):me&&p==='q'?`<p>${my===undefined?'Rispondi anche tu:':'Hai risposto. Aspetta gli altri.'}</p>`+Q().o.map((o,i)=>`<button class="${my===i?'go':'ghost'}" style="width:100%;margin:0 0 10px;text-align:left" data-a="mia" data-i="${i}" ${my===undefined?'':'disabled'}>${L[i]}. ${E(o)}</button>`).join(''):Q().o.map((o,i)=>`<div class="ans ${ok.includes(i)?'right':''}"><span>${L[i]}. ${E(o)}${ok.includes(i)?' (giusta)':''}</span></div>`).join('')}
       ${p==='q'?'<p class="big" id="left" style="font-size:44px"></p>':''}</div>
       <p>${p==='ready'?'<button class="go" data-a="launch">Lancia la domanda</button>':p==='q'?'<button class="go" data-a="reveal">'+(CENTO?'Chiudi e mostra le risposte':'Chiudi e mostra la risposta')+'</button>':`<button class="go" data-a="next">${H.last||H.i>=count()-1?CENTO?'Vai alla classifica finale':'Fine manche':'Prossima domanda'}</button>`}</p>
       <div class="row">${p==='q'?'<button class="ghost sm" data-a="cancel">Annulla e rilancia dopo</button>':''}
@@ -300,15 +286,19 @@ function host(){
       ${p==='ready'?'<button class="ghost sm" data-a="pause">Torna al menu</button>':''}</div>`;
     }else a=`<div class="card"><h2>${CENTO?'Gioco finito':'Partita finita'}</h2><p>La classifica finale è su tutti i telefoni.</p></div>`;
     const live=CENTO?(p==='q'?`<div class="card"><h2>${Object.keys(H.picks).length} su ${H.teams.length} hanno risposto</h2>${H.teams.map(t=>`<div class="ans"><span>${E(t.n)}</span><span>${H.picks[t.id]?'ha risposto':'in attesa'}</span></div>`).join('')}</div>`:''):inQ&&p!=='ready'?`<div class="card"><h2>Risposte in diretta</h2>${H.teams.map(t=>{const x=H.picks[t.id];return`<div class="ans"><span>${E(t.n)}</span><span>${x?`${L[x.c]} ${good().includes(x.c)?'giusta':'sbagliata'}, ${(x.ms/1000).toFixed(1).replace('.',',')} s`:p==='q'?'in attesa':'non ha risposto'}${p==='rev'?`, ${H.gain[t.id]>0?'+':''}${fmt(H.gain[t.id])}`:''}</span></div>`}).join('')}</div>`:'';
-    const side=`${live}<div class="card"><h2>${CENTO?'Come il tavolo':'Classifica'}</h2>${H.teams.length?rankHTML(H.teams,0,H.n):'<p>Ancora nessun iscritto.</p>'}</div>
+    const join=CENTO&&!me&&(p==='lobby'||p==='ready')?`<div class="card"><h2>Vuoi giocare anche tu?</h2><label>Il tuo nome<input id="hn" maxlength="18" autocomplete="off"></label><p><button class="go" data-a="gioco">Gioco anch’io</button></p></div>`:'';
+    const side=`${join}${live}<div class="card"><h2>${CENTO?'Come il tavolo':'Classifica'}</h2>${H.teams.length?rankHTML(H.teams,0,H.n):'<p>Ancora nessun iscritto.</p>'}</div>
       ${p==='lobby'&&H.teams.length?`<div class="card"><h2>Gestisci gli iscritti</h2>${H.teams.map(t=>`<div class="ans" style="align-items:center"><span>${E(t.n)}</span><button class="sm" data-a="del" data-i="${t.id}">${confirmDel===t.id?'Confermi?':'Togli'}</button></div>`).join('')}</div>`:''}
       ${p==='lobby'||p==='final'?`<button class="ghost sm" data-a="end">${confirmEnd?'Sicuro? Cancella iscritti e punti':'Chiudi e ricomincia da capo'}</button> <button class="ghost sm" data-a="home">Cambia gioco</button>`:''}`;
     paint(`<div class="bar"><span>Regia, ${CENTO?'Cento noi':'Quizzone'}</span><span>${H.teams.length} in gioco</span></div><div class="grid"><section>${a}</section><section>${side}</section></div>`);
+    if($('#hn')){$('#hn').value=myName;if(foc)$('#hn').focus()}
     clearInterval(tick);if(p==='q'){const f=()=>{const s=Math.ceil((H.end-1500-Date.now())/1000);const el=$('#left');if(el)el.textContent=s>ROUNDS[H.r].sec?'Gira il flipperone…':Math.max(0,s)+' s';if(Date.now()>=H.end)reveal()};f();tick=setInterval(f,200)}
   }
   app.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const k=b.dataset.a,i=b.dataset.i;
     if(k!=='end')confirmEnd=false;if(k!=='del')confirmDel='';if(k!=='close')confirmClose=false;
     if(k==='round'){H.r=+i;H.i=H.at?.[i]||0;H.last=0;H.phase='ready';push()}
+    if(k==='gioco'){const n=cut(myName,18);if(!n)return $('#hn').focus();if(!meH())H.teams.push({id:uid(6),n,m:[{p:'regia',n}],s:0,solo:1});push()}
+    if(k==='mia'){const t=meH();if(t&&H.phase==='q'&&!H.picks[t.id]){H.picks[t.id]={c:+i,ms:0};if(H.teams.every(t=>H.picks[t.id]))reveal();else push()}}
     if(k==='launch')launch();if(k==='reveal')reveal();if(k==='next')next();
     if(k==='close'){if(confirmClose){confirmClose=false;closeRound()}else{confirmClose=true;draw()}}
     if(k==='last'){H.last=H.last?0:1;push()}
