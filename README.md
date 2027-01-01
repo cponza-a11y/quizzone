@@ -6,6 +6,8 @@ Le domande sono all'inizio dello script in `sorgenti/src.html`.
 
 La stessa pagina contiene due giochi, a scelta dall'ingresso: Quizzone e Cento noi, tutti e due da soli o in coppia. `test-centonoi.js` prova il secondo.
 
+Cento noi ha quattro manche da 30 domande (`MANCHE` in `src.html`): in ognuna 10 simpatiche, 10 imbarazzanti e 10 piccanti, mescolate. A fine manche esce la classifica e si passa alla successiva con gli stessi iscritti, fino a 30 (`MAX`). `test-manche.js` prova le quattro manche con 30 giocatori.
+
 Ogni conduttore che entra da un telefono diverso apre una partita separata, con il suo QR. `test-tavoli.js` prova due tavoli insieme.
 
 `delitto.html` è la cena con delitto (Delitto a Villa Alberico): pagina a sé, con un solo codice per tutto il tavolo e la scelta del personaggio dal telefono, collegata dall'ingresso di `index.html`. I sorgenti sono `delitto-src.html` e `delitto-ritratti.js` (caricature); `node build.js` crea `dist/delitto.html`, `test-delitto.js` simula una serata intera.
